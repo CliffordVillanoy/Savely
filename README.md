@@ -6,15 +6,6 @@
 
 <p align="center">An offline personal finance app for Android. Track your monthly budget, expenses and savings, and reach your savings goals.</p>
 
-<p align="center">
-  <img src="docs/design/screens/3-01-wallet.webp" width="24%" alt="Wallet with the month's budget, savings and expenses">
-  <img src="docs/design/screens/5-03-goals.webp" width="24%" alt="Goals with their progress">
-  <img src="docs/design/screens/6-01-overview.webp" width="24%" alt="Overview with a graph by week and a table of the year">
-  <img src="docs/design/screens/8-02-dark-wallet.webp" width="24%" alt="Wallet in dark mode">
-</p>
-
-<p align="center"><sub>Pictures from the design. The app may differ in small details.</sub></p>
-
 ## Features
 
 - **Wallet:** budget, savings and expenses for each month. What is left carries over to the next month.
