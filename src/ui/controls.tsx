@@ -1,0 +1,102 @@
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Icon } from './icon';
+import type { ICONS } from './icons';
+import { Txt } from './text';
+import { useColors, type Colors } from './theme';
+
+export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  return <View style={[styles.card, { backgroundColor: useColors().card }, style]}>{children}</View>;
+}
+
+type PillProps = { title: string; label?: string; padding?: number; disabled?: boolean; onPress: () => void };
+
+export function Pill({ title, label, padding = 22, disabled, onPress }: PillProps) {
+  const colors = useColors();
+  return (
+    <Pressable
+      role="button"
+      accessibilityLabel={label ?? title}
+      disabled={disabled}
+      onPress={onPress}
+      style={[styles.pill, { paddingHorizontal: padding, backgroundColor: disabled ? colors.disabled : colors.ink }]}
+    >
+      <Txt weight={600} color={disabled ? 'onDisabled' : 'onInk'}>
+        {title}
+      </Txt>
+    </Pressable>
+  );
+}
+
+type IconButtonProps = {
+  icon: keyof typeof ICONS;
+  label: string;
+  size?: number;
+  color?: keyof Colors;
+  disabled?: boolean;
+  onPress: () => void;
+  style?: StyleProp<ViewStyle>;
+};
+
+export function IconButton({ icon, label, size, color, disabled, onPress, style }: IconButtonProps) {
+  return (
+    <Pressable
+      role="button"
+      accessibilityLabel={label}
+      disabled={disabled}
+      onPress={onPress}
+      style={[styles.iconButton, style]}
+    >
+      <Icon name={icon} size={size} color={disabled ? 'disabledIcon' : color} />
+    </Pressable>
+  );
+}
+
+type SegmentedProps<T extends string> = {
+  label: string;
+  options: readonly { value: T; title: string; flex?: number }[];
+  value: T;
+  onChange: (value: T) => void;
+  /** Fits in a row of a card. */
+  small?: boolean;
+};
+
+export function Segmented<T extends string>({ label, options, value, onChange, small }: SegmentedProps<T>) {
+  const colors = useColors();
+  return (
+    <View role="radiogroup" accessibilityLabel={label} style={[styles.segments, { backgroundColor: colors.track }]}>
+      {options.map((option) => {
+        const picked = option.value === value;
+        return (
+          <Pressable
+            key={option.value}
+            role="radio"
+            aria-checked={picked}
+            onPress={() => onChange(option.value)}
+            hitSlop={small ? { top: 9, bottom: 9 } : { top: 3, bottom: 3 }}
+            style={[
+              styles.segment,
+              small && styles.small,
+              { flex: option.flex ?? 1 },
+              picked && { ...styles.picked, backgroundColor: colors.picked },
+            ]}
+          >
+            <Txt size={15} line={20} weight={picked ? 600 : 500} numberOfLines={1}>
+              {option.title}
+            </Txt>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { borderRadius: 20, padding: 16 },
+  pill: { height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  segments: { flexDirection: 'row', borderRadius: 23, padding: 3 },
+  segment: { height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  small: { height: 32 },
+  picked: { boxShadow: '0 1px 4px #0000001f' },
+});

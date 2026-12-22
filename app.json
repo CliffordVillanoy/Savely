@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Savely",
+    "slug": "savely",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./docs/design/app-icon/play-store-512.png",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "android": {
+      "package": "com.savely.app",
+      "versionCode": 3,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#f2f2f7",
+        "foregroundImage": "./docs/design/app-icon/foreground.png",
+        "monochromeImage": "./docs/design/app-icon/monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./docs/design/app-icon/foreground.png",
+          "imageWidth": 288,
+          "backgroundColor": "#f2f2f7",
+          "dark": {
+            "image": "./docs/design/app-icon/foreground-dark.png",
+            "backgroundColor": "#1c1c1e"
+          }
+        }
+      ],
+      "expo-router",
+      "@react-native-community/datetimepicker"
+    ],
+    "scheme": "savely"
+  }
+}

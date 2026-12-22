@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { deleteGoalNote, deleteSavingNote, goalProgress, timeLeft, type Goal } from './goal.ts';
+
+test('rounds the percent down', () => {
+  assert.deepEqual(goalProgress(1000000, 999999), { left: 1, percent: 99 });
+});
+
+test('stops at 100 percent and nothing left when more than the price is saved', () => {
+  assert.deepEqual(goalProgress(1000, 1500), { left: 0, percent: 100 });
+});
+
+test('is at zero without savings', () => {
+  assert.deepEqual(goalProgress(1000, 0), { left: 1000, percent: 0 });
+});
+
+test('rounds the time left up to whole periods', () => {
+  assert.equal(timeLeft(800000, 50000, 'week', '2026-12-22'), '16 weeks · Apr 2027');
+  assert.equal(timeLeft(750001, 50000, 'week', '2026-12-22'), '16 weeks · Apr 2027');
+});
+
+test('uses the singular for one period', () => {
+  assert.equal(timeLeft(100, 100, 'day', '2026-12-31'), '1 day · Jan 2027');
+});
+
+test('counts months from the current month, also on the 31st', () => {
+  assert.equal(timeLeft(100, 100, 'month', '2027-01-31'), '1 month · Feb 2027');
+});
+
+test('leaves out the month from the year 2100 on', () => {
+  assert.equal(timeLeft(1200, 1, 'month', '2026-12-22'), '1,200 months');
+  assert.equal(timeLeft(999999999, 1, 'day', '2026-12-22'), '999,999,999 days');
+});
+
+test('says what deleting a goal takes with it', () => {
+  const goal: Goal = { id: 1, name: 'New phone', price: 1000000, planned: 50000, period: 'week', savings: [] };
+  assert.equal(deleteGoalNote(goal), '“New phone” will be deleted. You can’t undo this.');
+  assert.equal(
+    deleteGoalNote({ ...goal, savings: [{ id: 1, cents: 200000, date: '2026-12-22' }] }),
+    '“New phone” and its ₱2,000 savings will be deleted. You can’t undo this.',
+  );
+});
+
+test('names a deleted saving by its amount', () => {
+  assert.equal(
+    deleteSavingNote({ id: 1, cents: 50000, date: '2026-12-22' }),
+    'This ₱500 saving will be deleted. You can’t undo this.',
+  );
+});
