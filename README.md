@@ -15,8 +15,6 @@
 - **Backup:** save everything to one file and restore it later. The file is not encrypted, so keep it somewhere safe.
 - **Hide amounts** with one tap, and choose light or dark mode.
 
-Amounts are in Philippine pesos (₱).
-
 ## Status
 
 Version 0.1, an early test version for Android. It is not on Google Play yet.
