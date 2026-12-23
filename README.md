@@ -4,7 +4,7 @@
 
 <h1 align="center">Savely</h1>
 
-<p align="center">An offline personal finance app for Android. Track your monthly budget, expenses and savings, and reach your savings goals.</p>
+<p align="center">An offline personal finance app. Track your monthly budget, expenses and savings, and reach your savings goals.</p>
 
 ## Features
 
@@ -17,7 +17,7 @@
 
 ## Status
 
-Version 0.1, an early test version for Android. It is not on Google Play yet.
+Version 0.1, an early test version. It is not on Google Play yet.
 
 ## Run it
 
