@@ -15,12 +15,6 @@
 - **Backup:** save everything to one file and restore it later. The file is not encrypted, so keep it somewhere safe.
 - **Hide amounts** with one tap, and choose light or dark mode.
 
-## Download
-
-**[Download Savely.apk](https://github.com/CliffordVillanoy/Savely/releases/latest/download/Savely.apk)** (25 MB)
-
-Open the file on your Android phone to install it. Android may ask you to allow installs from your browser first.
-
 ## Status
 
 Version 0.1, an early test version. It is not on Google Play yet.
