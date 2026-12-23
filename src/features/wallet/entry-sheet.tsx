@@ -16,20 +16,26 @@ const TYPES = [
   { value: 'budget', title: 'Monthly budget', flex: 1.35 },
 ] as const;
 
+const EMPTY = { input: '', text: '' };
+
 /** A new entry, or `entry` filled in for editing. */
 export function EntrySheet({ entry, onClosed }: { entry?: Entry; onClosed: () => void }) {
   const { month, saveEntry, removeEntry } = useWallet();
   const sheet = useRef<SheetHandle>(null);
   const [type, setType] = useState<EntryType>(entry?.type ?? 'expense');
-  const [input, setInput] = useState(entry ? centsToInput(entry.cents) : '');
-  const [text, setText] = useState(entry ? typedLabel(entry) : '');
+  // Each type keeps its own amount and label, so nothing typed for one shows up in another.
+  const [typed, setTyped] = useState(() => {
+    const all = { expense: EMPTY, savings: EMPTY, budget: EMPTY };
+    return entry ? { ...all, [entry.type]: { input: centsToInput(entry.cents), text: typedLabel(entry) } } : all;
+  });
   const [date, setDate] = useState(() => entry?.date ?? startDate(month, today()));
 
+  const { input, text } = typed[type];
   const cents = inputToCents(input);
   const label = entryLabel(type, text);
   const changed = entry
     ? cents !== entry.cents || label !== entry.label || date !== entry.date
-    : !!input || !!text.trim();
+    : Object.values(typed).some((one) => one.input || one.text.trim());
 
   return (
     <Sheet
@@ -57,7 +63,7 @@ export function EntrySheet({ entry, onClosed }: { entry?: Entry; onClosed: () =>
             name={type === 'budget' ? 'From' : 'Label'}
             hint={type === 'budget' ? 'Income' : 'Electricity, food…'}
             value={text}
-            onChange={setText}
+            onChange={(now) => setTyped((all) => ({ ...all, [type]: { ...all[type], text: now } }))}
           />
         )}
         <DateField value={date} onChange={setDate} />
@@ -76,7 +82,9 @@ export function EntrySheet({ entry, onClosed }: { entry?: Entry; onClosed: () =>
           }
         />
       )}
-      <NumberPad onKey={(key) => setInput((now) => pressKey(now, key))} />
+      <NumberPad
+        onKey={(key) => setTyped((all) => ({ ...all, [type]: { ...all[type], input: pressKey(all[type].input, key) } }))}
+      />
     </Sheet>
   );
 }
