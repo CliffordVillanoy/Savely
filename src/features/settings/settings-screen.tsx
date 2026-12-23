@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, useColorScheme, View } from 'react-native';
+import { ScrollView, StyleSheet, useColorScheme, View } from 'react-native';
 import { pickFile, saveFile } from '../../data/backup-file';
 import { packBackup, readBackup, type Data } from '../../domain/backup';
 import { fullDate, shortDate, today } from '../../domain/date';
@@ -16,6 +16,7 @@ import { Screen } from '../../ui/screen';
 import { PageQuestion, type Question } from '../../ui/sheet';
 import { useTabBarSpace } from '../../ui/tab-bar';
 import { Txt } from '../../ui/text';
+import { Touch } from '../../ui/touch';
 
 const LOOKS = [
   { value: 'light', title: 'Light' },
@@ -155,7 +156,7 @@ type RowProps = {
 function Row({ icon, title, detail, color = 'ink', disabled, onPress }: RowProps) {
   const shown = disabled ? 'disabledIcon' : color;
   return (
-    <Pressable
+    <Touch
       role="button"
       accessibilityLabel={detail ? `${title}, ${detail}` : title}
       disabled={disabled}
@@ -171,7 +172,7 @@ function Row({ icon, title, detail, color = 'ink', disabled, onPress }: RowProps
           {detail}
         </Txt>
       )}
-    </Pressable>
+    </Touch>
   );
 }
 

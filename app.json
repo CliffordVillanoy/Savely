@@ -12,7 +12,7 @@
     ],
     "android": {
       "package": "com.savely.app",
-      "versionCode": 5,
+      "versionCode": 6,
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.INTERNET",
@@ -44,6 +44,9 @@
       "expo-router",
       "@react-native-community/datetimepicker"
     ],
-    "scheme": "savely"
+    "scheme": "savely",
+    "experiments": {
+      "reactCompiler": true
+    }
   }
 }

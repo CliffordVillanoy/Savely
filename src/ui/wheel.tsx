@@ -9,6 +9,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
+import { tick } from './haptics';
 import { Txt } from './text';
 
 const ROW = 36;
@@ -55,11 +56,15 @@ export function Wheel({ ref, label, rows, start, flex = 1 }: Props) {
       scheduleOnRN(settle);
     },
   });
-  // Only screen readers use this. The drum itself is drawn from the offset.
+  // The index is only for screen readers. The drum itself is drawn from the offset.
+  const passRow = (now: number) => {
+    setIndex(now);
+    tick();
+  };
   useAnimatedReaction(
     () => Math.round(offset.get() / ROW),
     (now, before) => {
-      if (before !== null && now !== before) scheduleOnRN(setIndex, now);
+      if (before !== null && now !== before) scheduleOnRN(passRow, now);
     },
   );
 

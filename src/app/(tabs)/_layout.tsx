@@ -9,7 +9,7 @@ export default function TabsLayout() {
       tabBar={(props) => <TabBar {...props} />}
       screenLayout={({ children }) => <BlurredUnderTabBar>{children}</BlurredUnderTabBar>}
       backBehavior="none"
-      screenOptions={{ headerShown: false, popToTopOnBlur: true, sceneStyle: { backgroundColor: bg } }}
+      screenOptions={{ headerShown: false, lazy: false, popToTopOnBlur: true, sceneStyle: { backgroundColor: bg } }}
     >
       <Tabs.Screen name="(wallet)" />
       <Tabs.Screen name="goal" />

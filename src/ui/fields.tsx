@@ -1,10 +1,11 @@
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { Children, type ReactNode } from 'react';
-import { Keyboard, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
 import { FIRST_YEAR, fromIsoDate, LAST_YEAR, shortDate, toIsoDate } from '../domain/date';
 import { Icon } from './icon';
 import { FONT, Txt } from './text';
 import { useColors } from './theme';
+import { Touch } from './touch';
 
 /** A card with one field per row and a line between them. */
 export function Fields({ children }: { children: ReactNode }) {
@@ -43,8 +44,10 @@ export function TextField({ name, hint, value, onChange }: TextFieldProps) {
 
 type DateFieldProps = { value: string; latest?: string; onChange: (date: string) => void };
 
+const LAST_DAY = `${LAST_YEAR}-12-31`;
+
 // shortcut: Android's own date dialog only. iOS needs the inline picker from the same package.
-export function DateField({ value, latest = `${LAST_YEAR}-12-31`, onChange }: DateFieldProps) {
+export function DateField({ value, latest = LAST_DAY, onChange }: DateFieldProps) {
   const choose = () => {
     Keyboard.dismiss();
     DateTimePickerAndroid.open({
@@ -55,10 +58,10 @@ export function DateField({ value, latest = `${LAST_YEAR}-12-31`, onChange }: Da
     });
   };
   return (
-    <Pressable role="button" accessibilityLabel={`Date, ${shortDate(value)}`} onPress={choose} style={styles.field}>
+    <Touch role="button" accessibilityLabel={`Date, ${shortDate(value)}`} onPress={choose} style={styles.field}>
       <Txt>Date</Txt>
       <Txt>{shortDate(value)}</Txt>
-    </Pressable>
+    </Touch>
   );
 }
 
@@ -68,7 +71,7 @@ type AmountFieldProps = { name: string; text: string; empty: boolean; active: bo
 export function AmountField({ name, text, empty, active, onPress }: AmountFieldProps) {
   const colors = useColors();
   return (
-    <Pressable
+    <Touch
       role="button"
       accessibilityLabel={`${name}, ${text}`}
       aria-selected={active}
@@ -84,18 +87,18 @@ export function AmountField({ name, text, empty, active, onPress }: AmountFieldP
           {text}
         </Txt>
       </View>
-    </Pressable>
+    </Touch>
   );
 }
 
 export function DeleteRow({ title, onPress }: { title: string; onPress: () => void }) {
   return (
-    <Pressable role="button" onPress={onPress} style={[styles.delete, { backgroundColor: useColors().card }]}>
+    <Touch role="button" onPress={onPress} style={[styles.delete, { backgroundColor: useColors().card }]}>
       <Icon name="delete" size={22} color="red" />
       <Txt weight={500} color="red">
         {title}
       </Txt>
-    </Pressable>
+    </Touch>
   );
 }
 

@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Icon } from './icon';
 import { Txt } from './text';
 import { useColors } from './theme';
+import { Touch } from './touch';
 
 type Props = { name: string; amount: string; spoken?: string; first: boolean; last: boolean; onPress: () => void };
 
@@ -9,7 +10,7 @@ type Props = { name: string; amount: string; spoken?: string; first: boolean; la
 export function EditRow({ name, amount, spoken, first, last, onPress }: Props) {
   const colors = useColors();
   return (
-    <Pressable
+    <Touch
       role="button"
       accessibilityLabel={`Edit ${name}, ${spoken ?? amount}`}
       onPress={onPress}
@@ -20,7 +21,7 @@ export function EditRow({ name, amount, spoken, first, last, onPress }: Props) {
         <Txt>{amount}</Txt>
         <Icon name="edit" size={16} color="pencil" />
       </View>
-    </Pressable>
+    </Touch>
   );
 }
 

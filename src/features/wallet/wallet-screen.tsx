@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState, type ComponentProps } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { walletMonth } from '../../domain/wallet';
 import { useWallet } from '../../state/wallet';
 import { Card } from '../../ui/controls';
@@ -8,6 +8,7 @@ import { Screen } from '../../ui/screen';
 import { Stat } from '../../ui/stat';
 import { useTabBarSpace } from '../../ui/tab-bar';
 import { Txt } from '../../ui/text';
+import { Touch } from '../../ui/touch';
 import { EntrySheet } from './entry-sheet';
 import { MonthBar } from './month-bar';
 import { TotalCard } from './total-card';
@@ -43,14 +44,14 @@ export function WalletScreen() {
         </View>
         <Card style={styles.expenses}>
           <Stat name="Expenses" nameColor="expenses" color="expenses" text={money(totals.expenses)} spoken={spoken} />
-          <Pressable
+          <Touch
             role="button"
             accessibilityLabel="See all expenses"
             onPress={() => router.navigate('/expenses')}
             style={styles.seeAll}
           >
             <Txt weight={500}>See all</Txt>
-          </Pressable>
+          </Touch>
         </Card>
       </ScrollView>
       {adding && <EntrySheet onClosed={() => setAdding(false)} />}

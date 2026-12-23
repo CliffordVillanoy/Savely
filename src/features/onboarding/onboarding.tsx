@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { Image, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +7,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { useSettings } from '../../state/settings';
 import { Txt } from '../../ui/text';
 import { SETTLE, SLIDE, useColors } from '../../ui/theme';
+import { Touch } from '../../ui/touch';
 
 const PAGES = [
   { title: 'See where your\nmoney goes', picture: require('../../../docs/design/onboarding/1-wallet.webp') },
@@ -105,7 +106,7 @@ function WelcomePages({ onGone }: { onGone: () => void }) {
           </Animated.View>
         </View>
       </GestureDetector>
-      <Pressable
+      <Touch
         role="button"
         onPress={() => (page < LAST ? show(page + 1) : start())}
         style={[styles.button, { backgroundColor: colors.ink }]}
@@ -113,7 +114,7 @@ function WelcomePages({ onGone }: { onGone: () => void }) {
         <Txt weight={600} color="onInk">
           Get started
         </Txt>
-      </Pressable>
+      </Touch>
     </Animated.View>
   );
 }

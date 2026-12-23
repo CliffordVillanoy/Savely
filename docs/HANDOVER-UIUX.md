@@ -183,6 +183,9 @@ The PNG files next to the layers are 432 × 432, in case the tech stack cannot u
 |---|---|
 | Sheets open and close | 0.5 s, `cubic-bezier(.32,.72,0,1)` |
 | Screens slide in from the right, onboarding pages | 0.4 s, same curve; the screen behind moves 25% to the left |
+| Going back | The screen follows the finger from anywhere, as on iOS 26. Android's own back gesture and the back icon still work |
+| Touch | What is tapped dims to 50% at once. Number pad keys get a gray background |
+| Haptics | A small tick for each row of the month wheel, a new tab and a switch. A confirming tap after saving or deleting |
 | Rolling numbers | Each digit slides from old to new, 0.6 s, `cubic-bezier(.2,.8,.2,1)` |
 | Bars and graph | 0.5 to 0.6 s |
 | Card flip | 0.5 s around the vertical axis |

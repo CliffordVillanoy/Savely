@@ -1,10 +1,11 @@
 import { useRef } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { FIRST_YEAR, LAST_YEAR, MONTH_NAMES, monthOf, today, toMonth } from '../../domain/date';
 import { useWallet } from '../../state/wallet';
 import { Sheet, type SheetHandle } from '../../ui/sheet';
 import { Txt } from '../../ui/text';
 import { useColors } from '../../ui/theme';
+import { Touch } from '../../ui/touch';
 import { Wheel, WHEEL_HEIGHT, type WheelHandle } from '../../ui/wheel';
 
 // shortcut: the months repeat for 50 turns each way, not forever. Nobody scrolls further in one go.
@@ -44,9 +45,9 @@ export function MonthSheet({ onClosed }: { onClosed: () => void }) {
         <Wheel ref={months} label="Month" rows={MONTHS} start={(12 * TURNS) / 2 + number - 1} flex={1.3} />
         <Wheel ref={years} label="Year" rows={YEARS} start={year - FIRST_YEAR} />
       </View>
-      <Pressable role="button" onPress={turnToThisMonth} style={styles.now}>
+      <Touch role="button" onPress={turnToThisMonth} style={styles.now}>
         <Txt weight={500}>This month</Txt>
-      </Pressable>
+      </Touch>
     </Sheet>
   );
 }

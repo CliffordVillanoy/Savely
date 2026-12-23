@@ -1,12 +1,14 @@
 import { BlurTargetView, BlurView } from 'expo-blur';
 import { useRef, useState, type ComponentProps, type ComponentRef, type ReactNode } from 'react';
 import { Tabs } from 'expo-router/js-tabs';
-import { PixelRatio, Platform, Pressable, StyleSheet, useColorScheme, View } from 'react-native';
+import { PixelRatio, Platform, StyleSheet, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { tick } from './haptics';
 import { Icon } from './icon';
 import type { ICONS } from './icons';
 import { Txt } from './text';
 import { useColors } from './theme';
+import { Touch } from './touch';
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
@@ -74,14 +76,16 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
         if (!tab) return null;
         const picked = state.index === i;
         return (
-          <Pressable
+          <Touch
             key={route.key}
             role="tab"
             aria-selected={picked}
             accessibilityLabel={tab.title}
             onPress={() => {
               const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-              if (!picked && !event.defaultPrevented) navigateToTab(route.key);
+              if (picked || event.defaultPrevented) return;
+              tick();
+              navigateToTab(route.key);
             }}
             style={[styles.tab, picked && { backgroundColor: colors.tabPicked }]}
           >
@@ -89,7 +93,7 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
             <Txt size={11} line={13} weight={picked ? 600 : 500} color={picked ? 'ink' : 'tabLabel'}>
               {tab.title}
             </Txt>
-          </Pressable>
+          </Touch>
         );
       })}
     </View>

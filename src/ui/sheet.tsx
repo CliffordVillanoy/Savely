@@ -15,7 +15,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Pill } from './controls';
 import { Txt } from './text';
+import { confirm } from './haptics';
 import { SheetSurface, SLIDE, useColors } from './theme';
+import { Touch } from './touch';
 
 const MOVE = { duration: 500, easing: SLIDE };
 
@@ -126,6 +128,7 @@ export function Sheet(props: Props) {
       Alert.alert(failed, 'Please try again.');
       return;
     }
+    confirm();
     close();
   };
   useImperativeHandle(ref, () => ({ close, ask, store }));
@@ -153,9 +156,9 @@ export function Sheet(props: Props) {
   const top = (
     <View style={styles.top}>
       <View style={styles.side}>
-        <Pressable role="button" onPress={leave} style={styles.cancel}>
+        <Touch role="button" onPress={leave} style={styles.cancel}>
           <Txt>Cancel</Txt>
-        </Pressable>
+        </Touch>
       </View>
       <Txt weight={600} role="heading" numberOfLines={1} style={styles.title}>
         {title}
@@ -262,15 +265,15 @@ function QuestionBox({ title, note, yes, no, onYes, onNo }: Question & { onNo: (
           </Txt>
         )}
         {yes && (
-          <Pressable role="button" onPress={onYes} style={[button, styles.firstAnswer]}>
+          <Touch role="button" onPress={onYes} style={[button, styles.firstAnswer]}>
             <Txt weight={600} color="red">
               {yes}
             </Txt>
-          </Pressable>
+          </Touch>
         )}
-        <Pressable role="button" onPress={onNo} style={[button, !yes && styles.firstAnswer]}>
+        <Touch role="button" onPress={onNo} style={[button, !yes && styles.firstAnswer]}>
           <Txt weight={600}>{no}</Txt>
-        </Pressable>
+        </Touch>
       </Animated.View>
     </View>
   );

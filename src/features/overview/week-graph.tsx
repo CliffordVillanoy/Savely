@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import { graphStep, shortPeso, weekRange, type Week } from '../../domain/overview';
 import { Txt } from '../../ui/text';
 import { SETTLE, useColors } from '../../ui/theme';
+import { Touch } from '../../ui/touch';
 import { useMoney } from '../wallet/use-money';
 
 const PLOT = 160;
@@ -39,7 +40,7 @@ export function WeekGraph({ name, weeks, picked, onPick }: Props) {
           ? ', amounts hidden'
           : `: savings ${money(week.savings)}, expenses ${money(week.expenses)}`;
         return (
-          <Pressable
+          <Touch
             key={week.from}
             role="button"
             aria-selected={picked === i}
@@ -54,7 +55,7 @@ export function WeekGraph({ name, weeks, picked, onPick }: Props) {
             <Txt size={12} line={DATES} weight={picked === i ? 600 : 400} color={picked === i ? 'ink' : 'label'}>
               {weekRange(week)}
             </Txt>
-          </Pressable>
+          </Touch>
         );
       })}
       {hidden && (

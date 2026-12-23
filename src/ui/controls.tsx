@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { tick } from './haptics';
 import { Icon } from './icon';
 import type { ICONS } from './icons';
 import { Txt } from './text';
 import { useColors, type Colors } from './theme';
+import { Touch } from './touch';
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   return <View style={[styles.card, { backgroundColor: useColors().card }, style]}>{children}</View>;
@@ -14,7 +16,7 @@ type PillProps = { title: string; label?: string; padding?: number; disabled?: b
 export function Pill({ title, label, padding = 22, disabled, onPress }: PillProps) {
   const colors = useColors();
   return (
-    <Pressable
+    <Touch
       role="button"
       accessibilityLabel={label ?? title}
       disabled={disabled}
@@ -24,7 +26,7 @@ export function Pill({ title, label, padding = 22, disabled, onPress }: PillProp
       <Txt weight={600} color={disabled ? 'onDisabled' : 'onInk'}>
         {title}
       </Txt>
-    </Pressable>
+    </Touch>
   );
 }
 
@@ -40,7 +42,7 @@ type IconButtonProps = {
 
 export function IconButton({ icon, label, size, color, disabled, onPress, style }: IconButtonProps) {
   return (
-    <Pressable
+    <Touch
       role="button"
       accessibilityLabel={label}
       disabled={disabled}
@@ -48,7 +50,7 @@ export function IconButton({ icon, label, size, color, disabled, onPress, style 
       style={[styles.iconButton, style]}
     >
       <Icon name={icon} size={size} color={disabled ? 'disabledIcon' : color} />
-    </Pressable>
+    </Touch>
   );
 }
 
@@ -68,11 +70,14 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
       {options.map((option) => {
         const picked = option.value === value;
         return (
-          <Pressable
+          <Touch
             key={option.value}
             role="radio"
             aria-checked={picked}
-            onPress={() => onChange(option.value)}
+            onPress={() => {
+              if (!picked) tick();
+              onChange(option.value);
+            }}
             hitSlop={small ? { top: 9, bottom: 9 } : { top: 3, bottom: 3 }}
             style={[
               styles.segment,
@@ -84,7 +89,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
             <Txt size={15} line={20} weight={picked ? 600 : 500} numberOfLines={1}>
               {option.title}
             </Txt>
-          </Pressable>
+          </Touch>
         );
       })}
     </View>
