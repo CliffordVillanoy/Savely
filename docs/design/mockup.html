@@ -331,7 +331,7 @@ b{font-weight:600}
    </div>
    <div class="foot warn">Deleting the app deletes your data. Save a backup file to keep it.</div>
    <div class="fields"><button class="set wipe"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Delete all data</span></button></div>
-   <div class="foot" style="text-align:center;margin-top:28px">Savely 1.0</div>
+   <div class="foot" style="text-align:center;margin-top:28px">v0.1</div>
   </div>
 
   <section class="push spent" aria-label="Expenses" inert>
@@ -350,7 +350,7 @@ b{font-weight:600}
   <nav class="tabs" aria-label="Sections">
    <button data-to="wallet"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Wallet</button>
    <button data-to="goal"><svg class="ic" aria-hidden="true"><use href="#i-goal"/></svg>Goal</button>
-   <button data-to="overview"><svg class="ic" aria-hidden="true"><use href="#i-over"/></svg>Overview</button>
+   <button data-to="overview"><svg class="ic" aria-hidden="true"><use href="#i-over"/></svg>Insights</button>
    <button data-to="settings"><i class="ms" aria-hidden="true">settings</i>Settings</button>
   </nav>
  </div>
@@ -501,7 +501,7 @@ document.querySelectorAll('.ph').forEach((ph, n) => {
   const NAMES = {expense: 'Expense', savings: 'Savings', money: 'Monthly budget'};
 
   let month = NOW, hidden = false, type = 'expense'; // type = the list shown behind See all
-  const money = (c, sign = '') => hidden ? '••••' : (c < 0 ? '' : sign) + peso(c);
+  const money = (c, sign = '') => hidden ? '₱••••' : (c < 0 ? '' : sign) + peso(c);
   const rollMoney = (el, c) => { roll(el, money(c)); if (hidden) el.setAttribute('aria-label', 'Amount hidden'); };
   $$('.eye').forEach(eye => eye.onclick = () => {
     hidden = !hidden;
@@ -514,7 +514,7 @@ document.querySelectorAll('.ph').forEach((ph, n) => {
     const b = make('button', 'line');
     b.append(make('span', '', name), make('span', '', amount));
     b.insertAdjacentHTML('beforeend', '<svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>');
-    b.setAttribute('aria-label', `Edit ${name}, ${amount === '••••' ? 'amount hidden' : amount}`);
+    b.setAttribute('aria-label', `Edit ${name}, ${amount === '₱••••' ? 'amount hidden' : amount}`);
     b.onclick = () => act(b);
     return b;
   }

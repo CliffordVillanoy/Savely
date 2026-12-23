@@ -10,10 +10,16 @@
 
 - **Wallet:** budget, savings and expenses for each month. What is left carries over to the next month.
 - **Goal:** up to 5 savings goals, with the progress and the time left.
-- **Overview:** savings and expenses by week, and for the whole year.
+- **Insights:** savings and expenses by week, and for the whole year.
 - **Private:** no login and no account. Your data stays on your phone.
 - **Backup:** save everything to one file and restore it later. The file is not encrypted, so keep it somewhere safe.
 - **Hide amounts** with one tap, and choose light or dark mode.
+
+## Download
+
+**[Download Savely.apk](https://github.com/CliffordVillanoy/Savely/releases/latest/download/Savely.apk)** (25 MB)
+
+Open the file on your Android phone to install it. Android may ask you to allow installs from your browser first.
 
 ## Status
 

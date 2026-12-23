@@ -18,7 +18,7 @@ export const useTabBarSpace = () => useBottom() + HEIGHT + 22;
 export const TABS: Record<string, { title: string; icon: keyof typeof ICONS }> = {
   '(wallet)': { title: 'Wallet', icon: 'wallet' },
   goal: { title: 'Goal', icon: 'goal' },
-  overview: { title: 'Overview', icon: 'overview' },
+  overview: { title: 'Insights', icon: 'overview' },
   settings: { title: 'Settings', icon: 'settings' },
 };
 

@@ -6,7 +6,7 @@ import type { Entry, NewEntry } from '../domain/entry';
 
 type Wallet = {
   entries: Entry[];
-  /** The month chosen on Wallet and Overview, "2026-12". */
+  /** The month chosen on Wallet and Insights, "2026-12". */
   month: string;
   setMonth: (month: string) => void;
   hidden: boolean;

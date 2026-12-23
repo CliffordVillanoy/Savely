@@ -1,7 +1,7 @@
 import { useWallet } from '../../state/wallet';
 import { IconButton } from '../../ui/controls';
 
-/** Hides every amount on Wallet, its lists and Overview, and shows them again. */
+/** Hides every amount on Wallet, its lists and Insights, and shows them again. */
 export function EyeButton() {
   const { hidden, toggleHidden } = useWallet();
   return (

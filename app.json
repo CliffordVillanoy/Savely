@@ -12,7 +12,7 @@
     ],
     "android": {
       "package": "com.savely.app",
-      "versionCode": 3,
+      "versionCode": 4,
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#f2f2f7",

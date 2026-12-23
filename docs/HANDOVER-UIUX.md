@@ -34,7 +34,7 @@ The user is the architect and approves every design decision. Claude designs and
 |---|---|
 | Onboarding, Wallet (both sides of the Total amount card), Expenses screen, new entry, edit and delete | Approved |
 | Goal tab, one goal, new and edit goal | Approved |
-| Month wheel, Overview, Settings, light and dark mode | Approved |
+| Month wheel, Insights, Settings, light and dark mode | Approved |
 | App icon and launch screen | Approved |
 | Text size | Decided: always normal size |
 
@@ -61,7 +61,7 @@ Store amounts as whole centavos (integers), never as decimals. Store dates as ca
 
 - Keep the order in which entries were added. Lists sort by date, newest first; on the same date, the last one added comes first.
 - Maximum 5 goals.
-- Goal savings are separate from Wallet. They never change a Wallet or Overview amount.
+- Goal savings are separate from Wallet. They never change a Wallet or Insights amount.
 
 ### Wallet amounts for the chosen month
 
@@ -191,7 +191,7 @@ Rolling numbers are used for Total amount, Extra, Overspent, and a goal's Saved 
 
 ### Tab bar
 
-Wallet, Goal, Overview, Settings. The app opens on Wallet. The bar stays visible on the Expenses and goal screens. Tapping a tab closes those screens.
+Wallet, Goal, Insights, Settings. The app opens on Wallet. The bar stays visible on the Expenses and goal screens. Tapping a tab closes those screens.
 
 ### Launch screen
 
@@ -210,14 +210,14 @@ Wallet, Goal, Overview, Settings. The app opens on Wallet. The bar stays visible
 
 From top to bottom:
 
-1. **Month bar:** arrows go one month back or forward. Tapping the month name opens the month wheel. Range: January 2000 to December 2100. Future months are allowed. Wallet and Overview share the chosen month. The app starts on the current month.
+1. **Month bar:** arrows go one month back or forward. Tapping the month name opens the month wheel. Range: January 2000 to December 2100. Future months are allowed. Wallet and Insights share the chosen month. The app starts on the current month.
 2. **Total amount card**, 262 high: label with the eye icon, flip icon at the top right, the big amount, a black "Add" pill, a bar, then Savings and Expenses side by side.
    - The bar shows savings (green), expenses (yellow) and what is left (gray), with 2 between the parts.
    - The flip icon turns the card to **How Extra adds up**: Monthly budget, + Carried over, − Savings (green), − Expenses (yellow), a line, then Extra. Same height as the front, so the cards below do not move. When overspent, the last row says "Overspent" in red.
 3. **Four small cards:** Extra, Overspent, Monthly budget, Carried over. They cannot be tapped. Overspent is a gray ₱0 in a normal month and red when negative. A negative Carried over is red.
 4. **Expenses card:** the month's total in yellow, and "See all".
 
-**Eye icon:** hides every amount on Wallet, its lists and Overview as "₱••••", and shows them again. Goal amounts stay visible. While hidden, the bar is gray and nothing is red, so colors do not give an amount away. Screen readers hear "Amount hidden".
+**Eye icon:** hides every amount on Wallet, its lists and Insights as "₱••••", and shows them again. Goal amounts stay visible. While hidden, the bar is gray and nothing is red, so colors do not give an amount away. Screen readers hear "Amount hidden".
 
 ### Expenses screen (See all)
 
@@ -273,7 +273,9 @@ From top to bottom:
 - Bottom sheet with Cancel, "Month" and Done, and two iOS wheels: month and year. The months repeat without an end; the years run from 2000 to 2100.
 - "This month" below it turns the wheels to the current month. Nothing changes until Done.
 
-### Overview
+### Insights
+
+This tab was called "Overview" before. The code and the picture files still use `overview` in their names.
 
 - The same month bar as Wallet.
 - **Month card:** "Whole month" with the eye icon, Savings and Expenses, then the graph.
@@ -375,7 +377,7 @@ The number is the stage and the step in the customer journey. Dark mode exists f
 | 5.7 | Edit the goal | [5-07-goal-edit.webp](design/screens/5-07-goal-edit.webp) |
 | 5.8 | Delete the goal | [5-08-goal-delete.webp](design/screens/5-08-goal-delete.webp) |
 | 5.9 | Goal reached | [5-09-goal-reached.webp](design/screens/5-09-goal-reached.webp) |
-| 6.1 | Overview | [6-01-overview.webp](design/screens/6-01-overview.webp) |
+| 6.1 | Insights | [6-01-overview.webp](design/screens/6-01-overview.webp) |
 | 6.2 | One week | [6-02-overview-week.webp](design/screens/6-02-overview-week.webp) |
 | 6.3 | Whole year | [6-03-overview-year.webp](design/screens/6-03-overview-year.webp) |
 | 6.4 | Amounts hidden | [6-04-overview-hidden.webp](design/screens/6-04-overview-hidden.webp) |
@@ -389,6 +391,6 @@ The number is the stage and the step in the customer journey. Dark mode exists f
 | 8.3 | New entry | [8-03-dark-entry.webp](design/screens/8-03-dark-entry.webp) |
 | 8.4 | Expenses | [8-04-dark-list.webp](design/screens/8-04-dark-list.webp) |
 | 8.5 | Goals | [8-05-dark-goals.webp](design/screens/8-05-dark-goals.webp) |
-| 8.6 | Overview | [8-06-dark-overview.webp](design/screens/8-06-dark-overview.webp) |
+| 8.6 | Insights | [8-06-dark-overview.webp](design/screens/8-06-dark-overview.webp) |
 | 8.7 | Launch screen | [8-07-dark-launch.webp](design/screens/8-07-dark-launch.webp) |
 | 8.8 | Welcome | [8-08-dark-welcome.webp](design/screens/8-08-dark-welcome.webp) |
