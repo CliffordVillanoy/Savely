@@ -40,6 +40,8 @@ The user is the architect and approves every design decision. Claude designs and
 
 **MVP:** decided by the architect on 2026-12-23. The app as built, version 0.1, is the MVP, with every change made since the first idea. Where the first idea differs, this file is right: the app opens on Wallet instead of a goal-only home, and there is no Deductions card, because it always equals Expenses.
 
+**Version 0.1.1:** six new features, approved on 2026-12-23 and not built yet. They have their own file: [HANDOVER-V0.1.1.md](HANDOVER-V0.1.1.md). This file and the pictures here describe version 0.1.
+
 ## 1. Fixed requirements
 
 - Native mobile app, Android first. iOS may follow.
@@ -235,6 +237,7 @@ From top to bottom:
 ### New entry sheet
 
 - Opens from "Add" on Wallet. Cancel at the top left, title "New entry", Save at the top right.
+- Expense, Savings and Monthly budget each keep their own amount and label. Save adds only the type that is shown.
 - Switch: Expense (chosen first), Savings, Monthly budget.
 - Big amount, then the fields, then the number pad.
 - Expense has "Label" with the hint "Electricity, food…". Monthly budget has "From" with the hint "Income". Savings has no text field. Labels can be 40 characters.
@@ -331,7 +334,7 @@ For a goal without savings, leave out "and its ₱… savings".
 
 Decided 2026-12-22: the app is built with React Native and Expo (TypeScript), Android first. The same code can serve a later iOS app.
 
-Offered and not added: app lock, daily reminder.
+Offered and not added: daily reminder. App lock is part of version 0.1.1.
 
 ## 7. Not tested yet
 
