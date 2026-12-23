@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router/js-tabs';
-import { TabBar } from '../../ui/tab-bar';
+import { BlurredUnderTabBar, TabBar } from '../../ui/tab-bar';
 import { useColors } from '../../ui/theme';
 
 export default function TabsLayout() {
@@ -7,6 +7,7 @@ export default function TabsLayout() {
   return (
     <Tabs
       tabBar={(props) => <TabBar {...props} />}
+      screenLayout={({ children }) => <BlurredUnderTabBar>{children}</BlurredUnderTabBar>}
       backBehavior="none"
       screenOptions={{ headerShown: false, popToTopOnBlur: true, sceneStyle: { backgroundColor: bg } }}
     >

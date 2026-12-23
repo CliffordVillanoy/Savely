@@ -125,8 +125,9 @@ function Back({ totals }: { totals: Props['totals'] }) {
 type LineProps = { name: string; amount: string; color?: keyof Colors; amountColor?: keyof Colors; weight?: 400 | 600 };
 
 function Line({ name, amount, color = 'ink', amountColor = color, weight }: LineProps) {
+  const { spoken } = useMoney();
   return (
-    <View accessible style={styles.line}>
+    <View accessible accessibilityLabel={`${name}, ${spoken ?? amount}`} style={styles.line}>
       <Txt color={color} weight={weight}>
         {name}
       </Txt>

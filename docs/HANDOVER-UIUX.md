@@ -2,7 +2,7 @@
 
 Date: 2026-12-22. From: UI/UX chat. To: the coding chat.
 
-Savely is an offline app for one person to track a monthly budget, savings, expenses and goals in Philippine pesos. The design is finished. No app code exists yet.
+Savely is an offline app for one person to track a monthly budget, savings, expenses and goals in Philippine pesos. The design is finished, and every screen is built (version 0.1).
 
 ## Start here
 
@@ -37,6 +37,8 @@ The user is the architect and approves every design decision. Claude designs and
 | Month wheel, Insights, Settings, light and dark mode | Approved |
 | App icon and launch screen | Approved |
 | Text size | Decided: always normal size |
+
+**MVP:** decided by the architect on 2026-12-23. The app as built, version 0.1, is the MVP, with every change made since the first idea. Where the first idea differs, this file is right: the app opens on Wallet instead of a goal-only home, and there is no Deductions card, because it always equals Expenses.
 
 ## 1. Fixed requirements
 
@@ -114,7 +116,7 @@ Sizes are in dp, for text in sp with scaling off. The mockup screen is 390 × 84
 | Empty bar, switch background | `#e3e3e9` | `#787880` at 36% |
 | Chosen side of a switch | `#ffffff` | `#6c6c70` |
 | Lines | `#e5e5ea` | `#787880` at 36% |
-| Tab bar | `#ffffff` at 78%, blurred | `#2c2c2e` at 85%, blurred |
+| Tab bar (on Android 11 and older: 95%, no blur) | `#ffffff` at 78%, blurred | `#2c2c2e` at 85%, blurred |
 | Tab bar labels, not chosen | `#55555a` | `#b4b4b8` |
 | Chosen tab, tapped week | black at 6% | white at 14% |
 | Gray (disabled) Save button | `#d1d1d6`, text `#55555a` | `#48484a`, text `#b4b4b8` |
