@@ -12,31 +12,38 @@ const ROWS = [
   ['.', '0', BACKSPACE],
 ];
 
+type Props = { onKey: (key: string) => void; noPoint?: boolean; noDelete?: boolean; disabled?: boolean };
+
 /** Makes room for the phone's keyboard while a text field is in use. */
-export function NumberPad({ onKey }: { onKey: (key: string) => void }) {
+export function NumberPad({ onKey, noPoint, noDelete, disabled }: Props) {
   const colors = useColors();
   if (useKeyboardOpen()) return null;
   return (
-    <View style={styles.pad}>
+    <View style={[styles.pad, disabled && styles.waiting]}>
       {ROWS.map((row) => (
         <View key={row[0]} style={styles.row}>
-          {row.map((key) => (
-            <Pressable
-              key={key}
-              role="button"
-              accessibilityLabel={key === BACKSPACE ? 'Delete' : key === '.' ? 'Point' : key}
-              onPress={() => onKey(key)}
-              style={({ pressed }) => [styles.key, pressed && { backgroundColor: colors.track }]}
-            >
-              {key === BACKSPACE ? (
-                <Icon name="backspace" size={32} />
-              ) : (
-                <Txt size={28} line={34} weight={500}>
-                  {key}
-                </Txt>
-              )}
-            </Pressable>
-          ))}
+          {row.map((key) =>
+            (noPoint && key === '.') || (noDelete && key === BACKSPACE) ? (
+              <View key={key} style={styles.key} />
+            ) : (
+              <Pressable
+                key={key}
+                disabled={disabled}
+                role="button"
+                accessibilityLabel={key === BACKSPACE ? 'Delete' : key === '.' ? 'Point' : key}
+                onPress={() => onKey(key)}
+                style={({ pressed }) => [styles.key, pressed && { backgroundColor: colors.track }]}
+              >
+                {key === BACKSPACE ? (
+                  <Icon name="backspace" size={32} />
+                ) : (
+                  <Txt size={28} line={34} weight={500}>
+                    {key}
+                  </Txt>
+                )}
+              </Pressable>
+            ),
+          )}
         </View>
       ))}
     </View>
@@ -46,6 +53,7 @@ export function NumberPad({ onKey }: { onKey: (key: string) => void }) {
 const styles = StyleSheet.create({
   // 58 per key, and less only when a short phone has no room for it.
   pad: { height: 244, flexShrink: 1, gap: 4 },
+  waiting: { opacity: 0.35 },
   row: { flex: 1, flexDirection: 'row', gap: 4 },
   key: { flex: 1, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
 });

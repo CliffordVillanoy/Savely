@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { EntryType } from './entry.ts';
-import { graphStep, monthWeeks, shortPeso, weekRange, yearTotals } from './overview.ts';
+import { graphStep, labelTotals, monthWeeks, shortPeso, weekRange, yearTotals } from './overview.ts';
 
 const entry = (type: EntryType, pesos: number, date: string) => ({ type, cents: pesos * 100, date });
 
@@ -67,4 +67,17 @@ test('shortens amounts beside the graph', () => {
   assert.equal(shortPeso(50000), '₱500');
   assert.equal(shortPeso(100000), '₱1K');
   assert.equal(shortPeso(150000000), '₱1.5M');
+});
+
+test('adds up expenses by label, whatever their capitals, and puts the smallest ones together', () => {
+  const spend = (label: string, cents: number, date = '2026-12-10') => ({ type: 'expense' as const, label, cents, date });
+  const few = [spend('food', 100), spend('Rent', 899), spend('Food', 1), spend('Rent', 5, '2026-11-10'), spend('Expense', 0.001)];
+  assert.deepEqual(
+    labelTotals([...few, { ...spend('Savings', 9), type: 'savings' }], '2026-12').map(({ label, percent }) => [label, percent]),
+    [['Rent', '90%'], ['food', '10%'], ['No label', '<1%']],
+  );
+  const many = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((label, i) => spend(label, 70 - i * 10));
+  assert.deepEqual(labelTotals(many.slice(0, 6), '2026-12').length, 6);
+  assert.deepEqual(labelTotals(many, '2026-12').map(({ label, cents }) => [label, cents]).slice(4), [['e', 30], ['Other (2)', 30]]);
+  assert.deepEqual(labelTotals([], '2026-12'), []);
 });

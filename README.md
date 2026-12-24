@@ -8,16 +8,18 @@
 
 ## Features
 
-- **Wallet:** budget, savings and expenses for each month. What is left carries over to the next month.
+- **Wallet:** budget, savings and expenses for each month. What is left carries over to the next month, or moves to a goal.
+- **Bills:** expenses that Savely adds every month.
 - **Goal:** up to 5 savings goals, with the progress and the time left.
-- **Insights:** savings and expenses by week, and for the whole year.
-- **Private:** no login and no account. Your data stays on your phone.
+- **Insights:** savings and expenses by week, by label, and for the whole year.
+- **Private:** no login and no account. Your data stays on your phone. App lock opens Savely with a fingerprint or a PIN.
 - **Backup:** save everything to one file and restore it later. The file is not encrypted, so keep it somewhere safe.
+- **CSV:** export your entries to Excel, and import them from a CSV file.
 - **Hide amounts** with one tap, and choose light or dark mode.
 
 ## Status
 
-Version 0.1, an early test version. It is not on Google Play yet.
+Version 0.1.1, an early test version. It is not on Google Play yet.
 
 ## Run it
 
@@ -43,7 +45,7 @@ React Native and Expo (SDK 58), TypeScript, and SQLite on the phone.
 | Folder | What is in it |
 |---|---|
 | `src/domain` | Rules and calculations, without any React or database code |
-| `src/data` | Saving and reading: SQLite and backup files |
+| `src/data` | Saving and reading: SQLite, files and the phone's lock |
 | `src/state` | What the screens share |
 | `src/ui` | Shared parts, such as sheets, buttons and colors |
 | `src/features` | The screens |

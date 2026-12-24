@@ -2,12 +2,18 @@
 
 Date: 2026-12-23. From: UI/UX chat. To: the coding chat.
 
-Six new features on top of version 0.1. The architect approved all 59 screens on 2026-12-23. Nothing is built yet.
+Six new features on top of version 0.1. The architect approved 59 screens on 2026-12-23, and new PIN screens on 2026-12-24.
+
+**Built on 2026-12-24**, as described here, with three differences:
+
+- **Older Excel files:** Import CSV also reads files with the old Windows letters (Windows-1252), so that ñ stays ñ.
+- **Screenshots:** while App lock is on, Android blocks screenshots of Savely. This is also what hides amounts in the list of recent apps. The note below App lock says so.
+- **Editing moved money** has the same limits as moving it: no more than Extra, and no more than the goal needs.
 
 ## Start here
 
 1. Read [HANDOVER-UIUX.md](HANDOVER-UIUX.md) first. All its rules still apply: colors, text, spacing, motion, amounts. This file lists only what is new or different.
-2. Look through [design/v0.1.1/screens.html](design/v0.1.1/screens.html): all 59 screens, light and dark.
+2. Look through [design/v0.1.1/screens.html](design/v0.1.1/screens.html): all 60 screens, light and dark.
 3. Tap through [design/v0.1.1/mockup.html](design/v0.1.1/mockup.html) with internet on. The menus below the left phone choose which error to show. The right phone starts locked, with PIN 1234.
 
 Rules marked **(detail)** were not shown to the architect as a picture or a question. They are Claude's proposals. Build them this way, and list them when you report, so that the architect can change them.
@@ -99,10 +105,26 @@ The features do not depend on each other, except that all of them touch the back
 **PIN**
 
 - Savely's own PIN, 4 digits. It is typed twice to set it. When the two differ: "The PINs don’t match. Start again."
-- Wrong PIN: the dots shake, and "Wrong PIN. Try again."
-- After 5 wrong tries: "Too many tries. Wait 30 seconds.", counting down, with the number pad gray. **(detail)** Closing the app does not reset the tries or the wait.
+- After 5 wrong tries: "Too many tries. Wait 30 seconds.", counting down, with red circles and the number pad gray. The modal does not open on this fifth try. **(detail)** Closing the app does not reset the tries or the wait.
 - "Forgot PIN?" on the lock screen asks for the phone's own fingerprint or lock ("Confirm it’s you"), then the user sets a new PIN. No data is lost. The architect approved this, knowing that whoever knows the phone's PIN can also open Savely.
 - **(detail)** "Forgot PIN?" on a phone without any screen lock: "No screen lock on this phone. Set one in the settings of your phone first." with OK.
+
+**PIN screen (new, 2026-12-24)**
+
+- A lock replaces the Savely mark on every screen where a PIN is typed. One color: `ink`, with the keyhole in `bg`. No green or yellow. The drawing is the `.padlock` SVG in the mockup, 112 × 124.
+- The screen behind Android's fingerprint window keeps the Savely mark.
+- Tapping the lock opens nothing. It is a nudge: the lock wiggles, the four circles hop one after the other, and "Tap the numbers to enter your PIN" shows in gray below them until the first digit. During the 30 seconds of waiting it does nothing.
+- The delete key is hidden while no digit is typed. It shows from the first digit and hides again when the last one is deleted. Its place stays empty, so the other keys do not move. This is only for the PIN, not for the number pad for amounts.
+- **(detail)** With "Remove animations" on, only the text shows. Screen readers hear the lock as a button: "Locked. Show how to open".
+
+**Incorrect PIN (new, 2026-12-24)**
+
+- The four circles turn red and shake, and a modal opens in the center of the screen: "You entered an incorrect PIN." and below it "For safety, please enter the correct PIN."
+- Two buttons side by side: "Reset PIN" on the left is the main button (`ink`), "Retry" on the right is gray.
+- "Retry" closes the modal and empties the circles. **(detail)** The back button does the same, a tap beside the modal does nothing.
+- "Reset PIN" does the same as "Forgot PIN?": the phone's own fingerprint or lock first, then a new PIN. No data is lost. "Forgot PIN?" stays on the lock screen.
+- **(detail)** The modal also opens when the PIN is asked in Settings. After "Reset PIN" there, the user is back in Settings with the new PIN, and the lock stays on.
+- When the two PINs differ while choosing one, there is no modal. That text stays as it was.
 
 **When it locks (detail)**
 
@@ -256,7 +278,7 @@ The design was tested in a browser only. Check on a real phone:
 | 4.2 | Turn it on | Fingerprint, PIN or a red Cancel | [light](design/v0.1.1/screens/4-02-light.webp), [dark](design/v0.1.1/screens/4-02-dark.webp) |
 | 4.3 | Fingerprint | Confirm it once | [light](design/v0.1.1/screens/4-03-light.webp), [dark](design/v0.1.1/screens/4-03-dark.webp) |
 | 4.4 | On, with fingerprint | Switch to PIN at any time | [light](design/v0.1.1/screens/4-04-light.webp), [dark](design/v0.1.1/screens/4-04-dark.webp) |
-| 4.5 | Choose a PIN | Four digits | [light](design/v0.1.1/screens/4-05-light.webp), [dark](design/v0.1.1/screens/4-05-dark.webp) |
+| 4.5 | Choose a PIN | The delete key shows once there is a digit | [light](design/v0.1.1/screens/4-05-light.webp), [dark](design/v0.1.1/screens/4-05-dark.webp) |
 | 4.6 | Repeat the PIN | Against typing mistakes | [light](design/v0.1.1/screens/4-06-light.webp), [dark](design/v0.1.1/screens/4-06-dark.webp) |
 | 4.7 | PINs differ | Start again | [light](design/v0.1.1/screens/4-07-light.webp), [dark](design/v0.1.1/screens/4-07-dark.webp) |
 | 4.8 | On, with PIN | “Change PIN” appears | [light](design/v0.1.1/screens/4-08-light.webp), [dark](design/v0.1.1/screens/4-08-dark.webp) |
@@ -266,9 +288,10 @@ The design was tested in a browser only. Check on a real phone:
 | 4.12 | Open with fingerprint | Android shows its own window | [light](design/v0.1.1/screens/4-12-light.webp), [dark](design/v0.1.1/screens/4-12-dark.webp) |
 | 4.13 | Window closed | “Unlock” opens it again | [light](design/v0.1.1/screens/4-13-light.webp), [dark](design/v0.1.1/screens/4-13-dark.webp) |
 | 4.14 | Open with PIN | Every time Savely opens | [light](design/v0.1.1/screens/4-14-light.webp), [dark](design/v0.1.1/screens/4-14-dark.webp) |
-| 4.15 | Wrong PIN | The dots shake | [light](design/v0.1.1/screens/4-15-light.webp), [dark](design/v0.1.1/screens/4-15-dark.webp) |
+| 4.15 | Incorrect PIN | Red circles. Reset PIN is the main button | [light](design/v0.1.1/screens/4-15-light.webp), [dark](design/v0.1.1/screens/4-15-dark.webp) |
 | 4.16 | 5 wrong tries | Wait 30 seconds | [light](design/v0.1.1/screens/4-16-light.webp), [dark](design/v0.1.1/screens/4-16-dark.webp) |
 | 4.17 | Forgot PIN? | The phone’s own lock confirms it’s you | [light](design/v0.1.1/screens/4-17-light.webp), [dark](design/v0.1.1/screens/4-17-dark.webp) |
+| 4.18 | Tap the lock | A nudge to type the PIN | [light](design/v0.1.1/screens/4-18-light.webp), [dark](design/v0.1.1/screens/4-18-dark.webp) |
 | 5.1 | Insights | Below the graph | [light](design/v0.1.1/screens/5-01-light.webp), [dark](design/v0.1.1/screens/5-01-dark.webp) |
 | 5.2 | Expenses by label | Largest first, with its share | [light](design/v0.1.1/screens/5-02-light.webp), [dark](design/v0.1.1/screens/5-02-dark.webp) |
 | 5.3 | Many labels | The five largest, then Other | [light](design/v0.1.1/screens/5-03-light.webp), [dark](design/v0.1.1/screens/5-03-dark.webp) |

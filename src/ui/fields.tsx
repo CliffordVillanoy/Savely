@@ -2,7 +2,10 @@ import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { Children, type ReactNode } from 'react';
 import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
 import { FIRST_YEAR, fromIsoDate, LAST_YEAR, shortDate, toIsoDate } from '../domain/date';
+import { Switch } from './controls';
+import { tick } from './haptics';
 import { Icon } from './icon';
+import type { ICONS } from './icons';
 import { FONT, Txt } from './text';
 import { useColors } from './theme';
 import { Touch } from './touch';
@@ -65,6 +68,27 @@ export function DateField({ value, latest = LAST_DAY, onChange }: DateFieldProps
   );
 }
 
+type SwitchFieldProps = { icon?: keyof typeof ICONS; name: string; on: boolean; onChange: (on: boolean) => void };
+
+export function SwitchField({ icon, name, on, onChange }: SwitchFieldProps) {
+  return (
+    <Touch
+      role="switch"
+      accessibilityLabel={name}
+      aria-checked={on}
+      onPress={() => {
+        tick();
+        onChange(!on);
+      }}
+      style={styles.field}
+    >
+      {icon && <Icon name={icon} />}
+      <Txt style={styles.name}>{name}</Txt>
+      <Switch on={on} />
+    </Touch>
+  );
+}
+
 type AmountFieldProps = { name: string; text: string; empty: boolean; active: boolean; onPress: () => void };
 
 /** An amount the number pad types into while it is active. */
@@ -105,6 +129,7 @@ export function DeleteRow({ title, onPress }: { title: string; onPress: () => vo
 const styles = StyleSheet.create({
   fields: { borderRadius: 20, paddingHorizontal: 16 },
   field: { height: 54, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  name: { flex: 1 },
   input: { flex: 1, height: 53, padding: 0, textAlign: 'right', fontFamily: FONT[400], fontSize: 17 },
   typed: { borderBottomWidth: 2, paddingTop: 4, paddingBottom: 2 },
   delete: { height: 50, borderRadius: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },

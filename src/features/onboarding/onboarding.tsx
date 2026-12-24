@@ -5,9 +5,9 @@ import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } fro
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import { useSettings } from '../../state/settings';
+import { WideButton } from '../../ui/controls';
 import { Txt } from '../../ui/text';
 import { SETTLE, SLIDE, useColors } from '../../ui/theme';
-import { Touch } from '../../ui/touch';
 
 const PAGES = [
   { title: 'See where your\nmoney goes', picture: require('../../../docs/design/onboarding/1-wallet.webp') },
@@ -35,7 +35,7 @@ function WelcomePages({ onGone }: { onGone: () => void }) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { saveWelcomed } = useSettings();
+  const { save } = useSettings();
   const [page, setPage] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const pagesX = useSharedValue(0);
@@ -48,7 +48,7 @@ function WelcomePages({ onGone }: { onGone: () => void }) {
   const start = () => {
     setLeaving(true);
     try {
-      saveWelcomed();
+      save('welcomed', 'yes');
     } catch {
       // The user still gets in. The pages only show once more next time.
     }
@@ -106,15 +106,9 @@ function WelcomePages({ onGone }: { onGone: () => void }) {
           </Animated.View>
         </View>
       </GestureDetector>
-      <Touch
-        role="button"
-        onPress={() => (page < LAST ? show(page + 1) : start())}
-        style={[styles.button, { backgroundColor: colors.ink }]}
-      >
-        <Txt weight={600} color="onInk">
-          Get started
-        </Txt>
-      </Touch>
+      <View style={styles.button}>
+        <WideButton title="Get started" onPress={() => (page < LAST ? show(page + 1) : start())} />
+      </View>
     </Animated.View>
   );
 }
@@ -144,5 +138,5 @@ const styles = StyleSheet.create({
   picture: { width: 290, height: 290, maxWidth: '100%', maxHeight: '100%' },
   image: { width: '100%', height: '100%' },
   title: { height: 116, textAlign: 'center', letterSpacing: -0.7 },
-  button: { height: 52, borderRadius: 26, marginHorizontal: 24, alignItems: 'center', justifyContent: 'center' },
+  button: { marginHorizontal: 24 },
 });

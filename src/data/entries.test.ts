@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import { deleteEntry, insertEntry, readEntries, updateEntry } from './entries.ts';
 import { open } from './test-database.ts';
 
+const alone = { billId: null, billDay: null, goalId: null };
 const food = { type: 'expense', cents: 9950, label: 'Food', date: '2026-12-22' } as const;
 
 test('reads entries back in the order they were added', () => {
@@ -13,8 +14,8 @@ test('reads entries back in the order they were added', () => {
   const first = insertEntry(db, food);
   const second = insertEntry(db, { ...food, type: 'budget', label: "Mom's gift", date: '2026-01-01' });
   assert.deepEqual(readEntries(db), [
-    { ...food, id: first },
-    { ...food, type: 'budget', label: "Mom's gift", date: '2026-01-01', id: second },
+    { ...food, ...alone, id: first },
+    { ...food, type: 'budget', label: "Mom's gift", date: '2026-01-01', ...alone, id: second },
   ]);
   assert.ok(second > first);
 });
@@ -25,8 +26,8 @@ test('changes only the edited entry', () => {
   const second = insertEntry(db, food);
   updateEntry(db, { ...food, id: first, cents: 100, label: 'Rice', date: '2026-11-30' });
   assert.deepEqual(readEntries(db), [
-    { ...food, id: first, cents: 100, label: 'Rice', date: '2026-11-30' },
-    { ...food, id: second },
+    { ...food, ...alone, id: first, cents: 100, label: 'Rice', date: '2026-11-30' },
+    { ...food, ...alone, id: second },
   ]);
 });
 

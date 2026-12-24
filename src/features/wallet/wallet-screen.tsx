@@ -1,25 +1,30 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState, type ComponentProps } from 'react';
+import { useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { monthOf, today } from '../../domain/date';
+import { goalLeft } from '../../domain/goal';
 import { walletMonth } from '../../domain/wallet';
 import { useWallet } from '../../state/wallet';
-import { Card } from '../../ui/controls';
+import { Card, IconButton } from '../../ui/controls';
 import { Screen } from '../../ui/screen';
 import { Stat } from '../../ui/stat';
 import { useTabBarSpace } from '../../ui/tab-bar';
 import { Txt } from '../../ui/text';
 import { Touch } from '../../ui/touch';
+import { BackupCard } from './backup-card';
 import { EntrySheet } from './entry-sheet';
 import { MonthBar } from './month-bar';
+import { MoveSheet } from './move-sheet';
 import { TotalCard } from './total-card';
 import { useMoney } from './use-money';
 
 export function WalletScreen() {
   const router = useRouter();
-  const { entries, month } = useWallet();
+  const { entries, goals, month } = useWallet();
   const { money, hidden, spoken } = useMoney();
   const totals = useMemo(() => walletMonth(entries, month), [entries, month]);
-  const [adding, setAdding] = useState(false);
+  const [open, setOpen] = useState<'new entry' | 'move' | null>(null);
+  const canMove = month === monthOf(today()) && totals.extra > 0 && goals.some((goal) => goalLeft(goal) > 0);
 
   // Colors must not give a hidden amount away.
   const overspentColor = hidden ? 'ink' : totals.overspent ? 'red' : 'zero';
@@ -33,9 +38,20 @@ export function WalletScreen() {
         contentContainerStyle={[styles.content, { paddingBottom: useTabBarSpace() }]}
       >
         <MonthBar />
-        <TotalCard totals={totals} onAdd={() => setAdding(true)} />
+        <BackupCard />
+        <TotalCard totals={totals} onAdd={() => setOpen('new entry')} />
         <View style={styles.pair}>
-          <Tile name="Extra" text={money(totals.extra)} spoken={spoken} roll />
+          <Tile name="Extra" text={money(totals.extra)} spoken={spoken} roll>
+            {canMove && (
+              <IconButton
+                icon="goal"
+                size={22}
+                label="Move Extra to a goal"
+                onPress={() => setOpen('move')}
+                style={styles.move}
+              />
+            )}
+          </Tile>
           <Tile name="Overspent" text={money(totals.overspent)} spoken={spoken} color={overspentColor} roll />
         </View>
         <View style={styles.pair}>
@@ -54,15 +70,17 @@ export function WalletScreen() {
           </Touch>
         </Card>
       </ScrollView>
-      {adding && <EntrySheet onClosed={() => setAdding(false)} />}
+      {open === 'new entry' && <EntrySheet onClosed={() => setOpen(null)} />}
+      {open === 'move' && <MoveSheet onClosed={() => setOpen(null)} />}
     </Screen>
   );
 }
 
-function Tile(props: ComponentProps<typeof Stat>) {
+function Tile({ children, ...stat }: ComponentProps<typeof Stat> & { children?: ReactNode }) {
   return (
     <Card style={styles.tile}>
-      <Stat {...props} />
+      <Stat {...stat} />
+      {children}
     </Card>
   );
 }
@@ -72,6 +90,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 16, gap: 12 },
   pair: { flexDirection: 'row', gap: 12 },
   tile: { flex: 1 },
+  move: { position: 'absolute', top: 4, right: 4 },
   expenses: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   seeAll: { height: 44, paddingHorizontal: 8, justifyContent: 'center' },
 });

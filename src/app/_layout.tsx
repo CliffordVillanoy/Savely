@@ -9,8 +9,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AppLock } from '../features/lock/app-lock';
 import { Onboarding } from '../features/onboarding/onboarding';
-import { GoalsProvider } from '../state/goals';
 import { SettingsProvider } from '../state/settings';
 import { WalletProvider } from '../state/wallet';
 import { PageBehindSheets } from '../ui/sheet';
@@ -31,15 +31,15 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <StatusBar style="auto" />
         <WalletProvider>
-          <GoalsProvider>
-            <SettingsProvider>
+          <SettingsProvider>
+            <AppLock>
               <Onboarding>
                 <PageBehindSheets>
                   <Slot />
                 </PageBehindSheets>
               </Onboarding>
-            </SettingsProvider>
-          </GoalsProvider>
+            </AppLock>
+          </SettingsProvider>
         </WalletProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

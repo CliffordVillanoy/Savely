@@ -1,12 +1,17 @@
 import type { Database } from './database.ts';
 
-/** A setting is missing until it is first saved. */
+/** A setting is missing until it is first saved. Dates are calendar dates, "2026-12-22". */
 export type Settings = {
   look?: 'light' | 'dark';
-  /** Calendar date, "2026-12-22". */
   lastBackup?: string;
   /** Set once the welcome pages are done. */
   welcomed?: 'yes';
+  /** The monthly backup card on Wallet. On until it is turned off. */
+  reminder?: 'on' | 'off';
+  /** The day the user closed that card. */
+  reminderHidden?: string;
+  /** How Savely opens. The PIN itself is not here, see pin.ts. */
+  lock?: 'finger' | 'pin' | 'off';
 };
 
 export const readSettings = (db: Database): Settings =>

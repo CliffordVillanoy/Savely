@@ -20,6 +20,13 @@ const LISTS = [
   { value: 'budget', title: 'Monthly budget', color: 'ink', total: 'budget', empty: 'No monthly budget', flex: 1.35 },
 ] as const;
 
+const badgeOf = ({ billId, goalId }: Entry) =>
+  billId
+    ? ({ icon: 'event-repeat', spoken: 'every month' } as const)
+    : goalId
+      ? ({ icon: 'goal', spoken: 'moved to a goal' } as const)
+      : undefined;
+
 /** Every expense, saving or budget entry of the chosen month. Tapping one edits it. */
 export function EntriesScreen() {
   const router = useRouter();
@@ -55,6 +62,7 @@ export function EntriesScreen() {
         renderItem={({ item, index, section }) => (
           <EditRow
             name={item.label}
+            badge={badgeOf(item)}
             amount={money(item.cents)}
             spoken={spoken}
             first={index === 0}

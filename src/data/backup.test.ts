@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { packBackup, readBackup } from '../domain/backup.ts';
 import { replaceAll } from './backup.ts';
+import { readBills, saveEntry } from './bills.ts';
 import { migrate } from './database.ts';
 import { insertEntry, readEntries } from './entries.ts';
-import { insertGoal, insertSaving, readGoals } from './goals.ts';
+import { insertGoal, insertSaving, moveExtra, readGoals } from './goals.ts';
 import { readSettings, saveSetting } from './settings.ts';
 import { open } from './test-database.ts';
 
@@ -21,6 +23,7 @@ function filled() {
 test('replaces all entries and goals and keeps the settings', () => {
   const db = filled();
   replaceAll(db, {
+    bills: [],
     entries: [{ ...food, label: 'B' }, { ...food, label: 'A' }],
     goals: [
       { ...phone, name: 'Laptop', savings: [] },
@@ -37,7 +40,7 @@ test('replaces all entries and goals and keeps the settings', () => {
 
 test('deletes everything when there is nothing to put back', () => {
   const db = filled();
-  replaceAll(db, { entries: [], goals: [] });
+  replaceAll(db, { bills: [], entries: [], goals: [] });
   assert.deepEqual([readEntries(db), readGoals(db)], [[], []]);
   assert.equal(db.getAllSync('SELECT id FROM goal_savings').length, 0);
 });
@@ -45,7 +48,7 @@ test('deletes everything when there is nothing to put back', () => {
 test('keeps the old data when the new data cannot be stored', () => {
   const db = filled();
   const before = [readEntries(db), readGoals(db)];
-  assert.throws(() => replaceAll(db, { entries: [food, { ...food, cents: 0 }], goals: [] }));
+  assert.throws(() => replaceAll(db, { bills: [], entries: [food, { ...food, cents: 0 }], goals: [] }));
   assert.deepEqual([readEntries(db), readGoals(db)], before);
   insertEntry(db, food); // and the phone can still save
   assert.equal(readEntries(db).length, 2);
@@ -62,7 +65,7 @@ test('settings start empty, and the newest value counts', () => {
 
 test('adds settings to a phone that already has data, and keeps it', () => {
   const { db } = open(':memory:', 2);
-  insertEntry(db, food);
+  db.execSync("INSERT INTO entries (type, cents, label, date) VALUES ('expense', 100, 'Food', '2026-12-22')");
   migrate(db);
   saveSetting(db, 'look', 'dark');
   assert.equal(readEntries(db).length, 1);
@@ -72,6 +75,24 @@ test('a new phone sees the welcome pages, and deleting all data does not bring t
   const { db } = open();
   assert.equal(readSettings(db).welcomed, undefined);
   saveSetting(db, 'welcomed', 'yes');
-  replaceAll(db, { entries: [], goals: [] });
+  replaceAll(db, { bills: [], entries: [], goals: [] });
   assert.equal(readSettings(db).welcomed, 'yes');
+});
+
+test('a backup brings bills and moved money back with their links', () => {
+  const from = open().db;
+  const phoneId = insertGoal(from, phone);
+  saveEntry(from, { ...food, date: '2026-11-30' }, { monthly: true }, '2026-12');
+  moveExtra(from, { id: phoneId, name: phone.name }, { cents: 700, date: '2026-12-02' });
+  const text = packBackup({ bills: readBills(from), entries: readEntries(from), goals: readGoals(from) }, '2026-12-22');
+
+  const db = filled(); // other ids than in the file
+  replaceAll(db, readBackup(text)!);
+  const [bill] = readBills(db);
+  const [november, december, moved] = readEntries(db);
+  assert.deepEqual([bill.day, bill.filled, november.billId, december.billId], [30, '2026-12', bill.id, bill.id]);
+  const [goal] = readGoals(db);
+  assert.equal(moved.goalId, goal.id);
+  assert.equal(goal.savings[0].entryId, moved.id);
+  assert.equal(readEntries(db).length, 3);
 });

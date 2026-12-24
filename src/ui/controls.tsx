@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import { tick } from './haptics';
 import { Icon } from './icon';
 import type { ICONS } from './icons';
@@ -30,6 +31,17 @@ export function Pill({ title, label, padding = 22, disabled, onPress }: PillProp
   );
 }
 
+/** The black button that fills the width. */
+export function WideButton({ title, onPress }: { title: string; onPress: () => void }) {
+  return (
+    <Touch role="button" onPress={onPress} style={[styles.wide, { backgroundColor: useColors().ink }]}>
+      <Txt weight={600} color="onInk">
+        {title}
+      </Txt>
+    </Touch>
+  );
+}
+
 type IconButtonProps = {
   icon: keyof typeof ICONS;
   label: string;
@@ -51,6 +63,17 @@ export function IconButton({ icon, label, size, color, disabled, onPress, style 
     >
       <Icon name={icon} size={size} color={disabled ? 'disabledIcon' : color} />
     </Touch>
+  );
+}
+
+/** Only the picture of a switch. The row around it takes the tap. */
+export function Switch({ on }: { on: boolean }) {
+  const colors = useColors();
+  const slide = useAnimatedStyle(() => ({ transform: [{ translateX: withTiming(on ? 20 : 0, { duration: 200 }) }] }));
+  return (
+    <View style={[styles.switch, { backgroundColor: on ? colors.ink : colors.track }]}>
+      <Animated.View style={[styles.thumb, { backgroundColor: on ? colors.onInk : '#ffffff' }, slide]} />
+    </View>
   );
 }
 
@@ -99,7 +122,10 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
 const styles = StyleSheet.create({
   card: { borderRadius: 20, padding: 16 },
   pill: { height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  wide: { height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  switch: { width: 51, height: 31, borderRadius: 16, padding: 2 },
+  thumb: { width: 27, height: 27, borderRadius: 14, boxShadow: '0 1px 4px #00000033' },
   segments: { flexDirection: 'row', borderRadius: 23, padding: 3 },
   segment: { height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   small: { height: 32 },

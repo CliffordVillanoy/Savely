@@ -46,6 +46,7 @@ function OneGoal({ goal, deleted }: { goal: Goal; deleted: boolean }) {
         renderItem={({ item, index }) => (
           <EditRow
             name={fullDate(item.date)}
+            detail={item.entryId ? 'Extra' : undefined}
             amount={formatPeso(item.cents)}
             first={index === 0}
             last={index === savings.length - 1}

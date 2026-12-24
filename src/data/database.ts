@@ -1,7 +1,7 @@
 /** The part of expo-sqlite's SQLiteDatabase that the app uses. */
 export type Database = {
   execSync(sql: string): void;
-  runSync(sql: string, ...params: (string | number)[]): { lastInsertRowId: number };
+  runSync(sql: string, ...params: (string | number | null)[]): { lastInsertRowId: number };
   getAllSync<T>(sql: string): T[];
 };
 
@@ -28,7 +28,30 @@ const MIGRATIONS = [
     date TEXT NOT NULL
   );`,
   `CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT NOT NULL);`,
+  // Deleting a bill stops it and keeps its entries. Deleting an entry also takes its money out of the goal.
+  `CREATE TABLE bills (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    label TEXT NOT NULL,
+    cents INTEGER NOT NULL CHECK (typeof(cents) = 'integer' AND cents > 0),
+    day INTEGER NOT NULL CHECK (day BETWEEN 1 AND 31),
+    filled TEXT NOT NULL
+  );
+  ALTER TABLE entries ADD COLUMN bill_id INTEGER REFERENCES bills (id) ON DELETE SET NULL;
+  ALTER TABLE goal_savings ADD COLUMN entry_id INTEGER REFERENCES entries (id) ON DELETE CASCADE;`,
 ];
+
+/** Stores all of `change`, or nothing when a part of it fails. */
+export function together<T>(db: Database, change: () => T): T {
+  db.execSync('BEGIN');
+  try {
+    const result = change();
+    db.execSync('COMMIT');
+    return result;
+  } catch (error) {
+    db.execSync('ROLLBACK');
+    throw error;
+  }
+}
 
 /** Run on every open. `version` stops early, so a test can start from an older phone. */
 export function migrate(db: Database, version = MIGRATIONS.length) {

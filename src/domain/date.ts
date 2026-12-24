@@ -24,6 +24,9 @@ export function fromIsoDate(date: string): Date {
   return new Date(year, month - 1, day);
 }
 
+/** February 30 becomes March 2, so only a real day comes back the same. */
+export const isRealDate = (date: string) => toIsoDate(fromIsoDate(date)) === date;
+
 export function addMonths(month: string, count: number): string {
   const [year, number] = month.split('-').map(Number);
   const index = year * 12 + number - 1 + count;
@@ -40,6 +43,16 @@ export function dayHeading(date: string): string {
   const d = fromIsoDate(date);
   return `${DAY_NAMES[d.getDay()]}, ${MONTH_NAMES[d.getMonth()]} ${d.getDate()}`;
 }
+
+/** 28 to 31. */
+export function lastDay(month: string): number {
+  const [year, number] = month.split('-').map(Number);
+  return new Date(year, number, 0).getDate();
+}
+
+/** Whole days from one date to another. Negative when `to` comes first. */
+export const daysBetween = (from: string, to: string) =>
+  Math.round((fromIsoDate(to).getTime() - fromIsoDate(from).getTime()) / 86_400_000); // rounded: a clock change makes a day shorter
 
 /** The date a new entry starts on while `month` is open. */
 export const startDate = (month: string, todayDate: string) =>

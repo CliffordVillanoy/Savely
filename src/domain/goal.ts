@@ -5,7 +5,11 @@ export const MAX_GOALS = 5;
 export type Period = 'day' | 'week' | 'month';
 
 export type NewSaving = { cents: number; date: string };
-export type Saving = NewSaving & { id: number };
+export type Saving = NewSaving & {
+  id: number;
+  /** The Wallet entry of money that was moved from Extra. */
+  entryId?: number | null;
+};
 
 /** Amounts are whole centavos. `planned` is what the user will save per period. */
 export type NewGoal = { name: string; price: number; planned: number; period: Period };
@@ -14,6 +18,20 @@ export type Goal = NewGoal & { id: number; savings: Saving[] };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export const savedOf = (savings: readonly { cents: number }[]) => savings.reduce((sum, { cents }) => sum + cents, 0);
+
+/** What is still to save. */
+export const goalLeft = ({ price, savings }: Goal) => goalProgress(price, savedOf(savings)).left;
+
+/** Why this much Extra cannot go to the goal, or '' when it can. `already` is what this saving holds now. */
+export function moveProblem(
+  cents: number,
+  { extra, goal, already = 0 }: { extra: number; goal: Goal; already?: number },
+): string {
+  if (cents <= already) return ''; // less is always possible
+  if (cents > extra + already) return `You have ${formatPeso(extra + already)} Extra`;
+  const { left } = goalProgress(goal.price, savedOf(goal.savings) - already);
+  return cents > left ? `${goal.name} needs only ${formatPeso(left)}` : '';
+}
 
 export function goalProgress(price: number, saved: number) {
   return {

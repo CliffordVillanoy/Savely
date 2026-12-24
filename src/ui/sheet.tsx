@@ -39,11 +39,19 @@ export function PageBehindSheets({ children }: { children: ReactNode }) {
   );
 }
 
-/** Without `yes` it is a message with one button. */
-export type Question = { title: string; note?: string; no: string } & (
-  | { yes: string; onYes: () => void }
-  | { yes?: undefined; onYes?: undefined }
-);
+/** Without `yes` it is a message with one button. `alt` is a second way to go on. */
+export type Question = {
+  title: string;
+  note?: string;
+  yes?: string;
+  onYes?: () => void;
+  alt?: string;
+  onAlt?: () => void;
+  no: string;
+  /** `yes` and `alt` are red, because most questions are about losing something. Calm ones are not. */
+  calm?: boolean;
+  redNo?: boolean;
+};
 export type SheetHandle = {
   close: () => void;
   ask: (question: Question) => void;
@@ -244,7 +252,7 @@ export function PageQuestion(props: Question & { onNo: () => void }) {
   );
 }
 
-function QuestionBox({ title, note, yes, no, onYes, onNo }: Question & { onNo: () => void }) {
+export function QuestionBox({ title, note, yes, onYes, alt, onAlt, no, onNo, calm, redNo }: Question & { onNo: () => void }) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const button = [styles.answer, { backgroundColor: colors.questionButton }];
@@ -266,13 +274,22 @@ function QuestionBox({ title, note, yes, no, onYes, onNo }: Question & { onNo: (
         )}
         {yes && (
           <Touch role="button" onPress={onYes} style={[button, styles.firstAnswer]}>
-            <Txt weight={600} color="red">
+            <Txt weight={600} color={calm ? 'ink' : 'red'}>
               {yes}
             </Txt>
           </Touch>
         )}
+        {alt && (
+          <Touch role="button" onPress={onAlt} style={button}>
+            <Txt weight={600} color={calm ? 'ink' : 'red'}>
+              {alt}
+            </Txt>
+          </Touch>
+        )}
         <Touch role="button" onPress={onNo} style={[button, !yes && styles.firstAnswer]}>
-          <Txt weight={600}>{no}</Txt>
+          <Txt weight={600} color={redNo ? 'red' : 'ink'}>
+            {no}
+          </Txt>
         </Touch>
       </Animated.View>
     </View>

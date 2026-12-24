@@ -1,17 +1,19 @@
 import { createContext, use, useState, type ReactNode } from 'react';
 import { Appearance } from 'react-native';
 import { replaceAll } from '../data/backup';
+import { readBills } from '../data/bills';
+import { saveFile } from '../data/files';
 import { db } from '../data/open';
 import { readSettings, saveSetting, type Settings } from '../data/settings';
-import type { Data } from '../domain/backup';
-import { useGoals } from './goals';
+import { packBackup, type Data } from '../domain/backup';
+import { today } from '../domain/date';
 import { useWallet } from './wallet';
 
 type SettingsState = Settings & {
-  saveLook: (look: NonNullable<Settings['look']>) => void;
-  saveLastBackup: (date: string) => void;
-  saveWelcomed: () => void;
-  /** Puts `data` in place of all entries and goals. Throws, and changes nothing, when that fails. */
+  save: <K extends keyof Settings>(name: K, value: NonNullable<Settings[K]>) => void;
+  /** Saves all data in a file that the user chooses. Nothing changes when the user goes back. */
+  backUp: () => Promise<void>;
+  /** Puts `data` in place of all bills, entries and goals. Throws, and changes nothing, when that fails. */
   replaceData: (data: Data) => void;
 };
 
@@ -21,35 +23,31 @@ const SettingsContext = createContext<SettingsState | null>(null);
 const { look: savedLook } = readSettings(db);
 if (savedLook) Appearance.setColorScheme(savedLook);
 
-/** Goes inside WalletProvider and GoalsProvider: it replaces what they show. */
+/** Goes inside WalletProvider: it replaces what that shows. */
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(() => readSettings(db));
-  const { readAgain: readWallet } = useWallet();
-  const { readAgain: readGoals } = useGoals();
+  const { entries, goals, startAgain } = useWallet();
 
-  const show = () => setSettings(readSettings(db));
+  const save: SettingsState['save'] = (name, value) => {
+    saveSetting(db, name, value);
+    const now = readSettings(db);
+    if (now.look && now.look !== settings.look) Appearance.setColorScheme(now.look);
+    setSettings(now);
+  };
 
   return (
     <SettingsContext
       value={{
         ...settings,
-        saveLook: (look) => {
-          saveSetting(db, 'look', look);
-          Appearance.setColorScheme(look);
-          show();
-        },
-        saveLastBackup: (date) => {
-          saveSetting(db, 'lastBackup', date);
-          show();
-        },
-        saveWelcomed: () => {
-          saveSetting(db, 'welcomed', 'yes');
-          show();
+        save,
+        backUp: async () => {
+          const date = today();
+          const text = packBackup({ bills: readBills(db), entries, goals }, date);
+          if (await saveFile(`savely-${date}.json`, 'application/json', text)) save('lastBackup', date);
         },
         replaceData: (data) => {
           replaceAll(db, data);
-          readWallet();
-          readGoals();
+          startAgain();
         },
       }}
     >

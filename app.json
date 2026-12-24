@@ -2,7 +2,7 @@
   "expo": {
     "name": "Savely",
     "slug": "savely",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "orientation": "portrait",
     "icon": "./docs/design/app-icon/play-store-512.png",
     "userInterfaceStyle": "automatic",
@@ -12,12 +12,13 @@
     ],
     "android": {
       "package": "com.savely.app",
-      "versionCode": 7,
+      "versionCode": 9,
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.INTERNET",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.VIBRATE"
       ],
@@ -42,7 +43,8 @@
         }
       ],
       "expo-router",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "expo-secure-store"
     ],
     "scheme": "savely",
     "experiments": {

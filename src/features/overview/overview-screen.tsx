@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { monthName, monthOf, today } from '../../domain/date';
-import { monthWeeks, yearTotals } from '../../domain/overview';
+import { labelTotals, monthWeeks, yearTotals } from '../../domain/overview';
 import { useWallet } from '../../state/wallet';
 import { Screen } from '../../ui/screen';
 import { useTabBarSpace } from '../../ui/tab-bar';
 import { Txt } from '../../ui/text';
 import { MonthBar } from '../wallet/month-bar';
+import { LabelList } from './label-list';
 import { MonthCard } from './month-card';
 import { YearTable } from './year-table';
 
@@ -15,6 +16,7 @@ export function OverviewScreen() {
   const year = month.slice(0, 4);
   const weeks = useMemo(() => monthWeeks(entries, month), [entries, month]);
   const totals = useMemo(() => yearTotals(entries, year), [entries, year]);
+  const labels = useMemo(() => labelTotals(entries, month), [entries, month]);
   const [name] = monthName(month).split(' ');
 
   return (
@@ -33,6 +35,7 @@ export function OverviewScreen() {
             {month >= monthOf(today()) ? ' yet' : ''}
           </Txt>
         )}
+        {labels.length > 0 && <LabelList labels={labels} />}
         {totals.months.length > 0 && <YearTable year={year} totals={totals} />}
       </ScrollView>
     </Screen>

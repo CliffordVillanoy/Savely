@@ -13,9 +13,16 @@ export type NewEntry = {
 };
 
 /** Ids grow in the order entries were added. */
-export type Entry = NewEntry & { id: number };
+export type Entry = NewEntry & {
+  id: number;
+  /** Set when a bill added it, or will add it every month. */
+  billId?: number | null;
+  billDay?: number | null;
+  /** The goal this money was moved to from Extra. */
+  goalId?: number | null;
+};
 
-const DEFAULT_LABEL: Record<EntryType, string> = {
+export const DEFAULT_LABEL: Record<EntryType, string> = {
   expense: 'Expense',
   savings: 'Savings',
   budget: 'Monthly budget',
@@ -32,12 +39,19 @@ export const entryLabel = (type: EntryType, text: string) =>
 
 export const typedLabel = ({ type, label }: Entry) => (label === DEFAULT_LABEL[type] ? '' : label);
 
-export function deleteNote(entry: Entry): string {
+/** `goal` is the name of the goal that the money was moved to. */
+export function deleteNote(entry: Entry, goal?: string): string {
+  if (goal) return movedNote(entry.cents, goal);
+  // Only money for a goal that is gone, or from a CSV file, has a name here.
+  if (entry.type === 'savings' && typedLabel(entry)) return `${formatPeso(entry.cents)} will go back to Extra.`;
   const what = typedLabel(entry)
     ? `“${entry.label}”`
     : `This ${formatPeso(entry.cents)} ${ENTRY_NOUN[entry.type]}`;
   return `${what} will be deleted. You can’t undo this.`;
 }
+
+export const movedNote = (cents: number, goal: string) =>
+  `${formatPeso(cents)} will leave “${goal}” and go back to Extra.`;
 
 type Dated = { id: number; date: string };
 

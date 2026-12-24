@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { deleteGoalNote, deleteSavingNote, goalProgress, timeLeft, type Goal } from './goal.ts';
+import { deleteGoalNote, deleteSavingNote, goalProgress, timeLeft, type Goal, moveProblem } from './goal.ts';
 
 test('rounds the percent down', () => {
   assert.deepEqual(goalProgress(1000000, 999999), { left: 1, percent: 99 });
@@ -46,4 +46,14 @@ test('names a deleted saving by its amount', () => {
     deleteSavingNote({ id: 1, cents: 50000, date: '2026-12-22' }),
     'This ₱500 saving will be deleted. You can’t undo this.',
   );
+});
+
+test('says why Extra cannot go to a goal, also when moved money is changed', () => {
+  const goal = { id: 1, name: 'New phone', price: 1000, planned: 1, period: 'week' as const, savings: [{ id: 1, cents: 200, date: '2026-12-01' }] };
+  assert.equal(moveProblem(800, { extra: 900, goal }), '');
+  assert.equal(moveProblem(801, { extra: 900, goal }), 'New phone needs only ₱8');
+  assert.equal(moveProblem(901, { extra: 900, goal }), 'You have ₱9 Extra');
+  assert.equal(moveProblem(300, { extra: 100, goal, already: 200 }), '');
+  assert.equal(moveProblem(301, { extra: 100, goal, already: 200 }), 'You have ₱3 Extra');
+  assert.equal(moveProblem(100, { extra: 0, goal: { ...goal, price: 1 }, already: 200 }), ''); // less is always fine
 });
