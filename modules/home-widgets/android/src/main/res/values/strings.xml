@@ -1,0 +1,5 @@
+<resources>
+  <string name="savely_widget_month">Savings, expenses and Extra of this month</string>
+  <string name="savely_widget_weeks">Savings and expenses for each week of this month</string>
+  <string name="savely_widget_extra">What is left this month</string>
+</resources>

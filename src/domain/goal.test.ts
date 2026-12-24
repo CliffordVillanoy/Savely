@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { deleteGoalNote, deleteSavingNote, goalProgress, timeLeft, type Goal, moveProblem } from './goal.ts';
+import {
+  deleteGoalNote, deleteSavingNote, firstDue, goalProgress, moveProblem, neededPer, timeLeft, type Goal, type Period,
+} from './goal.ts';
 
 test('rounds the percent down', () => {
   assert.deepEqual(goalProgress(1000000, 999999), { left: 1, percent: 99 });
@@ -56,4 +58,21 @@ test('says why Extra cannot go to a goal, also when moved money is changed', () 
   assert.equal(moveProblem(300, { extra: 100, goal, already: 200 }), '');
   assert.equal(moveProblem(301, { extra: 100, goal, already: 200 }), 'You have ₱3 Extra');
   assert.equal(moveProblem(100, { extra: 0, goal: { ...goal, price: 1 }, already: 200 }), ''); // less is always fine
+});
+
+test('spreads what is left over the whole periods before the target date, in whole pesos', () => {
+  const need = (due: string, period: Period, left = 800000, today = '2026-12-22') => neededPer(left, due, period, today);
+  assert.equal(need('2027-04-30', 'week'), 44500); // 129 days are 18 weeks
+  assert.equal(need('2027-04-30', 'day'), 6300);
+  assert.equal(need('2027-04-30', 'month'), 200000);
+  assert.equal(need('2027-04-21', 'month'), 266700); // one day short of 4 months
+  assert.equal(need('2026-12-25', 'week'), 800000); // less than a week: all of it
+  assert.equal(need('2026-12-25', 'week', 999999999), 999999999); // never more than is left
+  assert.equal(need('2027-02-28', 'month', 800000, '2027-01-31'), 800000);
+});
+
+test('starts the target date at the end of the month, four months from now', () => {
+  assert.equal(firstDue('2026-12-22'), '2027-04-30');
+  assert.equal(firstDue('2026-10-31'), '2027-02-28');
+  assert.equal(firstDue('2100-11-05'), '2100-12-31');
 });

@@ -13,12 +13,12 @@ const saving = { cents: 50000, date: '2026-12-22' };
 test('reads goals in the order they were made, each with its own savings', () => {
   const { db } = open();
   const first = insertGoal(db, phone);
-  const second = insertGoal(db, { ...phone, name: 'Emergency fund', period: 'month' });
+  const second = insertGoal(db, { ...phone, name: 'Emergency fund', period: 'month', due: '2027-04-30' });
   const a = insertSaving(db, second, saving);
   const b = insertSaving(db, first, { ...saving, cents: 100 });
   assert.deepEqual(readGoals(db), [
-    { ...phone, id: first, savings: [{ id: b, cents: 100, date: '2026-12-22', entryId: null }] },
-    { ...phone, id: second, name: 'Emergency fund', period: 'month', savings: [{ id: a, ...saving, entryId: null }] },
+    { ...phone, id: first, due: null, savings: [{ id: b, cents: 100, date: '2026-12-22', entryId: null }] },
+    { ...phone, id: second, name: 'Emergency fund', period: 'month', due: '2027-04-30', savings: [{ id: a, ...saving, entryId: null }] },
   ]);
 });
 
@@ -31,6 +31,10 @@ test('changes a goal and keeps its savings', () => {
   assert.equal(goal.name, 'Laptop');
   assert.equal(goal.price, 2000000);
   assert.equal(goal.savings.length, 1);
+  updateGoal(db, { ...phone, id, due: '2027-04-30' });
+  assert.equal(readGoals(db)[0].due, '2027-04-30');
+  updateGoal(db, { ...phone, id });
+  assert.equal(readGoals(db)[0].due, null);
 });
 
 test('changes and deletes only the chosen saving', () => {

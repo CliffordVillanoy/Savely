@@ -1,0 +1,10 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:id="@android:id/progress">
+    <scale android:scaleHeight="100%" android:scaleGravity="bottom">
+      <shape>
+        <solid android:color="@color/savely_widget_expenses" />
+        <corners android:topLeftRadius="4dp" android:topRightRadius="4dp" />
+      </shape>
+    </scale>
+  </item>
+</layer-list>

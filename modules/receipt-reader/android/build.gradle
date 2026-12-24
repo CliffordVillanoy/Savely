@@ -1,0 +1,16 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.savely.receiptreader'
+version = '1.0.0'
+
+android {
+  namespace "com.savely.receiptreader"
+}
+
+dependencies {
+  // The bundled version: the model is inside the app, so it works without internet.
+  implementation 'com.google.mlkit:text-recognition:16.0.1'
+}

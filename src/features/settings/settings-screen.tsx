@@ -11,6 +11,7 @@ import { Screen } from '../../ui/screen';
 import { useTabBarSpace } from '../../ui/tab-bar';
 import { Note, Txt } from '../../ui/text';
 import { BACKUP_FAILED, useTask } from '../../ui/use-task';
+import { BillRemindersCard } from './bill-reminders-card';
 import { CsvCard } from './csv-card';
 import { LookAndLock } from './look-and-lock';
 import { Row } from './row';
@@ -79,6 +80,12 @@ export function SettingsScreen() {
           <Note>
             App lock asks for your fingerprint or a PIN when you open Savely. While it is on, your phone can’t take
             screenshots of Savely.
+          </Note>
+        </View>
+        <BillRemindersCard />
+        <View style={styles.note}>
+          <Note>
+            Savely reminds you around 9:00 AM when a bill you marked “Every month” is due. Works without internet.
           </Note>
         </View>
         <Fields>

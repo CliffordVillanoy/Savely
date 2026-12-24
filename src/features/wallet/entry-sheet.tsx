@@ -1,5 +1,7 @@
+import { openSettings } from 'expo-linking';
 import { useRef, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet } from 'react-native';
+import { Alert, Keyboard, Pressable, StyleSheet } from 'react-native';
+import { askForCamera } from '../../data/receipt-reader';
 import { centsToInput, formatInput, inputToCents, pressKey } from '../../domain/amount-input';
 import { billNote, dayOfBill } from '../../domain/bill';
 import { monthName, monthOf, startDate, today } from '../../domain/date';
@@ -10,9 +12,13 @@ import { useWallet } from '../../state/wallet';
 import { Amount } from '../../ui/amount';
 import { Segmented } from '../../ui/controls';
 import { DateField, DeleteRow, Fields, SwitchField, TextField } from '../../ui/fields';
+import { Icon } from '../../ui/icon';
 import { NumberPad } from '../../ui/number-pad';
 import { Sheet, type SheetHandle } from '../../ui/sheet';
-import { Hint, Note } from '../../ui/text';
+import { Hint, Note, Txt } from '../../ui/text';
+import { useColors } from '../../ui/theme';
+import { Touch } from '../../ui/touch';
+import { ScanReceipt } from '../scan/scan-receipt';
 
 const TYPES = [
   { value: 'expense', title: 'Expense' },
@@ -34,6 +40,7 @@ export function EntrySheet({ entry, onClosed }: { entry?: Entry; onClosed: () =>
   });
   const [date, setDate] = useState(() => entry?.date ?? startDate(month, today()));
   const [monthly, setMonthly] = useState(!!entry?.billId);
+  const [scanning, setScanning] = useState(false);
 
   const { input, text } = typed[type];
   const cents = inputToCents(input);
@@ -67,6 +74,29 @@ export function EntrySheet({ entry, onClosed }: { entry?: Entry; onClosed: () =>
       calm: true,
     });
 
+  const change = (now: Partial<typeof EMPTY>) =>
+    setTyped((all) => ({ ...all, [type]: { ...all[type], ...now } }));
+
+  const asking = useRef(false);
+  const scan = async () => {
+    if (asking.current) return; // a second tap must not ask twice
+    asking.current = true;
+    Keyboard.dismiss();
+    if (await askForCamera().catch(() => false)) setScanning(true);
+    else
+      sheet.current?.ask({
+        title: 'Savely can’t use the camera',
+        note: 'Allow the camera in the settings of your phone, or type the amount.',
+        yes: 'Open phone settings',
+        onYes: () => {
+          openSettings().catch(() => Alert.alert('The settings could not be opened.', 'Please try again.'));
+        },
+        no: 'Type the amount',
+        calm: true,
+      });
+    asking.current = false;
+  };
+
   const askToDelete = (entry: Entry) => {
     const remove = (change: () => void) => () => sheet.current?.store(change, 'This entry could not be deleted.');
     const one = remove(() => removeEntry(entry.id));
@@ -86,43 +116,83 @@ export function EntrySheet({ entry, onClosed }: { entry?: Entry; onClosed: () =>
   };
 
   return (
-    <Sheet
-      ref={sheet}
-      tall
-      title={entry ? `Edit ${ENTRY_NOUN[entry.type]}` : 'New entry'}
-      action="Save"
-      actionDisabled={!cents || !changed || !!problem}
-      onAction={() => (entry?.billId && bill ? askWhichMonths() : save())}
-      unsaved={changed && (entry ? 'Discard your changes?' : 'Discard this entry?')}
-      onClosed={onClosed}
-    >
-      {!entry && <Segmented label="Type" options={TYPES} value={type} onChange={setType} />}
-      <Pressable accessible={false} onPress={Keyboard.dismiss} style={styles.amount}>
-        <Amount text={formatInput(input)} size={56} line={68} center color={input ? 'ink' : 'zero'} />
-        {!!problem && <Hint problem>{problem}</Hint>}
-      </Pressable>
-      <Fields>
-        {type !== 'savings' && (
-          <TextField
-            name={type === 'budget' ? 'From' : 'Label'}
-            hint={type === 'budget' ? 'Income' : 'Electricity, food…'}
-            value={text}
-            onChange={(now) => setTyped((all) => ({ ...all, [type]: { ...all[type], text: now } }))}
-          />
+    <>
+      <Sheet
+        ref={sheet}
+        tall
+        title={entry ? `Edit ${ENTRY_NOUN[entry.type]}` : 'New entry'}
+        action="Save"
+        actionDisabled={!cents || !changed || !!problem}
+        onAction={() => (entry?.billId && bill ? askWhichMonths() : save())}
+        unsaved={changed && (entry ? 'Discard your changes?' : 'Discard this entry?')}
+        onClosed={onClosed}
+      >
+        {!entry && <Segmented label="Type" options={TYPES} value={type} onChange={setType} />}
+        <Pressable accessible={false} onPress={Keyboard.dismiss} style={styles.amount}>
+          <Amount text={formatInput(input)} size={56} line={68} center color={input ? 'ink' : 'zero'} />
+          {!!problem && <Hint problem>{problem}</Hint>}
+        </Pressable>
+        {!entry && type === 'expense' && !monthly && <ScanButton hidden={!!input} onPress={scan} />}
+        <Fields>
+          {type !== 'savings' && (
+            <TextField
+              name={type === 'budget' ? 'From' : 'Label'}
+              hint={type === 'budget' ? 'Income' : 'Electricity, food…'}
+              value={text}
+              onChange={(now) => change({ text: now })}
+            />
+          )}
+          <DateField value={date} latest={goal && today()} onChange={setDate} />
+          {type === 'expense' && <SwitchField name="Every month" on={monthly} onChange={setMonthly} />}
+        </Fields>
+        {bill && <Note>{billNote(dayOfBill(date, entry))}</Note>}
+        {entry && (
+          <DeleteRow title={`Delete ${ENTRY_NOUN[entry.type]}`} onPress={() => askToDelete(entry)} />
         )}
-        <DateField value={date} latest={goal && today()} onChange={setDate} />
-        {type === 'expense' && <SwitchField name="Every month" on={monthly} onChange={setMonthly} />}
-      </Fields>
-      {bill && <Note>{billNote(dayOfBill(date, entry))}</Note>}
-      {entry && (
-        <DeleteRow title={`Delete ${ENTRY_NOUN[entry.type]}`} onPress={() => askToDelete(entry)} />
+        <NumberPad
+          onKey={(key) => setTyped((all) => ({ ...all, [type]: { ...all[type], input: pressKey(all[type].input, key) } }))}
+        />
+      </Sheet>
+      {scanning && (
+        <ScanReceipt
+          onUse={(cents) => {
+            change({ input: centsToInput(cents) });
+            setScanning(false);
+          }}
+          onClosed={() => setScanning(false)}
+        />
       )}
-      <NumberPad
-        onKey={(key) => setTyped((all) => ({ ...all, [type]: { ...all[type], input: pressKey(all[type].input, key) } }))}
-      />
-    </Sheet>
+    </>
+  );
+}
+
+function ScanButton({ hidden, onPress }: { hidden: boolean; onPress: () => void }) {
+  return (
+    <Touch
+      role="button"
+      disabled={hidden}
+      onPress={onPress}
+      importantForAccessibility={hidden ? 'no-hide-descendants' : 'auto'}
+      style={[styles.scan, { backgroundColor: useColors().card }, hidden && styles.hidden]}
+    >
+      <Icon name="photo-camera" size={22} />
+      <Txt weight={500}>Scan receipt</Txt>
+    </Touch>
   );
 }
 
 // On a short phone the number pad gives way, not the amount.
-const styles = StyleSheet.create({ amount: { flex: 1, minHeight: 88, justifyContent: 'center' } });
+const styles = StyleSheet.create({
+  amount: { flex: 1, minHeight: 88, justifyContent: 'center' },
+  scan: {
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    height: 44,
+    borderRadius: 22,
+    paddingHorizontal: 18,
+    marginBottom: 4,
+  },
+  hidden: { opacity: 0 }, // keeps its place, so that nothing moves after the first digit
+});

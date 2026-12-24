@@ -2,10 +2,20 @@ import { useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet } from 'react-native';
 import { centsToInput, formatInput, inputToCents, pressKey } from '../../domain/amount-input';
 import { today } from '../../domain/date';
-import { deleteGoalNote, savedOf, timeLeft, type Goal, type Period } from '../../domain/goal';
+import {
+  deleteGoalNote,
+  duePassed,
+  firstDue,
+  neededPer,
+  savedOf,
+  timeLeft,
+  type Goal,
+  type Period,
+} from '../../domain/goal';
+import { formatPeso } from '../../domain/money';
 import { useGoals } from '../../state/goals';
 import { Segmented } from '../../ui/controls';
-import { AmountField, DeleteRow, Fields, TextField } from '../../ui/fields';
+import { AmountField, DateField, DeleteRow, Fields, SwitchField, TextField } from '../../ui/fields';
 import { NumberPad } from '../../ui/number-pad';
 import { Sheet, type SheetHandle } from '../../ui/sheet';
 import { Txt } from '../../ui/text';
@@ -27,12 +37,27 @@ export function GoalSheet({ goal, onClosed }: { goal?: Goal; onClosed: () => voi
   });
   const [active, setActive] = useState<keyof typeof typed>('price');
   const [period, setPeriod] = useState<Period>(goal?.period ?? 'week');
+  const [now] = useState(today);
+  const [dated, setDated] = useState(!!goal?.due);
+  const [due, setDue] = useState(() => goal?.due ?? firstDue(now));
 
-  const next = { name: name.trim(), price: inputToCents(typed.price), planned: inputToCents(typed.planned), period };
-  const left = next.price - savedOf(goal?.savings ?? []);
+  const price = inputToCents(typed.price);
+  const left = price - savedOf(goal?.savings ?? []);
+  const late = dated && duePassed(due, now);
+  const needed = dated && left > 0 ? neededPer(left, due, period, now) : 0;
+  const next = {
+    name: name.trim(),
+    price,
+    // With a target date nobody has to type this, but a goal always has it, for when the date is removed.
+    planned: inputToCents(typed.planned) || (dated ? needed || price : 0),
+    period,
+    due: dated ? due : null,
+  };
+  const ready = !!price && !!next.planned && !late;
   const changed = goal
-    ? next.name !== goal.name || next.price !== goal.price || next.planned !== goal.planned || period !== goal.period
-    : !!next.name || !!typed.price || !!typed.planned;
+    ? next.name !== goal.name || next.price !== goal.price || next.planned !== goal.planned || period !== goal.period ||
+      next.due !== (goal.due ?? null)
+    : !!next.name || !!typed.price || !!typed.planned || dated;
 
   const amountField = (field: keyof typeof typed, title: string) => (
     <AmountField
@@ -50,7 +75,7 @@ export function GoalSheet({ goal, onClosed }: { goal?: Goal; onClosed: () => voi
       tall
       title={goal ? 'Edit goal' : 'New goal'}
       action={goal ? 'Save' : 'Create'}
-      actionDisabled={!next.name || !next.price || !next.planned || !changed}
+      actionDisabled={!next.name || !ready || !changed}
       onAction={() => sheet.current?.store(() => saveGoal(next, goal?.id), 'This goal could not be saved.')}
       unsaved={changed && (goal ? 'Discard your changes?' : 'Discard this goal?')}
       onClosed={onClosed}
@@ -58,16 +83,33 @@ export function GoalSheet({ goal, onClosed }: { goal?: Goal; onClosed: () => voi
       <Fields>
         <TextField name="Name" hint="New phone" value={name} onChange={setName} />
         {amountField('price', 'Price')}
-        {amountField('planned', 'I will save')}
+        <SwitchField
+          name="Reach it by a date"
+          on={dated}
+          onChange={(on) => {
+            Keyboard.dismiss();
+            setDated(on);
+            setActive('price');
+          }}
+        />
+        {dated ? (
+          <DateField name="Target date" value={due} onChange={setDue} />
+        ) : (
+          amountField('planned', 'I will save')
+        )}
       </Fields>
       <Segmented label="How often" options={PERIODS} value={period} onChange={setPeriod} />
       <Pressable accessible={false} onPress={Keyboard.dismiss} style={styles.hint}>
-        <Txt weight={500} accessibilityLiveRegion="polite" style={styles.centered}>
-          {!next.price || !next.planned
-            ? ''
-            : left > 0
-              ? timeLeft(left, next.planned, period, today())
-              : 'Goal reached'}
+        <Txt weight={500} color={late ? 'red' : 'ink'} accessibilityLiveRegion="polite" style={styles.centered}>
+          {late
+            ? 'Pick a date after today'
+            : !ready
+              ? ''
+              : left <= 0
+                ? 'Goal reached'
+                : dated
+                  ? `Save ${formatPeso(needed)} per ${period}`
+                  : timeLeft(left, next.planned, period, now)}
         </Txt>
       </Pressable>
       {goal && (

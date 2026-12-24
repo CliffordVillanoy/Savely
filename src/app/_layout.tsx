@@ -9,6 +9,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { deletePhotos } from '../data/receipt-reader';
 import { AppLock } from '../features/lock/app-lock';
 import { Onboarding } from '../features/onboarding/onboarding';
 import { SettingsProvider } from '../state/settings';
@@ -24,6 +25,8 @@ export default function RootLayout() {
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
   }, [ready]);
+
+  useEffect(deletePhotos, []); // left over when the app was closed during a scan
 
   if (!ready) return null;
   return (

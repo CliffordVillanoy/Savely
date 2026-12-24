@@ -48,3 +48,4 @@ yarn-error.*
 # Java, Android SDK and Gradle for local builds, and the built apps
 /.android-tools/
 *.apk
+/modules/*/android/build/

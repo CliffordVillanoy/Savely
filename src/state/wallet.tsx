@@ -4,6 +4,7 @@ import { deleteAndStop, fillBills, saveEntry, type SaveEntry } from '../data/bil
 import { deleteEntry, insertEntries, readEntries } from '../data/entries';
 import { moveExtra, readGoals } from '../data/goals';
 import { db } from '../data/open';
+import { readSettings, saveSetting } from '../data/settings';
 import { monthOf, today } from '../domain/date';
 import type { Entry, NewEntry } from '../domain/entry';
 import type { Goal } from '../domain/goal';
@@ -52,7 +53,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     return read();
   });
   const [month, setMonth] = useState(thisMonth);
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(() => readSettings(db).hidden === 'yes');
   const refresh = () => setStored(read());
 
   // A new month can start while the app is open, or while it waits in the background.
@@ -78,7 +79,14 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         month,
         setMonth,
         hidden,
-        toggleHidden: () => setHidden(!hidden),
+        toggleHidden: () => {
+          setHidden(!hidden);
+          try {
+            saveSetting(db, 'hidden', hidden ? 'no' : 'yes');
+          } catch {
+            // Hiding must always work, also when the phone cannot store the choice.
+          }
+        },
         saveEntry: (entry, how = {}) => {
           saveEntry(db, entry, how, thisMonth());
           refresh();

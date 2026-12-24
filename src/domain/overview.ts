@@ -1,4 +1,4 @@
-import { monthOf } from './date.ts';
+import { addMonths, monthOf } from './date.ts';
 import { DEFAULT_LABEL, type Entry } from './entry.ts';
 import { formatPeso } from './money.ts';
 
@@ -47,25 +47,55 @@ export function yearTotals(entries: Entries, year: string) {
 
 const MOST_LABELS = 6;
 
-/** The month's expenses per label, largest first. With more than six labels, the smallest ones become "Other". */
-export function labelTotals(entries: readonly Pick<Entry, 'type' | 'cents' | 'date' | 'label'>[], month: string) {
+type Spent = Pick<Entry, 'type' | 'cents' | 'date' | 'label'>;
+
+/** "Food" and "food" are one label. */
+function addLabels(expenses: readonly Pick<Entry, 'cents' | 'label'>[]) {
   const labels = new Map<string, { label: string; cents: number }>();
-  let total = 0;
-  for (const { type, cents, date, label } of entries) {
-    if (type !== 'expense' || monthOf(date) !== month) continue;
-    total += cents;
-    const key = label.toLowerCase(); // "Food" and "food" are one label
+  for (const { cents, label } of expenses) {
+    const key = label.toLowerCase();
     const row = labels.get(key) ?? { label: label === DEFAULT_LABEL.expense ? 'No label' : label, cents: 0 };
     row.cents += cents;
     labels.set(key, row);
   }
-  const sorted = [...labels.values()].sort((a, b) => b.cents - a.cents);
+  return [...labels.values()];
+}
+const sumOf = (list: readonly { cents: number }[]) => list.reduce((sum, { cents }) => sum + cents, 0);
+
+/** The month's expenses per label, largest first. With more than six labels, the smallest ones become "Other". */
+export function labelTotals(entries: readonly Spent[], month: string) {
+  const expenses = entries.filter(({ type, date }) => type === 'expense' && monthOf(date) === month);
+  const total = sumOf(expenses);
+  const sorted = addLabels(expenses).sort((a, b) => b.cents - a.cents);
   const rest = sorted.length > MOST_LABELS ? sorted.splice(MOST_LABELS - 1) : [];
-  if (rest.length) sorted.push({ label: `Other (${rest.length})`, cents: rest.reduce((sum, { cents }) => sum + cents, 0) });
+  if (rest.length) sorted.push({ label: `Other (${rest.length})`, cents: sumOf(rest) });
   return sorted.map(({ label, cents }) => {
     const share = (cents / total) * 100;
     return { label, cents, share, percent: share < 0.5 ? '<1%' : `${Math.round(share)}%` };
   });
+}
+
+const MOST_CHANGES = 5;
+
+/**
+ * The month's expenses next to those of the month before, and the labels that changed most.
+ * The current month is not over, so both months then count only up to today's day: `days`.
+ */
+export function compareMonths(entries: readonly Spent[], month: string, today: string) {
+  const before = addMonths(month, -1);
+  const current = month === monthOf(today);
+  if (month > monthOf(today) || before === month) return null;
+  const until = current ? today.slice(8) : '31';
+  const spentIn = (one: string) =>
+    entries.filter(({ type, date }) => type === 'expense' && monthOf(date) === one && date.slice(8) <= until);
+  const expenses = spentIn(month);
+  const earlier = spentIn(before);
+  if (!expenses.length || !earlier.length) return null;
+  const labels = addLabels([...expenses, ...earlier.map(({ label, cents }) => ({ label, cents: -cents }))])
+    .filter(({ cents }) => cents)
+    .sort((a, b) => Math.abs(b.cents) - Math.abs(a.cents))
+    .slice(0, MOST_CHANGES);
+  return { before, days: current ? Number(until) : undefined, now: sumOf(expenses), was: sumOf(earlier), labels };
 }
 
 /** The height of the graph's middle line. Its top line is twice as high. */

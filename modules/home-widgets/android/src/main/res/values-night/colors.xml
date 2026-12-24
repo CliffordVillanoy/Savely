@@ -1,0 +1,9 @@
+<!-- The same colors as src/ui/theme.tsx. Android picks the light or the dark ones itself. -->
+<resources>
+  <color name="savely_widget_card">#2c2c2e</color>
+  <color name="savely_widget_ink">#ffffff</color>
+  <color name="savely_widget_label">#b4b4b8</color>
+  <color name="savely_widget_track">#48484a</color>
+  <color name="savely_widget_line">#48484a</color>
+  <color name="savely_widget_red">#ff8a80</color>
+</resources>

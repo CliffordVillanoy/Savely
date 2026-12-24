@@ -1,0 +1,61 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@android:id/background"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/savely_widget_card"
+  android:orientation="vertical"
+  android:padding="16dp">
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="26dp"
+    android:gravity="center_vertical">
+    <TextView
+      android:id="@+id/extra_name"
+      android:layout_width="0dp"
+      android:layout_height="20dp"
+      android:gravity="center_vertical"
+      android:includeFontPadding="false"
+      android:maxLines="1"
+      android:fontFamily="sans-serif-medium"
+      android:textStyle="bold"
+      android:textColor="@color/savely_widget_ink"
+      android:textSize="15dp"
+      android:text="Extra"
+      android:layout_weight="1" />
+    <ImageView
+      android:layout_width="26dp"
+      android:layout_height="26dp"
+      android:importantForAccessibility="no"
+      android:src="@drawable/savely_widget_logo" />
+  </LinearLayout>
+  <FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1" />
+  <TextView
+    android:id="@+id/extra"
+    android:layout_width="match_parent"
+    android:layout_height="34dp"
+    android:gravity="center_vertical"
+    android:includeFontPadding="false"
+    android:maxLines="1"
+    android:fontFamily="sans-serif"
+    android:textStyle="bold"
+    android:autoSizeTextType="uniform"
+    android:autoSizeMinTextSize="9dp"
+    android:autoSizeMaxTextSize="28dp"
+    android:autoSizeStepGranularity="0.5dp"
+    android:textColor="@color/savely_widget_ink"
+    android:textSize="28dp"
+    android:text="₱0" />
+  <TextView
+    android:id="@+id/title"
+    android:layout_width="match_parent"
+    android:layout_height="20dp"
+    android:gravity="center_vertical"
+    android:includeFontPadding="false"
+    android:maxLines="1"
+    android:textColor="@color/savely_widget_label"
+    android:textSize="15dp"
+    android:text="This month" />
+</LinearLayout>

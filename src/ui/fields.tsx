@@ -45,12 +45,12 @@ export function TextField({ name, hint, value, onChange }: TextFieldProps) {
   );
 }
 
-type DateFieldProps = { value: string; latest?: string; onChange: (date: string) => void };
+type DateFieldProps = { name?: string; value: string; latest?: string; onChange: (date: string) => void };
 
 const LAST_DAY = `${LAST_YEAR}-12-31`;
 
 // shortcut: Android's own date dialog only. iOS needs the inline picker from the same package.
-export function DateField({ value, latest = LAST_DAY, onChange }: DateFieldProps) {
+export function DateField({ name = 'Date', value, latest = LAST_DAY, onChange }: DateFieldProps) {
   const choose = () => {
     Keyboard.dismiss();
     DateTimePickerAndroid.open({
@@ -61,8 +61,8 @@ export function DateField({ value, latest = LAST_DAY, onChange }: DateFieldProps
     });
   };
   return (
-    <Touch role="button" accessibilityLabel={`Date, ${shortDate(value)}`} onPress={choose} style={styles.field}>
-      <Txt>Date</Txt>
+    <Touch role="button" accessibilityLabel={`${name}, ${shortDate(value)}`} onPress={choose} style={styles.field}>
+      <Txt>{name}</Txt>
       <Txt>{shortDate(value)}</Txt>
     </Touch>
   );

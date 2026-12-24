@@ -38,6 +38,7 @@ const MIGRATIONS = [
   );
   ALTER TABLE entries ADD COLUMN bill_id INTEGER REFERENCES bills (id) ON DELETE SET NULL;
   ALTER TABLE goal_savings ADD COLUMN entry_id INTEGER REFERENCES entries (id) ON DELETE CASCADE;`,
+  `ALTER TABLE goals ADD COLUMN due TEXT;`,
 ];
 
 /** Stores all of `change`, or nothing when a part of it fails. */

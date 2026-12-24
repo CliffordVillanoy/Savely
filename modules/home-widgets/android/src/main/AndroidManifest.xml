@@ -1,0 +1,37 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <receiver
+      android:name=".MonthWidget"
+      android:exported="false"
+      android:label="This month">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/savely_widget_month" />
+    </receiver>
+    <receiver
+      android:name=".WeeksWidget"
+      android:exported="false"
+      android:label="By week">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/savely_widget_weeks" />
+    </receiver>
+    <receiver
+      android:name=".ExtraWidget"
+      android:exported="false"
+      android:label="Extra">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/savely_widget_extra" />
+    </receiver>
+  </application>
+</manifest>

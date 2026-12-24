@@ -32,7 +32,7 @@ test('reads back everything that was packed, in the same order', () => {
 test('refuses a damaged file and a file from another app', () => {
   for (const bad of ['', 'hello', 'null', '[]', '{}', text.slice(0, -1), text + 'x']) assert.equal(readBackup(bad), null, bad);
   assert.equal(readBackup(broken('app', 'other')), null);
-  assert.equal(readBackup(broken('version', 3)), null);
+  assert.equal(readBackup(broken('version', 4)), null);
 });
 
 test('refuses the whole file when one value is wrong', () => {
@@ -55,6 +55,8 @@ test('refuses the whole file when one value is wrong', () => {
     ['goals.0.price', -1],
     ['goals.0.planned', null],
     ['goals.0.period', 'year'],
+    ['goals.0.due', '2027-02-30'],
+    ['goals.0.due', null],
     ['goals.0.savings', null],
     ['goals.0.savings.0.cents', 0],
     ['goals.0.savings.0.date', '2026-13-01'],
@@ -107,4 +109,12 @@ test('refuses a wrong bill and a link that does not fit', () => {
     ['goals.0.savings.0.cents', 800],
   ];
   for (const [path, value] of wrong) assert.equal(change(path, value), null, `${path} = ${value}`);
+});
+
+test('keeps the target date of a goal, and reads files from before it existed', () => {
+  const withDue = packBackup({ bills: [], entries: [], goals: [{ ...goal, savings: [], due: '2027-04-30' }] }, '2026-12-22');
+  assert.equal(readBackup(withDue)?.goals[0].due, '2027-04-30');
+  const without = packBackup({ bills: [], entries: [], goals: [{ ...goal, savings: [], due: null }] }, '2026-12-22');
+  assert.equal(readBackup(without)?.goals[0].due, undefined);
+  assert.equal(readBackup(broken('version', 2))?.goals.length, 1);
 });

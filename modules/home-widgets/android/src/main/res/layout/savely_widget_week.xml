@@ -1,0 +1,45 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="0dp"
+  android:layout_height="match_parent"
+  android:layout_weight="1"
+  android:orientation="vertical">
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:gravity="center_horizontal">
+    <ProgressBar
+      android:id="@+id/savings"
+      style="@android:style/Widget.ProgressBar.Horizontal"
+      android:layout_width="18dp"
+      android:layout_height="match_parent"
+      android:layout_marginStart="1dp"
+      android:layout_marginEnd="1dp"
+      android:importantForAccessibility="no"
+      android:max="1000"
+      android:saveEnabled="false"
+      android:maxHeight="1000dp"
+      android:progressDrawable="@drawable/savely_widget_bar_savings" />
+    <ProgressBar
+      android:id="@+id/expenses"
+      style="@android:style/Widget.ProgressBar.Horizontal"
+      android:layout_width="18dp"
+      android:layout_height="match_parent"
+      android:layout_marginStart="1dp"
+      android:layout_marginEnd="1dp"
+      android:importantForAccessibility="no"
+      android:max="1000"
+      android:saveEnabled="false"
+      android:maxHeight="1000dp"
+      android:progressDrawable="@drawable/savely_widget_bar_expenses" />
+  </LinearLayout>
+  <TextView
+    android:id="@+id/days"
+    android:layout_width="match_parent"
+    android:layout_height="24dp"
+    android:gravity="center"
+    android:includeFontPadding="false"
+    android:maxLines="1"
+    android:textColor="@color/savely_widget_label"
+    android:textSize="12dp" />
+</LinearLayout>

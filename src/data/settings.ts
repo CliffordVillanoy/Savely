@@ -12,6 +12,12 @@ export type Settings = {
   reminderHidden?: string;
   /** How Savely opens. The PIN itself is not here, see pin.ts. */
   lock?: 'finger' | 'pin' | 'off';
+  /** Whether amounts show as dots. Kept, because the widgets and the reminders follow it. */
+  hidden?: 'yes' | 'no';
+  /** Off until it is turned on. */
+  billReminders?: 'on' | 'off';
+  /** How many days before a bill is due. */
+  daysBefore?: '0' | '1' | '3';
 };
 
 export const readSettings = (db: Database): Settings =>

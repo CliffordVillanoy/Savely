@@ -4,7 +4,7 @@ import { insertEntry } from './entries.ts';
 
 export function readGoals(db: Database): Goal[] {
   const goals = db
-    .getAllSync<Omit<Goal, 'savings'>>('SELECT id, name, price, planned, period FROM goals ORDER BY id')
+    .getAllSync<Omit<Goal, 'savings'>>('SELECT id, name, price, planned, period, due FROM goals ORDER BY id')
     .map((goal): Goal => ({ ...goal, savings: [] }));
   const byId = new Map(goals.map((goal) => [goal.id, goal]));
   db.getAllSync<Saving & { goalId: number }>(
@@ -13,16 +13,18 @@ export function readGoals(db: Database): Goal[] {
   return goals;
 }
 
-export const insertGoal = (db: Database, { name, price, planned, period }: NewGoal) =>
-  db.runSync('INSERT INTO goals (name, price, planned, period) VALUES (?, ?, ?, ?)', name, price, planned, period)
-    .lastInsertRowId;
+export const insertGoal = (db: Database, { name, price, planned, period, due = null }: NewGoal) =>
+  db.runSync(
+    'INSERT INTO goals (name, price, planned, period, due) VALUES (?, ?, ?, ?, ?)',
+    name, price, planned, period, due,
+  ).lastInsertRowId;
 
 /** Wallet shows the new name on the money that was moved here. */
-export const updateGoal = (db: Database, { id, name, price, planned, period }: NewGoal & { id: number }) =>
+export const updateGoal = (db: Database, { id, name, price, planned, period, due = null }: NewGoal & { id: number }) =>
   together(db, () => {
     db.runSync(
-      'UPDATE goals SET name = ?, price = ?, planned = ?, period = ? WHERE id = ?',
-      name, price, planned, period, id,
+      'UPDATE goals SET name = ?, price = ?, planned = ?, period = ?, due = ? WHERE id = ?',
+      name, price, planned, period, due, id,
     );
     db.runSync('UPDATE entries SET label = ? WHERE id IN (SELECT entry_id FROM goal_savings WHERE goal_id = ?)', name, id);
   });

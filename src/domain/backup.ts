@@ -13,7 +13,7 @@ export type Data = { bills: NewBill[]; entries: DataEntry[]; goals: DataGoal[] }
 export type Backup = Data & { date: string };
 
 const APP = 'savely';
-const VERSION = 2; // raise it when the file changes, and keep reading the older ones
+const VERSION = 3; // raise it when the file changes, and keep reading the older ones
 export const MAX_CENTS = 999_999_999; // what the number pad can type: ₱9,999,999.99
 export const MAX_LETTERS = 40;
 
@@ -44,7 +44,7 @@ export function readBackup(text: string): Backup | null {
     const file = JSON.parse(text);
     const good =
       file.app === APP &&
-      (file.version === VERSION || file.version === 1) &&
+      [1, 2, VERSION].includes(file.version) &&
       isDate(file.date) &&
       file.entries.every(isEntry) &&
       file.goals.length <= MAX_GOALS &&
@@ -65,11 +65,12 @@ const toEntry = ({ type, cents, label, date, bill }: DataEntry): DataEntry =>
   bill === undefined ? { type, cents, label, date } : { type, cents, label, date, bill };
 const toSaving = ({ cents, date, entry }: DataSaving): DataSaving =>
   entry === undefined ? { cents, date } : { cents, date, entry };
-const toGoal = ({ name, price, planned, period, savings }: DataGoal): DataGoal => ({
+const toGoal = ({ name, price, planned, period, due, savings }: DataGoal): DataGoal => ({
   name,
   price,
   planned,
   period,
+  ...(due && { due }),
   savings: savings.map(toSaving),
 });
 
@@ -114,4 +115,5 @@ const isGoal = (value: Goal) =>
   isCents(value.price) &&
   isCents(value.planned) &&
   ['day', 'week', 'month'].includes(value.period) &&
+  (value.due === undefined || isDate(value.due)) &&
   value.savings.every(isSaving);

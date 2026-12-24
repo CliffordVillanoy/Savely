@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { EntryType } from './entry.ts';
-import { graphStep, labelTotals, monthWeeks, shortPeso, weekRange, yearTotals } from './overview.ts';
+import { compareMonths, graphStep, labelTotals, monthWeeks, shortPeso, weekRange, yearTotals } from './overview.ts';
 
 const entry = (type: EntryType, pesos: number, date: string) => ({ type, cents: pesos * 100, date });
 
@@ -80,4 +80,42 @@ test('adds up expenses by label, whatever their capitals, and puts the smallest 
   assert.deepEqual(labelTotals(many.slice(0, 6), '2026-12').length, 6);
   assert.deepEqual(labelTotals(many, '2026-12').map(({ label, cents }) => [label, cents]).slice(4), [['e', 30], ['Other (2)', 30]]);
   assert.deepEqual(labelTotals([], '2026-12'), []);
+});
+
+const spent = (label: string, cents: number, date: string) => ({ type: 'expense' as const, label, cents, date });
+
+test('compares the current month with the same days of last month', () => {
+  const entries = [
+    spent('Groceries', 400, '2026-12-05'), spent('Internet', 300, '2026-12-28'),
+    spent('groceries', 2000, '2026-11-22'), spent('Food', 100, '2026-11-01'), spent('Food', 900, '2026-11-23'),
+    spent('Expense', 50, '2026-12-22'), spent('Same', 7, '2026-12-01'), spent('Same', 7, '2026-11-01'),
+  ];
+  assert.deepEqual(compareMonths(entries, '2026-12', '2026-12-22'), {
+    before: '2026-11', days: 22, now: 457, was: 2107,
+    labels: [{ label: 'Groceries', cents: -1600 }, { label: 'Food', cents: -100 }, { label: 'No label', cents: 50 }],
+  });
+});
+
+test('compares past months as a whole, with at most five labels', () => {
+  const entries = [
+    ...['a', 'b', 'c', 'd', 'e', 'f'].map((label, i) => spent(label, i + 1, '2026-11-30')),
+    spent('z', 21, '2026-10-31'),
+  ];
+  const found = compareMonths(entries, '2026-11', '2026-12-22')!;
+  assert.deepEqual([found.days, found.now, found.was], [undefined, 21, 21]);
+  assert.deepEqual(found.labels.map(({ label }) => label), ['z', 'f', 'e', 'd', 'c']);
+});
+
+test('counts all of a shorter last month, and goes back over New Year', () => {
+  const entries = [spent('a', 1, '2027-02-28'), spent('a', 2, '2027-03-30'), spent('a', 4, '2027-03-31')];
+  assert.equal(compareMonths(entries, '2027-03', '2027-03-30')?.was, 1);
+  assert.equal(compareMonths(entries, '2027-03', '2027-03-30')?.now, 2);
+  assert.equal(compareMonths([spent('a', 1, '2026-12-01'), spent('a', 1, '2027-01-01')], '2027-01', '2027-05-01')?.before, '2026-12');
+});
+
+test('compares nothing without expenses in both months, in a future month, or before the first one', () => {
+  const entries = [spent('a', 1, '2026-12-20'), spent('a', 1, '2026-11-23'), spent('a', 1, '2027-01-02'), spent('a', 1, '2000-01-01')];
+  assert.equal(compareMonths(entries, '2026-12', '2026-12-22'), null); // November has none up to the 22nd
+  assert.equal(compareMonths(entries, '2027-01', '2026-12-22'), null);
+  assert.equal(compareMonths(entries, '2000-01', '2026-12-22'), null);
 });

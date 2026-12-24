@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
-import { today } from '../../domain/date';
-import { goalProgress, savedOf, timeLeft, type Goal } from '../../domain/goal';
+import { shortDate, today } from '../../domain/date';
+import { duePassed, goalProgress, neededPer, savedOf, timeLeft, type Goal } from '../../domain/goal';
 import { formatPeso } from '../../domain/money';
 import { Card, Pill } from '../../ui/controls';
 import { Icon } from '../../ui/icon';
@@ -16,6 +16,9 @@ export function GoalCard({ goal, onView, onAdd }: Props) {
   const colors = useColors();
   const saved = savedOf(goal.savings);
   const { left, percent } = goalProgress(goal.price, saved);
+  const { due, period } = goal;
+  const now = today();
+  const passed = !!due && duePassed(due, now);
   return (
     <Card>
       <View style={styles.line}>
@@ -38,9 +41,13 @@ export function GoalCard({ goal, onView, onAdd }: Props) {
       <View style={styles.line}>
         {left ? (
           <View style={styles.fill}>
-            <Txt weight={600}>{timeLeft(left, goal.planned, goal.period, today())}</Txt>
+            <Txt weight={600} color={passed ? 'red' : 'ink'}>
+              {passed ? 'Target date passed' : due ? `By ${shortDate(due)}` : timeLeft(left, goal.planned, period, now)}
+            </Txt>
             <Txt size={15} line={20} color="label">
-              {formatPeso(goal.planned)} per {goal.period}
+              {passed
+                ? 'Edit the goal to pick a new one'
+                : `${formatPeso(due ? neededPer(left, due, period, now) : goal.planned)} per ${period}`}
             </Txt>
           </View>
         ) : (

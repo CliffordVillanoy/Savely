@@ -122,6 +122,11 @@ export function Sheet(props: Props) {
     Keyboard.dismiss();
     setQuestion(next);
   };
+  /** Closes the question first, so that its answer can open the next one. */
+  const answer = (choice?: () => void) => () => {
+    setQuestion(null);
+    choice?.();
+  };
   const leave = () => {
     if (closing.current) return;
     if (!unsaved) return close();
@@ -226,7 +231,9 @@ export function Sheet(props: Props) {
             </Animated.View>
           </SheetSurface>
         </View>
-        {question && <QuestionBox {...question} onNo={() => setQuestion(null)} />}
+        {question && (
+          <QuestionBox {...question} onYes={answer(question.onYes)} onAlt={answer(question.onAlt)} onNo={answer()} />
+        )}
       </GestureHandlerRootView>
     </Modal>
   );
