@@ -13,9 +13,11 @@ type EnterProps = {
   onReset: () => void;
   onCancel?: () => void;
   canForget?: boolean;
+  /** Shows the logo and a "PIN" button first. */
+  gate?: boolean;
 };
 
-export function EnterPin({ title, onDone, onReset, onCancel, canForget }: EnterProps) {
+export function EnterPin({ title, onDone, onReset, onCancel, canForget, gate }: EnterProps) {
   const [tries, setTries] = useState(readTries);
   const [now, setNow] = useState(Date.now);
   const wait = secondsLeft(tries, now);
@@ -54,6 +56,7 @@ export function EnterPin({ title, onDone, onReset, onCancel, canForget }: EnterP
         onCode={check}
         onCancel={onCancel}
         onForgot={canForget ? confirm : undefined}
+        gate={gate}
       />
       {wrong && <WrongPin onReset={reset} onRetry={() => setWrong(false)} />}
       {question}

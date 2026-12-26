@@ -12,7 +12,7 @@
     ],
     "android": {
       "package": "com.savely.app",
-      "versionCode": 10,
+      "versionCode": 16,
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.INTERNET",

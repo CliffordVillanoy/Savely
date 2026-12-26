@@ -69,7 +69,7 @@ export function WeekGraph({ name, weeks, picked, onPick }: Props) {
 
 function Bar({ height, color, faded }: { height: number; color: string; faded: boolean }) {
   const grow = useAnimatedStyle(() => ({
-    height: withTiming(height, { duration: 500, easing: SETTLE }),
+    height: withTiming(height, { duration: 400, easing: SETTLE }),
     opacity: withTiming(faded ? 0.35 : 1, { duration: 200 }),
   }));
   return <Animated.View style={[styles.bar, { backgroundColor: color }, grow]} />;

@@ -221,6 +221,18 @@ b{font-weight:600}
 .probs{max-height:300px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--off) transparent}
 .ph .other{margin:4px 0 0}
 .lock .finger{display:contents}
+.code.gate>:not(.door,.brand){display:none}
+.code:not(.gate)>.door{display:none}
+.code:not(.onopen)>.brand,.code.onopen>.padlock{display:none}
+.code>.brand{flex:none;width:288px;height:288px;margin-top:130px;transition:width .35s,height .35s,margin .35s cubic-bezier(.32,.72,0,1)}
+.code.onopen:not(.gate)>.brand{width:200px;height:200px;margin:-8px 0 -12px}
+.code.onopen:not(.gate)>.pad{animation:up .35s cubic-bezier(.32,.72,0,1)}
+.code>.door{display:flex;flex-direction:column;align-items:center}
+.ph .door .enter{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:24px;background:#2c2c2e;color:#fff}
+.ph.dark .door .enter{background:var(--ink);color:var(--on)}
+.door .enter svg{width:36px;height:36px;fill:currentColor}
+.door .cap{margin-top:8px;font-size:15px;line-height:20px;font-weight:600}
+.ph .door .forgot{height:44px;padding:0 16px;margin-top:24px;font-weight:500}
 .code{position:absolute;inset:48px 0 0;display:flex;flex-direction:column;align-items:center;text-align:center}
 .ph .padlock{width:112px;height:124px;padding:0;margin:62px 0 28px;border-radius:24px}
 .padlock svg{display:block;width:100%;height:100%}
@@ -285,6 +297,28 @@ b{font-weight:600}
 .ph .ask .alt{color:var(--red)}
 .ph .ask.calm .r,.ph .ask.calm .alt{color:inherit}
 .ph .ask.rednote .keep{color:var(--red)}
+/* A goal that is reached: name, badge and amount only */
+.goal.full>:not(.reach){display:none}
+.reach{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.reach .line>:first-child{flex:1;min-width:0}
+.goal .tag{flex:none;align-self:flex-start;padding:2px 10px;border-radius:8px;font-size:15px;line-height:22px;font-weight:600;background:color-mix(in srgb,var(--green) 10%,transparent)}
+.dark .goal .tag{background:color-mix(in srgb,var(--green) 18%,transparent)}
+.of{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;font-weight:600;color:var(--soft)}
+.of b{font-size:28px;line-height:44px;letter-spacing:-.6px;color:var(--ink);font-weight:700}
+.slot .who{color:var(--soft);font-weight:400;font-size:15px}
+.ph .goal.full .add{position:relative;height:34px;padding:0 16px;font-size:15px;font-weight:500;background:var(--btn);color:var(--ink)}
+.ph .goal.full .add::after{content:'';position:absolute;inset:-5px 0}
+.ph .goal .price{font-size:26px;line-height:32px;font-weight:700;letter-spacing:-.4px;color:var(--ink)}
+.view>.cat{font-size:13px;line-height:18px;font-weight:600;color:var(--soft);margin:24px 16px 0}
+.view>.bar+.cat{margin-top:12px}
+.view>.cat+.fields{margin-top:8px}
+.ph .lockrow .lockval{flex:none}
+.ph .lockrow .ms:last-child{color:var(--soft);margin-left:-6px}
+.lockpage .foot,.csvpage .foot{padding:0 16px}
+.ph .csvrow .ms:last-child{color:var(--soft)}
+.csvpage .head h4{font-size:22px;line-height:28px}
+[data-view=settings]{transition:transform .4s cubic-bezier(.32,.72,0,1)}
+[data-view=settings].under{transform:translateX(-25%)}
 /* 0.1.2 */
 .ph .scan{display:flex;align-items:center;gap:8px;align-self:center;flex:none;height:44px;padding:0 18px;border-radius:99px;background:var(--card);font-weight:500;margin-bottom:4px}
 .scan .ms{font-size:22px}
@@ -435,9 +469,9 @@ b{font-weight:600}
 <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM12.75 9C12.75 8.58579 12.4142 8.25 12 8.25C11.5858 8.25 11.25 8.58579 11.25 9L11.25 11.25H9C8.58579 11.25 8.25 11.5858 8.25 12C8.25 12.4142 8.58579 12.75 9 12.75H11.25V15C11.25 15.4142 11.5858 15.75 12 15.75C12.4142 15.75 12.75 15.4142 12.75 15L12.75 12.75H15C15.4142 12.75 15.75 12.4142 15.75 12C15.75 11.5858 15.4142 11.25 15 11.25H12.75V9Z" fill="currentColor"/> </g></symbol><symbol id="i-back" fill="none" viewBox="0 0 24 24"><path d="M16 9L13.0001 11.9999M13.0001 11.9999L10 15M13.0001 11.9999L10.0002 9M13.0001 11.9999L16.0002 15M8 6H19C19.5523 6 20 6.44772 20 7V17C20 17.5523 19.5523 18 19 18H8L2 12L8 6Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <h2>Savely 0.1.2</h2>
-<p class="subtitle">Five new features on top of 0.1.1. Approved on 2026-12-24.</p>
+<p class="subtitle">Five new features on top of 0.1.1, approved on 2026-12-24. The goal card, the locked screen with PIN and Settings, approved on 2026-12-26.</p>
 <div class="row">
- <div><h3>App with 0.1.2</h3><div class="ph" data-tab="wallet"></div>
+ <div><h3>App with 0.1.2</h3><div class="ph" data-tab="goal"></div>
   <div class="demo"><label>Show <select data-demo="scene"><option value="">the app</option><option value="home">home screen with widgets</option><option value="empty">widgets without entries</option><option value="due">bill reminder</option><option value="two">two bills on one day</option></select></label>
   <label>Receipt photo <select data-demo="photo"><option value="ok">can be read</option><option value="bad">no amount found</option></select></label>
   <label>Permissions of the phone <select data-demo="perm"><option value="ask">asks the first time</option><option value="no">not allowed before</option></select></label>
@@ -511,31 +545,51 @@ b{font-weight:600}
   </div>
   <div class="view" data-view="settings">
    <div class="bar"><div class="mid">Settings</div></div>
+   <h5 class="cat">General</h5>
    <div class="fields"><div class="set"><i class="ms" aria-hidden="true">contrast</i><span>Appearance</span><div class="seg look" role="radiogroup" aria-label="Appearance"><label><input type="radio" value="light">Light</label><label><input type="radio" value="dark">Dark</label></div></div>
-    <label class="set"><i class="ms" aria-hidden="true">lock</i><span>App lock</span><input type="checkbox" role="switch" class="sw lock1"></label>
-    <div class="set how1"><i class="ms" aria-hidden="true">key</i><span>Open with</span><div class="seg how" role="radiogroup" aria-label="Open with"><label><input type="radio" value="finger">Fingerprint</label><label><input type="radio" value="pin">PIN</label></div></div>
-    <button class="set pin1"><i class="ms" aria-hidden="true">password</i><span>Change PIN</span></button>
    </div>
-   <div class="foot warn">App lock asks for your fingerprint or a PIN when you open Savely.</div>
+   <h5 class="cat">Security</h5>
+   <div class="fields">
+    <button class="set lockrow"><i class="ms" aria-hidden="true">lock</i><span>App lock</span><span class="sub lockval"></span><i class="ms" aria-hidden="true">chevron_right</i></button>
+   </div>
+   <h5 class="cat">Notification</h5>
    <div class="fields">
     <label class="set"><i class="ms" aria-hidden="true">event_upcoming</i><span>Bill reminders</span><input type="checkbox" role="switch" class="sw bill1"></label>
     <div class="set bill2" hidden><i class="ms" aria-hidden="true">schedule</i><span>Days before</span><div class="seg days" role="radiogroup" aria-label="Days before"><label><input type="radio" value="0">0</label><label><input type="radio" value="1" checked>1</label><label><input type="radio" value="3">3</label></div></div>
    </div>
-   <div class="foot warn">Savely reminds you around 9:00 AM when a bill you marked “Every month” is due. Works without internet.</div>
+   <div class="foot warn">Savely reminds you around 8:00 AM when a bill you marked “Every month” is due.</div>
+   <h5 class="cat">Files</h5>
    <div class="fields">
     <button class="set save1"><i class="ms" aria-hidden="true">upload_file</i><span>Back up</span><span class="sub last1" aria-live="polite"></span></button>
     <button class="set load1"><i class="ms" aria-hidden="true">restore_page</i><span>Restore backup</span></button>
-    <label class="set"><i class="ms" aria-hidden="true">notifications</i><span>Monthly reminder</span><input type="checkbox" role="switch" class="sw remind1" checked></label>
+    
+    <button class="set csvrow"><i class="ms" aria-hidden="true">swap_vert</i><span>Import and export</span><i class="ms" aria-hidden="true">chevron_right</i></button>
+    <label class="set"><i class="ms" aria-hidden="true">notifications</i><span>Backup reminder</span><input type="checkbox" role="switch" class="sw remind1" checked></label>
    </div>
    <div class="foot warn">Deleting the app deletes your data. Save a backup file to keep it.</div>
+   <h5 class="cat">Data</h5>
+   <div class="fields"><button class="set wipe"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Delete all data</span></button></div>
+   <div class="foot" style="text-align:center;margin-top:28px">v0.1.2</div>
+  </div>
+
+  <section class="push lockpage" aria-label="App lock" inert>
+   <div class="bar head"><button class="round prev" aria-label="Back to Settings"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button><h4>App lock</h4><span></span></div>
+   <div class="fields">
+    <label class="set"><i class="ms" aria-hidden="true">fingerprint</i><span>Fingerprint</span><input type="checkbox" role="switch" class="sw fp1"></label>
+    <label class="set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5C7 6.10457 6.10457 7 5 7C3.89543 7 3 6.10457 3 5C3 3.89543 3.89543 3 5 3C6.10457 3 7 3.89543 7 5Z"/><path d="M14 5C14 6.10457 13.1046 7 12 7C10.8954 7 10 6.10457 10 5C10 3.89543 10.8954 3 12 3C13.1046 3 14 3.89543 14 5Z"/><path d="M19 7C20.1046 7 21 6.10457 21 5C21 3.89543 20.1046 3 19 3C17.8954 3 17 3.89543 17 5C17 6.10457 17.8954 7 19 7Z"/><path d="M7 12C7 13.1046 6.10457 14 5 14C3.89543 14 3 13.1046 3 12C3 10.8954 3.89543 10 5 10C6.10457 10 7 10.8954 7 12Z"/><path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z"/><path d="M21 12C21 13.1046 20.1046 14 19 14C17.8954 14 17 13.1046 17 12C17 10.8954 17.8954 10 19 10C20.1046 10 21 10.8954 21 12Z"/><path d="M5 21C6.10457 21 7 20.1046 7 19C7 17.8954 6.10457 17 5 17C3.89543 17 3 17.8954 3 19C3 20.1046 3.89543 21 5 21Z"/><path d="M14 19C14 20.1046 13.1046 21 12 21C10.8954 21 10 20.1046 10 19C10 17.8954 10.8954 17 12 17C13.1046 17 14 17.8954 14 19Z"/><path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z"/></svg><span>PIN</span><input type="checkbox" role="switch" class="sw pn1"></label>
+    <button class="set pin1"><i class="ms" aria-hidden="true">password</i><span>Change PIN</span></button>
+   </div>
+   <div class="foot">App lock asks for your fingerprint or a PIN when you open Savely.</div>
+  </section>
+
+  <section class="push csvpage" aria-label="Import and export" inert>
+   <div class="bar head"><button class="round prev" aria-label="Back to Settings"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button><h4>Import and export</h4><span></span></div>
    <div class="fields">
     <button class="set out1"><i class="ms" aria-hidden="true">upload</i><span>Export CSV</span><span class="sub out2" aria-live="polite"></span></button>
     <button class="set in1"><i class="ms" aria-hidden="true">download</i><span>Import CSV</span></button>
    </div>
    <div class="foot warn">CSV files open in Excel. They hold your Wallet entries, not your goals.</div>
-   <div class="fields"><button class="set wipe"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Delete all data</span></button></div>
-   <div class="foot" style="text-align:center;margin-top:28px">v0.1.2</div>
-  </div>
+  </section>
 
   <section class="push spent" aria-label="Expenses" inert>
    <div class="bar head"><button class="round prev" aria-label="Back to Wallet"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button><h4 class="ty">Expenses</h4><span></span></div>
@@ -641,7 +695,7 @@ b{font-weight:600}
  <div class="ask" role="alertdialog" aria-modal="true" hidden><div><b></b><p></p><button type="button" class="r"></button><button type="button" class="alt"></button><button type="button" class="keep"></button></div></div>
 
  <section class="lock" aria-label="Savely is locked" hidden><div class="finger"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108"><path fill="#2ea66c" d="M36.281 29.481H58.961V37.277H32.383V33.379A3.898 3.898 0 0 1 36.281 29.481Z"/><path fill="#f2b705" d="M61.796 29.481H71.719A3.898 3.898 0 0 1 75.617 33.379V37.277H61.796ZM70.124 53.224A4.075 4.075 0 0 1 78.275 53.224A4.075 4.075 0 0 1 70.124 53.224Z"/><path fill="currentColor" d="M37.699 40.821H70.301A9.922 9.922 0 0 1 79.348 46.668H73.491A6.556 6.556 0 0 0 67.58 50.389H45.849A2.835 2.835 0 0 0 45.849 56.059H67.58A6.556 6.556 0 0 0 73.491 59.78H80.224V68.462A9.922 9.922 0 0 1 70.301 78.384H37.699A9.922 9.922 0 0 1 27.783 68.816H62.151A2.835 2.835 0 0 0 62.151 63.146H27.776V50.743A9.922 9.922 0 0 1 37.699 40.821Z"/></svg><button class="go">Unlock</button></div>
-  <div class="code" hidden><button type="button" class="stop">Cancel</button><button type="button" class="padlock" aria-label="Locked. Show how to open"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="22 20 64 70"><path fill="none" stroke="currentColor" stroke-width="7.8" d="M40 51V41.500A14 14 0 0 1 68 41.500V51"/><rect x="28" y="47" width="52" height="38" rx="10" fill="currentColor"/><circle cx="54" cy="62.500" r="4.600" fill="var(--bg)"/><path stroke="var(--bg)" stroke-width="3.600" stroke-linecap="round" d="M54 63V72"/></svg></button><b></b><div class="dots" role="img"><i></i><i></i><i></i><i></i></div><div class="say" aria-live="assertive"></div><div class="pad"></div><button type="button" class="lost">Forgot PIN?</button></div>
+  <div class="code" hidden><button type="button" class="stop">Cancel</button><svg class="mark brand" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108"><path fill="#2ea66c" d="M36.281 29.481H58.961V37.277H32.383V33.379A3.898 3.898 0 0 1 36.281 29.481Z"/><path fill="#f2b705" d="M61.796 29.481H71.719A3.898 3.898 0 0 1 75.617 33.379V37.277H61.796ZM70.124 53.224A4.075 4.075 0 0 1 78.275 53.224A4.075 4.075 0 0 1 70.124 53.224Z"/><path fill="currentColor" d="M37.699 40.821H70.301A9.922 9.922 0 0 1 79.348 46.668H73.491A6.556 6.556 0 0 0 67.58 50.389H45.849A2.835 2.835 0 0 0 45.849 56.059H67.58A6.556 6.556 0 0 0 73.491 59.78H80.224V68.462A9.922 9.922 0 0 1 70.301 78.384H37.699A9.922 9.922 0 0 1 27.783 68.816H62.151A2.835 2.835 0 0 0 62.151 63.146H27.776V50.743A9.922 9.922 0 0 1 37.699 40.821Z"/></svg><button type="button" class="padlock" aria-label="Locked. Show how to open"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="22 20 64 70"><path fill="none" stroke="currentColor" stroke-width="7.8" d="M40 51V41.500A14 14 0 0 1 68 41.500V51"/><rect x="28" y="47" width="52" height="38" rx="10" fill="currentColor"/><circle cx="54" cy="62.500" r="4.600" fill="var(--bg)"/><path stroke="var(--bg)" stroke-width="3.600" stroke-linecap="round" d="M54 63V72"/></svg></button><b></b><div class="dots" role="img"><i></i><i></i><i></i><i></i></div><div class="say" aria-live="assertive"></div><div class="door"><button type="button" class="enter" aria-label="Enter PIN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5C7 6.10457 6.10457 7 5 7C3.89543 7 3 6.10457 3 5C3 3.89543 3.89543 3 5 3C6.10457 3 7 3.89543 7 5Z"/><path d="M14 5C14 6.10457 13.1046 7 12 7C10.8954 7 10 6.10457 10 5C10 3.89543 10.8954 3 12 3C13.1046 3 14 3.89543 14 5Z"/><path d="M19 7C20.1046 7 21 6.10457 21 5C21 3.89543 20.1046 3 19 3C17.8954 3 17 3.89543 17 5C17 6.10457 17.8954 7 19 7Z"/><path d="M7 12C7 13.1046 6.10457 14 5 14C3.89543 14 3 13.1046 3 12C3 10.8954 3.89543 10 5 10C6.10457 10 7 10.8954 7 12Z"/><path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z"/><path d="M21 12C21 13.1046 20.1046 14 19 14C17.8954 14 17 13.1046 17 12C17 10.8954 17.8954 10 19 10C20.1046 10 21 10.8954 21 12Z"/><path d="M5 21C6.10457 21 7 20.1046 7 19C7 17.8954 6.10457 17 5 17C3.89543 17 3 17.8954 3 19C3 20.1046 3.89543 21 5 21Z"/><path d="M14 19C14 20.1046 13.1046 21 12 21C10.8954 21 10 20.1046 10 19C10 17.8954 10.8954 17 12 17C13.1046 17 14 17.8954 14 19Z"/><path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z"/></svg></button><span class="cap" aria-hidden="true">PIN</span><button type="button" class="forgot">Forgot PIN?</button></div><div class="pad"></div><button type="button" class="lost">Forgot PIN?</button></div>
   <div class="wrong" role="alertdialog" aria-modal="true" aria-labelledby="w1" aria-describedby="w2" hidden><div><b id="w1">You entered an incorrect PIN.</b><p id="w2">For safety, please enter the correct PIN.</p><div class="two"><button type="button" class="reset">Reset PIN</button><button type="button" class="retry">Retry</button></div></div></div></section>
  <div class="bio" role="dialog" aria-modal="true" hidden><div><b></b><p>Touch the fingerprint sensor</p><button type="button" class="print" aria-label="Fingerprint"><i class="ms" aria-hidden="true">fingerprint</i></button><button type="button" class="pin">Use phone PIN</button></div></div>
 
@@ -671,7 +725,7 @@ b{font-weight:600}
    <div class="apps" aria-hidden="true"><div><span class="tile1"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="24 24 60 60"><path fill="#2ea66c" d="M36.281 29.481H58.961V37.277H32.383V33.379A3.898 3.898 0 0 1 36.281 29.481Z"/><path fill="#f2b705" d="M61.796 29.481H71.719A3.898 3.898 0 0 1 75.617 33.379V37.277H61.796ZM70.124 53.224A4.075 4.075 0 0 1 78.275 53.224A4.075 4.075 0 0 1 70.124 53.224Z"/><path fill="currentColor" d="M37.699 40.821H70.301A9.922 9.922 0 0 1 79.348 46.668H73.491A6.556 6.556 0 0 0 67.58 50.389H45.849A2.835 2.835 0 0 0 45.849 56.059H67.58A6.556 6.556 0 0 0 73.491 59.78H80.224V68.462A9.922 9.922 0 0 1 70.301 78.384H37.699A9.922 9.922 0 0 1 27.783 68.816H62.151A2.835 2.835 0 0 0 62.151 63.146H27.776V50.743A9.922 9.922 0 0 1 37.699 40.821Z"/></svg></span>Savely</div><div><i class="ms">calendar_month</i>Calendar</div><div><i class="ms">photo_library</i>Photos</div><div><i class="ms">calculate</i>Calculator</div></div></div>
   <div class="dock" aria-hidden="true"><div><i class="ms">call</i></div><div><i class="ms">chat_bubble</i></div><div><i class="ms">public</i></div><div><i class="ms">photo_camera</i></div></div></section>
  <section class="layer shade" aria-label="Lock screen of the phone" hidden><div class="stat" aria-hidden="true"><span></span><span><i class="ms">signal_cellular_alt</i> <i class="ms">wifi</i> <i class="ms">battery_full</i></span></div>
-  <div class="clock">9:00</div><div class="day">Sunday, December 27</div>
+  <div class="clock">8:00</div><div class="day">Sunday, December 27</div>
   <button type="button" class="note"><span class="ico"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="24 24 60 60"><path fill="#2ea66c" d="M36.281 29.481H58.961V37.277H32.383V33.379A3.898 3.898 0 0 1 36.281 29.481Z"/><path fill="#f2b705" d="M61.796 29.481H71.719A3.898 3.898 0 0 1 75.617 33.379V37.277H61.796ZM70.124 53.224A4.075 4.075 0 0 1 78.275 53.224A4.075 4.075 0 0 1 70.124 53.224Z"/><path fill="currentColor" d="M37.699 40.821H70.301A9.922 9.922 0 0 1 79.348 46.668H73.491A6.556 6.556 0 0 0 67.58 50.389H45.849A2.835 2.835 0 0 0 45.849 56.059H67.58A6.556 6.556 0 0 0 73.491 59.78H80.224V68.462A9.922 9.922 0 0 1 70.301 78.384H37.699A9.922 9.922 0 0 1 27.783 68.816H62.151A2.835 2.835 0 0 0 62.151 63.146H27.776V50.743A9.922 9.922 0 0 1 37.699 40.821Z"/></svg></span><span><small>Savely · now</small><b></b><span class="sub"></span></span></button></section>
  <div class="os" role="alertdialog" aria-modal="true" hidden><div><i class="ms" aria-hidden="true"></i><p></p><span class="ways"></span></div></div>
 </template>
@@ -683,6 +737,8 @@ b{font-weight:600}
   <div class="pair"><div><div class="sub">Saved</div><div class="num roll g saved" role="img"></div></div><div><div class="sub">Left</div><div class="num roll left" role="img"></div></div></div>
   <div class="sep"></div>
   <div class="line end"><div class="going"><b class="time"></b><div class="sub plan"></div></div><div class="done g"><i class="ms" aria-hidden="true">check_circle</i>Goal reached</div><button class="add">View</button></div>
+  <div class="reach" hidden><div class="line"><b class="who" style="overflow-wrap:anywhere"></b><span class="tag g">Goal reached</span></div>
+   <div class="line act"><div class="of" role="img"><b></b><span></span></div></div><div class="sub over"></div></div>
  </div>
 </template>
 
@@ -763,7 +819,7 @@ document.querySelectorAll('.ph').forEach((ph, n) => {
     {type: 'expense', cents: 30000, label: 'Transport', date: '2026-12-16'},
     {type: 'expense', cents: 10000, label: 'Food', date: TODAY},
   ], goals: [
-    {name: 'New phone', price: 1000000, plan: 50000, per: 'week', log: ['2026-12-01', '2026-12-08', '2026-12-15', TODAY].map(date => ({date, cents: 50000}))},
+    {name: 'New phone', price: 1000000, plan: 50000, per: 'week', log: ['2026-12-01', '2026-12-08', '2026-12-15'].map(date => ({date, cents: 50000})).concat({date: TODAY, cents: 850000})},
     {name: 'Emergency fund', price: 3000000, plan: 200000, per: 'month', log: [4, 5, 6, 7, 8, 9, 10, 11, 12].map(m => ({date: `2026-${String(m).padStart(2, 0)}-01`, cents: 200000}))},
   ]};
   const entries = [], goals = [];
@@ -966,6 +1022,11 @@ document.querySelectorAll('.ph').forEach((ph, n) => {
     roll(c('.saved'), peso(saved));
     roll(c('.left'), peso(left));
     c('.going').hidden = !left; c('.done').hidden = !!left;
+    el.classList.toggle('full', !left); c('.reach').hidden = !!left;
+    c(left ? '.end' : '.act').append(c('.add'));
+    c('.who').textContent = el.closest('.slot') ? 'Saved' : g.name;
+    c('.of b').textContent = peso(saved); c('.over').hidden = saved <= g.price; c('.over').textContent = peso(saved - g.price) + ' more than your goal'; c('.of span').textContent = '/ ' + peso(g.price);
+    c('.of').setAttribute('aria-label', `${peso(saved)} saved of ${peso(g.price)}`);
     c('.time').classList.toggle('r', !!g.due && g.due <= TODAY);
     if (left && g.due) {
       const late = g.due <= TODAY;
@@ -1417,7 +1478,7 @@ document.querySelectorAll('.ph').forEach((ph, n) => {
   const showLock = on => { $('.lock').hidden = !on; $('.app').inert = on; };
   function askPin(title, done, {cancel, lost} = {}) {
     showLock(true); $('.finger').hidden = true; $('.code').hidden = false;
-    $('.lock').setAttribute('aria-label', title); $('.code b').textContent = title;
+    $('.lock').setAttribute('aria-label', title); $('.code b').textContent = title; $('.code').classList.remove('gate', 'onopen');
     $('.stop').hidden = !cancel; $('.lost').hidden = !lost;
     typedPin = ''; donePin = done; say(''); drawPin();
   }
@@ -1465,31 +1526,42 @@ document.querySelectorAll('.ph').forEach((ph, n) => {
   }, opts);
 
   const drawLock = () => {
-    $('.lock1').checked = locked; $('.how1').hidden = !locked; $('.pin1').hidden = !locked || how !== 'pin';
-    $$('.how input').forEach(r => r.checked = r.value === how);
+    $('.fp1').checked = locked && how === 'finger'; $('.pn1').checked = locked && how === 'pin'; $('.pin1').hidden = !locked || how !== 'pin';
+    $('.lockval').textContent = !locked ? 'Off' : how === 'pin' ? 'PIN' : 'Fingerprint';
   };
-  $$('.how input').forEach(r => { r.name = 'how' + n; r.onchange = () => { const to = r.value; drawLock(); prove('Change app lock', () => choose(to)); }; });
+  const lockPage = on => { $('.lockpage').classList.toggle('on', on); $('.lockpage').inert = !on; $('[data-view=settings]').classList.toggle('under', on); $('[data-view=settings]').inert = on; };
+  $('.lockrow').onclick = () => { lockPage(true); $('.lockpage .prev').focus({preventScroll: true}); };
+  $('.lockpage .prev').onclick = () => { lockPage(false); $('.lockrow').focus({preventScroll: true}); };
+  const csvPage = on => { $('.csvpage').classList.toggle('on', on); $('.csvpage').inert = !on; $('[data-view=settings]').classList.toggle('under', on); $('[data-view=settings]').inert = on; };
+  $('.csvrow').onclick = () => { csvPage(true); $('.csvpage .prev').focus({preventScroll: true}); };
+  $('.csvpage .prev').onclick = () => { csvPage(false); $('.csvrow').focus({preventScroll: true}); };
+  [['.fp1', 'finger'], ['.pn1', 'pin']].forEach(([sel, to]) => $(sel).onchange = e => {
+    const on = e.target.checked;
+    drawLock(); // the switch moves only once the fingerprint or PIN is confirmed
+    if (!on) return prove('Turn off app lock', () => { locked = false; how = 'finger'; drawLock(); });
+    locked ? prove('Change app lock', () => choose(to)) : choose(to);
+  });
   // Turning the lock off or changing it needs the current fingerprint or PIN first.
   const prove = (title, ok) => how === 'pin' ? enterPin(ok, {cancel: true}) : prompt(title, ok);
   const use = to => { locked = true; how = to; drawLock(); };
   const choose = to => {
     if (to === 'pin') return setPin(() => use('pin'), {cancel: true});
-    if (demo('finger')?.value === 'none') return box($('.lock1'), 'No fingerprint on this phone', 'Add one in the settings of your phone, or use a PIN.', '', null, {no: 'OK'});
+    if (demo('finger')?.value === 'none') return box($('.fp1'), 'No fingerprint on this phone', 'Add one in the settings of your phone, or use a PIN.', '', null, {no: 'OK'});
     prompt('Use your fingerprint', () => use('finger'));
-  };
-  $('.lock1').onchange = () => {
-    drawLock();
-    if (locked) return prove('Turn off app lock', () => { locked = false; how = 'finger'; drawLock(); });
-    box($('.lock1'), 'How do you want to open Savely?', '', 'Fingerprint', () => choose('finger'), {alt: 'PIN', act2: () => choose('pin')});
-    $('.ask').classList.add('rednote');
   };
   $('.pin1').onclick = () => enterPin(() => setPin(drawLock, {cancel: true}), {cancel: true}, 'Enter your current PIN');
   const unlock = () => {
-    if (how === 'pin') return enterPin(() => {}, {lost: true});
+    if (how === 'pin') {
+      enterPin(() => {}, {lost: true});
+      $('.code').classList.add('gate', 'onopen'); $('.lock').setAttribute('aria-label', 'Savely is locked');
+      return $('.enter').focus({preventScroll: true});
+    }
     showLock(true); $('.finger').hidden = false; $('.code').hidden = true;
     prompt('Unlock Savely', () => showLock(false));
   };
   $('.lock .go').onclick = unlock;
+  $('.forgot').onclick = () => $('.lost').click();
+  $('.enter').onclick = () => { $('.code').classList.remove('gate'); $('.lock').setAttribute('aria-label', 'Enter your PIN'); $('.pad button').focus({preventScroll: true}); };
   // A forgotten PIN: the lock of the phone proves who it is, then a new PIN. No data is lost.
   $('.lost').onclick = () => prompt('Confirm it’s you', () => setPin(() => {}));
   drawLock();

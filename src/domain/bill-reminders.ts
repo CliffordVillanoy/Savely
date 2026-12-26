@@ -4,7 +4,7 @@ import { DEFAULT_LABEL, type Entry } from './entry.ts';
 import { formatPeso } from './money.ts';
 
 const DAYS_AHEAD = 60; // so they still come when Savely is not opened for some weeks
-const HOUR = 9;
+const HOUR = 8;
 const WHEN: Record<number, string> = { 0: 'today', 1: 'tomorrow' };
 
 export type BillReminder = { at: Date; title: string; body: string };

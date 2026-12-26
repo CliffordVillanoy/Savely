@@ -2,12 +2,12 @@
 
 Date: 2026-12-24. From: UI/UX chat. To: the coding chat.
 
-Five new features on top of version 0.1.1. The architect approved all 33 screens on 2026-12-24. Built on the same day. Section 10 lists what differs from this plan.
+Five new features on top of version 0.1.1. The architect approved all 33 screens on 2026-12-24. Built on the same day. The goal card in section 3 was approved on 2026-12-26 and is not built yet. Section 10 lists what differs from this plan.
 
 ## Start here
 
 1. Read [HANDOVER-UIUX.md](HANDOVER-UIUX.md) and [HANDOVER-V0.1.1.md](HANDOVER-V0.1.1.md) first. All their rules still apply. This file lists only what is new or different.
-2. Look through [design/v0.1.2/screens.html](design/v0.1.2/screens.html): all 33 screens, light and dark.
+2. Look through [design/v0.1.2/screens.html](design/v0.1.2/screens.html): all 43 screens, light and dark.
 3. Tap through [design/v0.1.2/mockup.html](design/v0.1.2/mockup.html) with internet on. The menus below the left phone show the home screen, the reminders, an unreadable receipt and a refused permission.
 4. Read section 6 before choosing any library. Receipt scan and widgets both have an open technical question.
 
@@ -57,7 +57,7 @@ The features do not depend on each other. Goal target date and month comparison 
 - A new card above "Back up": "Bill reminders" (`event_upcoming` icon), off at first.
 - Turning it on asks Android for permission to send notifications. Only then does the switch go on.
 - When on, a second row appears: "Days before" (`schedule` icon) with 0, 1 and 3. It starts at 1.
-- The note below: "Savely reminds you around 9:00 AM when a bill you marked “Every month” is due. Works without internet."
+- The note below: "Savely reminds you around 8:00 AM when a bill you marked “Every month” is due." (Changed on 2026-12-26, see Settings. Pictures in section 2 of screens.html still show the old Settings.)
 - Not allowed: "Savely can’t remind you. Allow notifications in the settings of your phone first." with Open phone settings and Cancel. The switch stays off.
 
 **The notification**
@@ -99,7 +99,7 @@ The features do not depend on each other. Goal target date and month comparison 
 |---|---|---|
 | With a target date | By Apr 30, 2027 | ₱445 per week |
 | The date has passed, money is still missing | Target date passed (red) | Edit the goal to pick a new one |
-| Goal reached | As now | As now |
+| Goal reached | See “Goal card” below | |
 
 **The calculation**
 
@@ -110,6 +110,73 @@ The features do not depend on each other. Goal target date and month comparison 
 - **(detail)** The date starts at the last day of the month, four months from now. The latest is December 31, 2100.
 - **(detail)** Keep the typed amount when the switch goes on, so that switching off brings it back.
 - **(detail)** On the target date itself the goal counts as passed, in the same way as in the mockup.
+
+### Goal card (approved and built on 2026-12-26)
+
+Pictures 6.1 to 6.3. They replace the goal cards in all older pictures.
+
+**Every goal that is not reached** (and “Price” on the goal’s own screen)
+
+- The price below the name is larger: 26 on a line of 32, weight 700, `ink`. It was 15 in gray. Nothing else changes.
+
+**A reached goal** has a short card. The percent, the bar, “Saved”, “Left” and the green check line are gone.
+
+| Part | How |
+|---|---|
+| First row | The goal’s name, and a badge “Goal reached” at the top right: green text, 15, weight 600, radius 8, padding 2 by 10, green background at 10% (dark: 18%) |
+| Second row | The saved amount (28, weight 700), then “/ ₱10,000” (17, weight 600, gray). The price moves to the next line when both do not fit |
+| “View” | On the right of the second row. 34 high, 15, weight 500, gray like the other quiet buttons, touch area 44 high. Only on this card; other goals keep the black pill |
+| More than the price | A third row in small gray text: “₱500 more than your goal”. Hidden when the saved amount equals the price |
+
+- On the goal’s own screen “Saved” stands in place of the name, and there is no View or Add button.
+- When savings are removed and the goal is no longer reached, the normal card comes back.
+- **(detail)** Screen readers hear “₱10,000 saved of ₱10,000”.
+- The wording is “more than your goal”, not “extra”, because Extra already means unspent budget in Wallet.
+
+## Locked screen with PIN (approved and built on 2026-12-26)
+
+Changed on 2026-12-26: both states of this screen are centered between the top and the bottom, and the logo glides up and shrinks to make room for the number pad.
+
+Pictures 7.1 and 7.2. This changes app lock of version 0.1.1, only for unlocking Savely with a PIN when it opens or comes back.
+
+**First:** the Savely logo, centered. Below it a “PIN” button, and below that “Forgot PIN?”. No number pad and no lock icon.
+
+- The button is a squircle, 76 by 76, radius 24, with the icon `assets/icon/pin icon.svg` 36 wide. Light: dark gray `#2c2c2e` with a white icon (softer than `ink`, approved on 2026-12-26). Dark: `ink` with a dark icon. “PIN” below it, 15, weight 600.
+- “Forgot PIN?” does what it did before.
+
+**After a tap on PIN**, on the same page:
+
+- The logo moves up and gets smaller (288 to 200 box, 0.35 s). The number pad comes up from below (0.35 s, same curve as sheets).
+- “Enter your PIN”, the four circles, the number pad and “Forgot PIN?” show. The PIN button is gone and there is no lock icon, so no lock nudge here.
+- Wrong PIN, the modal and the 30 seconds of waiting stay as in 0.1.1.
+- Choosing, changing or confirming a PIN in Settings keeps the screen with the lock icon.
+- **(detail)** Screen readers hear the button as “Enter PIN”. With “Remove animations” on, the pad simply appears.
+- **(detail)** When the app locks again, it starts from the first state.
+
+## Settings (approved and built on 2026-12-26)
+
+Pictures 8.1 to 8.5. They replace every earlier picture of Settings.
+
+**Group labels** above the cards, 13, weight 600, `soft`: General (Appearance), Security (App lock), Notification (Bill reminders, and “Days before” when on), Files (backup, import and export), Data (Delete all data).
+
+**Security**
+
+- App lock is one row with an arrow and the current value: “Off”, “Fingerprint” or “PIN”. It opens its own page, “App lock”, with a back button.
+- The page has a “Fingerprint” switch, a “PIN” switch (icon `assets/icon/pin icon.svg`) and “Change PIN” while PIN is on. Below: “App lock asks for your fingerprint or a PIN when you open Savely.”
+- Only one is on at a time. Turning one on turns the other off. A switch moves only after the fingerprint or PIN is confirmed.
+- Changing or turning off the lock asks for the current fingerprint or PIN first, as before.
+- This replaces the “How do you want to open Savely?” question and its red Cancel.
+
+**Notification**
+
+- The reminder comes around 8:00 AM, not 9:00 AM.
+- The note is “Savely reminds you around 8:00 AM when a bill you marked “Every month” is due.” “Works without internet.” is gone.
+
+**Files**
+
+- Rows in this order: Back up, Restore backup, “Import and export” (`swap_vert` icon and an arrow), “Backup reminder” (the switch that was called “Monthly reminder”). The backup note stays below the card.
+- “Import and export” opens its own page with a back button: Export CSV, Import CSV, and “CSV files open in Excel. They hold your Wallet entries, not your goals.” Both rows work as before.
+- **(detail)** The two new pages open and close like the other pushed pages, and Back goes to Settings.
 
 ## 4. Month comparison
 
@@ -157,7 +224,7 @@ Checked on 2026-12-24 in the official documentation, not in code.
 **Bill reminders**
 
 - `expo-notifications`, with one local notification for each reminder (`DATE` trigger). It needs an Android channel before it asks for permission. Planned reminders survive a restart of the phone.
-- Do not ask for the exact alarm permission. That is why every text says "around 9:00 AM".
+- Do not ask for the exact alarm permission. That is why every text says "around 8:00 AM".
 - `app.json` also blocks `VIBRATE`. Reminders work with sound only, so leave it blocked.
 - Check the merged manifest here too: no push service is needed.
 
@@ -205,7 +272,7 @@ The design was tested in a browser only. The camera, the permission windows, the
 | 2.1 | Settings | “Bill reminders” is off at first | [light](design/v0.1.2/screens/2-01-light.webp), [dark](design/v0.1.2/screens/2-01-dark.webp) |
 | 2.2 | Turn it on | The phone asks for permission | [light](design/v0.1.2/screens/2-02-light.webp), [dark](design/v0.1.2/screens/2-02-dark.webp) |
 | 2.3 | On | Choose 0, 1 or 3 days before | [light](design/v0.1.2/screens/2-03-light.webp), [dark](design/v0.1.2/screens/2-03-dark.webp) |
-| 2.4 | The reminder | Around 9:00 AM | [light](design/v0.1.2/screens/2-04-light.webp), [dark](design/v0.1.2/screens/2-04-dark.webp) |
+| 2.4 | The reminder | Around 8:00 AM (the picture still says 9:00) | [light](design/v0.1.2/screens/2-04-light.webp), [dark](design/v0.1.2/screens/2-04-dark.webp) |
 | 2.5 | Two bills | One notification for both | [light](design/v0.1.2/screens/2-05-light.webp), [dark](design/v0.1.2/screens/2-05-dark.webp) |
 | 2.6 | After a tap | Savely opens the Expenses list | [light](design/v0.1.2/screens/2-06-light.webp), [dark](design/v0.1.2/screens/2-06-dark.webp) |
 | 2.7 | Private | App lock is on, or amounts are hidden | [light](design/v0.1.2/screens/2-07-light.webp), [dark](design/v0.1.2/screens/2-07-dark.webp) |
@@ -227,6 +294,16 @@ The design was tested in a browser only. The camera, the permission windows, the
 | 5.1 | Three widgets | The month, the weeks and Extra | [light](design/v0.1.2/screens/5-01-light.webp), [dark](design/v0.1.2/screens/5-01-dark.webp) |
 | 5.2 | Private | App lock is on, or amounts are hidden | [light](design/v0.1.2/screens/5-02-light.webp), [dark](design/v0.1.2/screens/5-02-dark.webp) |
 | 5.3 | No entries yet | Before the first entry | [light](design/v0.1.2/screens/5-03-light.webp), [dark](design/v0.1.2/screens/5-03-dark.webp) |
+| 6.1 | Goal tab | A reached goal gets a short card | [light](design/v0.1.2/screens/6-01-light.webp), [dark](design/v0.1.2/screens/6-01-dark.webp) |
+| 6.2 | The goal’s own screen | “Saved” in place of the name | [light](design/v0.1.2/screens/6-02-light.webp), [dark](design/v0.1.2/screens/6-02-dark.webp) |
+| 6.3 | More than the price | A note says how much more | [light](design/v0.1.2/screens/6-03-light.webp), [dark](design/v0.1.2/screens/6-03-dark.webp) |
+| 7.1 | Savely is locked | A “PIN” button and “Forgot PIN?” | [light](design/v0.1.2/screens/7-01-light.webp), [dark](design/v0.1.2/screens/7-01-dark.webp) |
+| 7.2 | After tapping PIN | The logo moves up and the number pad comes in | [light](design/v0.1.2/screens/7-02-light.webp), [dark](design/v0.1.2/screens/7-02-dark.webp) |
+| 8.1 | Settings | Every group has a label | [light](design/v0.1.2/screens/8-01-light.webp), [dark](design/v0.1.2/screens/8-01-dark.webp) |
+| 8.2 | Scrolled down | “Files” holds backup, import and export | [light](design/v0.1.2/screens/8-02-light.webp), [dark](design/v0.1.2/screens/8-02-dark.webp) |
+| 8.3 | App lock | Off: two switches | [light](design/v0.1.2/screens/8-03-light.webp), [dark](design/v0.1.2/screens/8-03-dark.webp) |
+| 8.4 | PIN on | “Change PIN” appears | [light](design/v0.1.2/screens/8-04-light.webp), [dark](design/v0.1.2/screens/8-04-dark.webp) |
+| 8.5 | Import and export | The CSV rows on their own page | [light](design/v0.1.2/screens/8-05-light.webp), [dark](design/v0.1.2/screens/8-05-dark.webp) |
 
 ## 10. As built
 

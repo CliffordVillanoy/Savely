@@ -23,7 +23,9 @@ export default function RootLayout() {
   const ready = loaded || !!error; // without Inter the app still works in the phone's own font
 
   useEffect(() => {
-    if (ready) SplashScreen.hideAsync();
+    if (!ready) return;
+    // Two frames later the first page is on the screen, so nothing empty shows in between.
+    requestAnimationFrame(() => requestAnimationFrame(() => SplashScreen.hideAsync()));
   }, [ready]);
 
   useEffect(deletePhotos, []); // left over when the app was closed during a scan

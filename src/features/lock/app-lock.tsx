@@ -64,7 +64,7 @@ export function AppLock({ children }: { children: ReactNode }) {
           onRequestClose={() => BackHandler.exitApp()}
         >
           {state === 'locked' && lock === 'pin' ? (
-            <EnterPin title="Enter your PIN" canForget onDone={open} onReset={open} />
+            <EnterPin title="Enter your PIN" gate canForget onDone={open} onReset={open} />
           ) : (
             <View style={[styles.finger, { backgroundColor: colors.bg }]}>
               <Mark size={288} />

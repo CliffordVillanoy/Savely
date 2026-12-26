@@ -1,25 +1,48 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import type { ReactNode } from 'react';
+import { ScrollView, StyleSheet, useColorScheme, View } from 'react-native';
 import { pickFile } from '../../data/files';
 import { readBackup, type Data } from '../../domain/backup';
 import { fullDate, shortDate } from '../../domain/date';
 import { useSettings } from '../../state/settings';
 import { useWallet } from '../../state/wallet';
+import { Segmented } from '../../ui/controls';
 import { Fields, SwitchField } from '../../ui/fields';
 import { Screen } from '../../ui/screen';
 import { useTabBarSpace } from '../../ui/tab-bar';
 import { Note, Txt } from '../../ui/text';
 import { BACKUP_FAILED, useTask } from '../../ui/use-task';
 import { BillRemindersCard } from './bill-reminders-card';
-import { CsvCard } from './csv-card';
-import { LookAndLock } from './look-and-lock';
-import { Row } from './row';
+import { ChoiceRow, Row } from './row';
+
+const LOOKS = [
+  { value: 'light', title: 'Light' },
+  { value: 'dark', title: 'Dark' },
+] as const;
+const LOCK_NAMES = { off: 'Off', finger: 'Fingerprint', pin: 'PIN' } as const;
+const NOT_SAVED = { title: 'Your choice could not be saved.' };
+
+/** Cards with their label above and, at times, a note below. */
+const Group = ({ label, note, children }: { label: string; note?: string; children: ReactNode }) => (
+  <View style={styles.group}>
+    <Txt size={13} line={18} weight={600} color="label" role="heading" style={styles.label}>
+      {label}
+    </Txt>
+    {children}
+    {note && (
+      <View style={styles.note}>
+        <Note>{note}</Note>
+      </View>
+    )}
+  </View>
+);
 
 export function SettingsScreen() {
   const router = useRouter();
+  const look = useColorScheme() === 'dark' ? 'dark' : 'light';
   const { entries, goals } = useWallet();
-  const { lastBackup, reminder, save, backUp, replaceData } = useSettings();
+  const { lock = 'off', lastBackup, reminder, save, backUp, replaceData } = useSettings();
   const { run, ask, box } = useTask();
   const empty = !entries.length && !goals.length;
 
@@ -75,45 +98,65 @@ export function SettingsScreen() {
         <Txt size={20} line={44} weight={600} role="heading" style={styles.centered}>
           Settings
         </Txt>
-        <LookAndLock />
-        <View style={styles.note}>
-          <Note>
-            App lock asks for your fingerprint or a PIN when you open Savely. While it is on, your phone can’t take
-            screenshots of Savely.
-          </Note>
-        </View>
-        <BillRemindersCard />
-        <View style={styles.note}>
-          <Note>
-            Savely reminds you around 9:00 AM when a bill you marked “Every month” is due. Works without internet.
-          </Note>
-        </View>
-        <Fields>
-          <Row
-            icon="upload-file"
-            title="Back up"
-            detail={`Last: ${lastBackup ? shortDate(lastBackup) : 'never'}`}
-            disabled={empty}
-            onPress={() => run(backUp, BACKUP_FAILED)}
-          />
-          <Row icon="restore-page" title="Restore backup" onPress={restore} />
-          <SwitchField
-            icon="notifications"
-            name="Monthly reminder"
-            on={reminder !== 'off'}
-            onChange={(on) => run(() => save('reminder', on ? 'on' : 'off'), { title: 'Your choice could not be saved.' })}
-          />
-        </Fields>
-        <View style={styles.note}>
-          <Note>Deleting the app deletes your data. Save a backup file to keep it.</Note>
-        </View>
-        <CsvCard />
-        <View style={styles.note}>
-          <Note>CSV files open in Excel. They hold your Wallet entries, not your goals.</Note>
-        </View>
-        <Fields>
-          <Row icon="delete" title="Delete all data" color="red" disabled={empty} onPress={deleteAll} />
-        </Fields>
+        <Group label="General">
+          <Fields>
+            <ChoiceRow icon="contrast" title="Appearance" width={152}>
+              <Segmented
+                small
+                label="Appearance"
+                options={LOOKS}
+                value={look}
+                onChange={(next) => run(() => save('look', next), NOT_SAVED)}
+              />
+            </ChoiceRow>
+          </Fields>
+        </Group>
+        <Group label="Security">
+          <Fields>
+            <Row
+              icon="lock"
+              title="App lock"
+              detail={LOCK_NAMES[lock]}
+              opens
+              onPress={() => router.navigate('/settings/app-lock')}
+            />
+          </Fields>
+        </Group>
+        <Group
+          label="Notification"
+          note="Savely reminds you around 8:00 AM when a bill you marked “Every month” is due."
+        >
+          <BillRemindersCard />
+        </Group>
+        <Group label="Files" note="Deleting the app deletes your data. Save a backup file to keep it.">
+          <Fields>
+            <Row
+              icon="upload-file"
+              title="Back up"
+              detail={`Last: ${lastBackup ? shortDate(lastBackup) : 'never'}`}
+              disabled={empty}
+              onPress={() => run(backUp, BACKUP_FAILED)}
+            />
+            <Row icon="restore-page" title="Restore backup" onPress={restore} />
+            <Row
+              icon="swap-vert"
+              title="Import and export"
+              opens
+              onPress={() => router.navigate('/settings/import-export')}
+            />
+            <SwitchField
+              icon="notifications"
+              name="Backup reminder"
+              on={reminder !== 'off'}
+              onChange={(on) => run(() => save('reminder', on ? 'on' : 'off'), NOT_SAVED)}
+            />
+          </Fields>
+        </Group>
+        <Group label="Data">
+          <Fields>
+            <Row icon="delete" title="Delete all data" color="red" disabled={empty} onPress={deleteAll} />
+          </Fields>
+        </Group>
         <Txt size={13} line={18} color="label" style={[styles.centered, styles.version]}>
           v{Constants.expoConfig?.version}
         </Txt>
@@ -125,8 +168,10 @@ export function SettingsScreen() {
 
 const styles = StyleSheet.create({
   scroll: { marginHorizontal: -16 },
-  content: { paddingHorizontal: 16, gap: 12 },
+  content: { paddingHorizontal: 16 },
   centered: { textAlign: 'center' },
-  note: { marginBottom: 16 },
-  version: { marginTop: 16 },
+  group: { marginTop: 24, gap: 8 },
+  label: { paddingHorizontal: 16 },
+  note: { marginTop: 4 },
+  version: { marginTop: 28 },
 });

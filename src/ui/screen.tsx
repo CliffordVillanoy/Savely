@@ -14,14 +14,14 @@ export function Screen({ children }: { children: ReactNode }) {
   );
 }
 
-type TitleBarProps = { title: string; color?: keyof Colors; back: string; onBack: () => void; right?: ReactNode };
+type TitleBarProps = { title: string; color?: keyof Colors; back: string; onBack: () => void; right?: ReactNode; size?: number };
 
 /** The top of a screen that slid in: back, a centered title, and room for one button. */
-export function TitleBar({ title, color, back, onBack, right }: TitleBarProps) {
+export function TitleBar({ title, color, back, onBack, right, size = 28 }: TitleBarProps) {
   return (
     <View style={styles.bar}>
       <IconButton icon="back" size={18} label={back} onPress={onBack} />
-      <Txt size={28} line={34} weight={700} color={color} role="heading" numberOfLines={1} style={styles.title}>
+      <Txt size={size} line={size + 6} weight={700} color={color} role="heading" numberOfLines={1} style={styles.title}>
         {title}
       </Txt>
       <View style={styles.right}>{right}</View>

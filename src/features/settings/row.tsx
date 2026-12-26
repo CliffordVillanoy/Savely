@@ -11,10 +11,12 @@ type RowProps = {
   detail?: string;
   color?: 'ink' | 'red';
   disabled?: boolean;
+  /** The row opens a page of its own. */
+  opens?: boolean;
   onPress: () => void;
 };
 
-export function Row({ icon, title, detail, color = 'ink', disabled, onPress }: RowProps) {
+export function Row({ icon, title, detail, color = 'ink', disabled, opens, onPress }: RowProps) {
   const shown = disabled ? 'disabledIcon' : color;
   return (
     <Touch
@@ -32,6 +34,11 @@ export function Row({ icon, title, detail, color = 'ink', disabled, onPress }: R
         <Txt size={15} line={20} color={disabled ? 'disabledIcon' : 'label'} accessibilityLiveRegion="polite">
           {detail}
         </Txt>
+      )}
+      {opens && (
+        <View style={styles.arrow}>
+          <Icon name="chevron-right" color="label" />
+        </View>
       )}
     </Touch>
   );
@@ -51,4 +58,5 @@ export const ChoiceRow = ({ icon, title, width, children }: ChoiceRowProps) => (
 const styles = StyleSheet.create({
   row: { height: 54, flexDirection: 'row', alignItems: 'center', gap: 12 },
   title: { flex: 1 },
+  arrow: { marginLeft: -6 },
 });

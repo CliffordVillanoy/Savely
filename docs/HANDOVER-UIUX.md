@@ -153,6 +153,7 @@ A long amount shrinks to fit its card. It is never cut off and never ends in "�
 
 - Screen side margin 16, gap between cards 12, card padding 16, card corners 20.
 - Pill buttons: 44 high, fully round. Sheets: top corners 36. Question box: corners 32.
+- Sheet header (changed 2026-12-26): “Save”, “Create” and other actions are plain bold text like “Cancel”, gray when disabled, not pills. A long title is cut with “…” and never narrows the buttons.
 - Touch areas are at least 44 × 44, also for small icons like the eye.
 - Tab bar: floating, 64 high, 16 from the sides and 24 from the bottom, fully round, soft shadow.
 - Progress bar and Wallet bar: 16 high, fully round.
@@ -183,14 +184,14 @@ The PNG files next to the layers are 432 × 432, in case the tech stack cannot u
 
 | What | How |
 |---|---|
-| Sheets open and close | 0.5 s, `cubic-bezier(.32,.72,0,1)` |
-| Screens slide in from the right, onboarding pages | 0.4 s, same curve; the screen behind moves 25% to the left |
+| Sheets open and close | 0.35 s, `cubic-bezier(.32,.72,0,1)` |
+| Screens slide in from the right | 0.3 s, same curve (onboarding pages 0.4 s); the screen behind moves 25% to the left |
 | Going back | The screen follows the finger from anywhere, as on iOS 26. Android's own back gesture and the back icon still work |
 | Touch | What is tapped dims to 50% at once. Number pad keys get a gray background |
 | Haptics | A small tick for each row of the month wheel, a new tab and a switch. A confirming tap after saving or deleting |
-| Rolling numbers | Each digit slides from old to new, 0.6 s, `cubic-bezier(.2,.8,.2,1)` |
-| Bars and graph | 0.5 to 0.6 s |
-| Card flip | 0.5 s around the vertical axis |
+| Rolling numbers | Each digit slides from old to new, 0.4 s, `cubic-bezier(.2,.8,.2,1)`. The first amount after opening is simply there |
+| Bars and graph | 0.4 s |
+| Card flip | 0.4 s around the vertical axis |
 
 Rolling numbers are used for Total amount, Extra, Overspent, and a goal's Saved and Left. When the phone is set to remove animations, show the end state at once.
 

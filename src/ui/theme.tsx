@@ -26,6 +26,8 @@ const light = {
   onDisabled: '#55555a',
   disabledIcon: '#aeaeb2',
   questionButton: '#ececf0',
+  quietButton: '#ececf0',
+  pinButton: '#2c2c2e',
   pencil: '#8e8e93',
   wheelBand: '#7878801f',
 };
@@ -55,6 +57,8 @@ const dark: Colors = {
   onDisabled: '#b4b4b8',
   disabledIcon: '#7c7c80',
   questionButton: '#3a3a3c',
+  quietButton: '#48484a',
+  pinButton: '#ffffff',
   pencil: '#8e8e93',
   wheelBand: '#7878801f',
 };

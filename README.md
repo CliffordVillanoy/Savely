@@ -52,6 +52,6 @@ React Native and Expo (SDK 58), TypeScript, and SQLite on the phone.
 | `src/ui` | Shared parts, such as sheets, buttons and colors |
 | `src/features` | The screens |
 | `src/app` | Routes |
-| `modules` | Our own Android code: the home screen widgets and the receipt reader |
+| `modules` | Our own Android code: the home screen widgets, the receipt reader and the launch screen |
 
 The rules, texts and design are in the [UI/UX handover](docs/HANDOVER-UIUX.md).

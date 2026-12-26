@@ -13,13 +13,12 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
-import { Pill } from './controls';
 import { Txt } from './text';
 import { confirm } from './haptics';
 import { SheetSurface, SLIDE, useColors } from './theme';
 import { Touch } from './touch';
 
-const MOVE = { duration: 500, easing: SLIDE };
+const MOVE = { duration: 350, easing: SLIDE };
 
 /** How far a tall sheet is open, 0 to 1. The page behind shrinks with it. */
 const Depth = createContext<SharedValue<number> | null>(null);
@@ -50,7 +49,6 @@ export type Question = {
   no: string;
   /** `yes` and `alt` are red, because most questions are about losing something. Calm ones are not. */
   calm?: boolean;
-  redNo?: boolean;
 };
 export type SheetHandle = {
   close: () => void;
@@ -177,14 +175,18 @@ export function Sheet(props: Props) {
         {title}
       </Txt>
       <View style={[styles.side, styles.end]}>
-        <Pill
-          title={action}
-          padding={20}
+        <Touch
+          role="button"
           disabled={actionDisabled}
           onPress={() => {
             if (!closing.current) onAction(); // a second tap must not save twice
           }}
-        />
+          style={styles.cancel}
+        >
+          <Txt weight={600} color={actionDisabled ? 'disabledIcon' : 'ink'}>
+            {action}
+          </Txt>
+        </Touch>
       </View>
     </View>
   );
@@ -259,7 +261,7 @@ export function PageQuestion(props: Question & { onNo: () => void }) {
   );
 }
 
-export function QuestionBox({ title, note, yes, onYes, alt, onAlt, no, onNo, calm, redNo }: Question & { onNo: () => void }) {
+export function QuestionBox({ title, note, yes, onYes, alt, onAlt, no, onNo, calm }: Question & { onNo: () => void }) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const button = [styles.answer, { backgroundColor: colors.questionButton }];
@@ -294,7 +296,7 @@ export function QuestionBox({ title, note, yes, onYes, alt, onAlt, no, onNo, cal
           </Touch>
         )}
         <Touch role="button" onPress={onNo} style={[button, !yes && styles.firstAnswer]}>
-          <Txt weight={600} color={redNo ? 'red' : 'ink'}>
+          <Txt weight={600}>
             {no}
           </Txt>
         </Touch>
@@ -327,9 +329,9 @@ const styles = StyleSheet.create({
   stack: { gap: 12 },
   below: { position: 'absolute', left: 0, right: 0, top: '100%', height: 120 },
   top: { flexDirection: 'row', alignItems: 'center', height: 64 },
-  side: { flex: 1, alignItems: 'flex-start' },
+  side: { flex: 1, minWidth: 80, alignItems: 'flex-start' }, // a long title must not squeeze the buttons
   end: { alignItems: 'flex-end' },
-  title: { flexShrink: 1 },
+  title: { flexShrink: 1, marginHorizontal: 8 },
   cancel: { height: 44, paddingHorizontal: 8, justifyContent: 'center' },
   question: { backgroundColor: '#00000059', justifyContent: 'flex-end', paddingHorizontal: 12 },
   box: { borderRadius: 32, paddingTop: 20, paddingHorizontal: 14, paddingBottom: 14 },

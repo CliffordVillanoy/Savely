@@ -12,7 +12,7 @@ import { useMoney } from './use-money';
 
 type Props = { totals: ReturnType<typeof walletMonth>; onAdd: () => void };
 
-const TURN = { duration: 500, easing: Easing.bezier(0.3, 0.7, 0.3, 1) };
+const TURN = { duration: 400, easing: Easing.bezier(0.3, 0.7, 0.3, 1) };
 
 /** The big card on Wallet. Its back shows how Extra adds up. */
 export function TotalCard({ totals, onAdd }: Props) {
@@ -88,7 +88,7 @@ function SplitBar({ totals }: { totals: Props['totals'] }) {
 
 function Part({ share, color }: { share: number; color: keyof Colors }) {
   const colors = useColors();
-  const grow = useAnimatedStyle(() => ({ flexGrow: withTiming(share, { duration: 500, easing: SETTLE }) }));
+  const grow = useAnimatedStyle(() => ({ flexGrow: withTiming(share, { duration: 400, easing: SETTLE }) }));
   // An empty part would still leave a gap.
   return <Animated.View style={[!share && styles.gone, { backgroundColor: colors[color] }, grow]} />;
 }

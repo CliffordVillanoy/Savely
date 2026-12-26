@@ -1,4 +1,5 @@
-import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useIsFocused } from 'expo-router';
+import { createContext, use, useDeferredValue, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 import { deleteAndStop, fillBills, saveEntry, type SaveEntry } from '../data/bills';
 import { deleteEntry, insertEntries, readEntries } from '../data/entries';
@@ -48,16 +49,14 @@ function addBills(): boolean {
 }
 
 export function WalletProvider({ children }: { children: ReactNode }) {
-  const [stored, setStored] = useState(() => {
-    addBills();
-    return read();
-  });
+  const [begun] = useState(() => (addBills() ? thisMonth() : '')); // before the entries are read
+  const [stored, setStored] = useState(read);
   const [month, setMonth] = useState(thisMonth);
   const [hidden, setHidden] = useState(() => readSettings(db).hidden === 'yes');
   const refresh = () => setStored(read());
 
   // A new month can start while the app is open, or while it waits in the background.
-  const filled = useRef('');
+  const filled = useRef(begun);
   useEffect(() => {
     const check = () => {
       if (filled.current === thisMonth() || !addBills()) return;
@@ -120,6 +119,13 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       {children}
     </WalletContext>
   );
+}
+
+/** Goes around each tab. A change shows on the visible tab first, and on the hidden ones when there is time. */
+export function WalletInTab({ children }: { children: ReactNode }) {
+  const wallet = useWallet();
+  const later = useDeferredValue(wallet);
+  return <WalletContext value={useIsFocused() ? wallet : later}>{children}</WalletContext>;
 }
 
 export function useWallet(): Wallet {

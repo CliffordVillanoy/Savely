@@ -79,7 +79,7 @@ export function Switch({ on }: { on: boolean }) {
 
 type SegmentedProps<T extends string> = {
   label: string;
-  options: readonly { value: T; title: string; flex?: number }[];
+  options: readonly { value: T; title: string }[];
   value: T;
   onChange: (value: T) => void;
   /** Fits in a row of a card. */
@@ -105,7 +105,6 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
             style={[
               styles.segment,
               small && styles.small,
-              { flex: option.flex ?? 1 },
               picked && { ...styles.picked, backgroundColor: colors.picked },
             ]}
           >
@@ -127,7 +126,7 @@ const styles = StyleSheet.create({
   switch: { width: 51, height: 31, borderRadius: 16, padding: 2 },
   thumb: { width: 27, height: 27, borderRadius: 14, boxShadow: '0 1px 4px #00000033' },
   segments: { flexDirection: 'row', borderRadius: 23, padding: 3 },
-  segment: { height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  segment: { flex: 1, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   small: { height: 32 },
   picked: { boxShadow: '0 1px 4px #0000001f' },
 });

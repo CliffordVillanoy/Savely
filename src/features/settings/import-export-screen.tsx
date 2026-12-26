@@ -4,11 +4,13 @@ import { decodeCsv, nothingNew, readCsv, writeCsv, type DateOrder, type Import }
 import { fullDate, today } from '../../domain/date';
 import { useWallet } from '../../state/wallet';
 import { Fields } from '../../ui/fields';
+import { Note } from '../../ui/text';
 import { useTask } from '../../ui/use-task';
 import { CsvSheet } from './csv-sheet';
 import { Row } from './row';
+import { SubPage } from './sub-page';
 
-export function CsvCard() {
+export function ImportExportScreen() {
   const { entries } = useWallet();
   const { run, ask, box } = useTask();
   const [saved, setSaved] = useState(false);
@@ -59,7 +61,7 @@ export function CsvCard() {
   };
 
   return (
-    <>
+    <SubPage title="Import and export" size={22}>
       <Fields>
         <Row
           icon="upload"
@@ -70,6 +72,7 @@ export function CsvCard() {
         />
         <Row icon="download" title="Import CSV" onPress={importCsv} />
       </Fields>
+      <Note>CSV files open in Excel. They hold your Wallet entries, not your goals.</Note>
       {checked && (
         <CsvSheet
           {...checked}
@@ -80,6 +83,6 @@ export function CsvCard() {
         />
       )}
       {box}
-    </>
+    </SubPage>
   );
 }

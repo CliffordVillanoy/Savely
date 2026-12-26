@@ -3,7 +3,7 @@ import { Animated, Easing, useWindowDimensions } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { useColors } from './theme';
 
-const MOVE = { animation: 'timing', config: { duration: 400, easing: Easing.bezier(0.32, 0.72, 0, 1) } } as const;
+const MOVE = { animation: 'timing', config: { duration: 300, easing: Easing.bezier(0.32, 0.72, 0, 1) } } as const;
 
 /** The iOS slide, with the screen behind moving 25% of the width. */
 const slide: StackCardStyleInterpolator = (props) => {

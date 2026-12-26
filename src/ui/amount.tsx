@@ -12,7 +12,7 @@ type Props = {
   line?: number;
   weight?: 400 | 700;
   color?: keyof Colors;
-  /** Digits slide from their old value to the new one. */
+  /** Digits slide from their old value to the new one. The first amount is simply there. */
   roll?: boolean;
   center?: boolean;
   end?: boolean;
@@ -25,6 +25,8 @@ type Props = {
 export function Amount({ text, size = 22, line = 28, weight = 700, color = 'ink', roll, center, end, spoken, style }: Props) {
   const [room, setRoom] = useState(0);
   const [natural, setNatural] = useState(0);
+  const [first, setFirst] = useState<string | null>(text);
+  if (first !== null && first !== text) setFirst(null);
   const needed = natural + 1; // phones round text widths, and one pixel short already cuts it off
   const scale = room && needed > room ? room / needed : 1;
   // Rounded down to a tenth, so rounding never pushes the text past its box.
@@ -40,22 +42,21 @@ export function Amount({ text, size = 22, line = 28, weight = 700, color = 'ink'
       style={[{ height: line, overflow: 'hidden' }, style]}
     >
       <View style={styles.ruler} pointerEvents="none">
-        <Txt
-          size={size}
-          line={line}
-          weight={weight}
-          style={{ letterSpacing: size * spacing }}
-          onLayout={(e) => setNatural(e.nativeEvent.layout.width)}
-        >
-          {text}
-        </Txt>
+        <View style={styles.row} onLayout={(e) => setNatural(e.nativeEvent.layout.width)}>
+          {/* Digits that slide are drawn one by one, which is a little wider than the whole text. */}
+          {(roll ? [...text] : [text]).map((part, i) => (
+            <Txt key={i} size={size} line={line} weight={weight} style={{ letterSpacing: size * spacing }}>
+              {part}
+            </Txt>
+          ))}
+        </View>
       </View>
       <View style={[styles.row, center && styles.center, end && styles.end]}>
         {roll ? (
           // Keyed from the right, so a digit keeps its column when the amount gets longer.
           [...text].map((char, i) =>
             char >= '0' && char <= '9' ? (
-              <Digit key={text.length - i} value={Number(char)} line={line} text={textStyle} />
+              <Digit key={text.length - i} value={Number(char)} from={text === first ? Number(char) : 0} line={line} text={textStyle} />
             ) : (
               <Txt key={`${text.length - i}${char}`} {...textStyle}>
                 {char}
@@ -72,10 +73,12 @@ export function Amount({ text, size = 22, line = 28, weight = 700, color = 'ink'
   );
 }
 
-function Digit({ value, line, text }: { value: number; line: number; text: object }) {
-  const shown = useSharedValue(0);
+type DigitProps = { value: number; from: number; line: number; text: object };
+
+function Digit({ value, from, line, text }: DigitProps) {
+  const shown = useSharedValue(from);
   useEffect(() => {
-    shown.set(withTiming(value, { duration: 600, easing: SETTLE }));
+    shown.set(withTiming(value, { duration: 400, easing: SETTLE }));
   }, [value, shown]);
   const slide = useAnimatedStyle(() => ({ transform: [{ translateY: -shown.get() * line }] }));
   return (
