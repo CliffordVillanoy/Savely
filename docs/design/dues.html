@@ -1,0 +1,461 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Savely · Dues walkthrough</title>
+<style>
+body{margin:0;background:#eceef2;color:#222;font:15px system-ui,sans-serif}main{max-width:860px;margin:auto;padding:18px 10px}h1{font-size:21px;margin:0 0 16px}.viz-row,.form-label,.form-check{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.form-select,.btn{max-width:100%;font:inherit;border:1px solid #aaa;border-radius:10px;background:white;color:#222;padding:9px}.form-label{max-width:100%}.btn{cursor:pointer}.stage{background:radial-gradient(#92929240 1px,transparent 1px) 0 0/16px 16px;border-radius:20px}
+@media(prefers-color-scheme:dark){body{background:#212124;color:white}}
+</style></head><body><main><h1>Savely · Dues</h1><style>@font-face{font-family:Inter;font-weight:400;src:url('../../node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf') format('truetype')}@font-face{font-family:Inter;font-weight:500;src:url('../../node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf') format('truetype')}@font-face{font-family:Inter;font-weight:600;src:url('../../node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf') format('truetype')}@font-face{font-family:Inter;font-weight:700;src:url('../../node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf') format('truetype')}</style>
+<div id="sd">
+<style>
+#sd .controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 16px}
+#sd .stage{display:grid;grid-template-columns:repeat(2,minmax(0,390px));gap:22px;justify-content:center;padding:14px 10px 20px;border-radius:18px}
+#sd figure{margin:0;min-width:0}
+#sd figcaption{text-align:center;font-weight:550;margin-bottom:12px}
+#sd .window{width:100%;aspect-ratio:390/844;position:relative;overflow:hidden;border-radius:12.3% / 5.69%;box-shadow:0 2px 15px #0002;container-type:inline-size}
+#sd .phone{--bg:#f2f2f7;--ink:#1c1c1e;--paper:white;--inverse:white;--soft:#636366;--green:#1c7a4e;--track:#e3e3e9;--rule:#e5e5ea;--red:#c0362c;--pill:#ececf0;--bar:#ffffffde;--selected:#0000000e;--tint:#2ea66c1b;background:var(--bg);color:var(--ink);position:absolute;top:0;left:0;transform-origin:0 0;transform:scale(var(--scale,1));width:390px;height:844px;overflow:hidden;font:400 17px/22px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.25px}
+#sd .dark .phone{--bg:#1c1c1e;--ink:white;--paper:#2c2c2e;--inverse:#1c1c1e;--soft:#b4b4b8;--green:#55cb92;--track:#48484a;--rule:#48484a;--red:#ff8a80;--pill:#48484a;--bar:#2c2c2ee8;--selected:#ffffff20;--tint:#55cb9224}
+#sd .phone *{box-sizing:border-box}
+#sd .phone svg{width:22px;height:22px;flex:none;display:block;fill:currentColor}
+#sd .flex{display:flex;align-items:center;gap:10px}
+#sd .between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sd .status{height:44px;padding:6px 28px 0;font-size:16px;font-weight:600}
+#sd .status svg{width:66px;height:16px}
+#sd .top{height:60px;padding:0 20px 6px}
+#sd .title{font-size:28px;font-weight:700;line-height:34px;letter-spacing:-.85px}
+#sd .small{color:var(--soft);font-size:15px;line-height:20px}
+#sd .round{border-radius:50%;height:40px;width:40px;display:grid;place-items:center;background:var(--ink);color:var(--inverse)}
+#sd .feed{height:740px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 16px 112px}
+#sd .feed::-webkit-scrollbar{display:none}
+#sd .panel{padding:16px;background:var(--paper);border-radius:20px;margin:0 0 12px}
+#sd .hero .big{font-size:38px;font-weight:700;line-height:48px;letter-spacing:-1.25px;margin-top:4px}
+#sd .hero .flex{gap:6px}
+#sd .hero svg{width:19px;height:19px}
+#sd .hero .cents{font-size:22px;color:var(--soft);letter-spacing:-.5px}
+#sd .tile{width:40px;height:40px;display:grid;place-items:center;background:var(--bg);border-radius:12px}
+#sd .strong{font-weight:600}
+#sd .green{color:var(--green)}
+#sd .amount{margin-top:14px;font-weight:700;font-size:26px;line-height:32px;letter-spacing:-.65px}
+#sd .target{font-size:16px;line-height:22px;color:var(--soft);font-weight:500;letter-spacing:-.3px}
+#sd .track{margin:10px 0 9px;background:var(--track);height:12px;overflow:hidden;border-radius:10px}
+#sd .track i{display:block;background:#2ea66c;height:100%;border-radius:10px}
+#sd .foot{border-top:1px solid var(--rule);padding-top:12px;margin-top:13px}
+#sd .action{border-radius:30px;background:var(--ink);color:var(--inverse);display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:83px;height:44px;padding:0 15px;font-weight:600}
+#sd .action svg{width:17px;height:17px}
+#sd .badge{font-weight:600;font-size:14px;color:var(--green);background:var(--tint);padding:2px 9px;border-radius:8px}
+#sd .muted-action{font-weight:500;font-size:15px;padding:6px 16px;background:var(--pill);border-radius:24px}
+#sd .caption{padding:8px 4px 10px;font-weight:600}
+#sd .segment{position:absolute;bottom:24px;left:16px;width:358px;height:64px;border-radius:36px;display:flex;padding:4px;background:var(--bar);backdrop-filter:blur(20px);box-shadow:0 3px 20px #0002,0 0 0 1px #8883}
+#sd .segment>div{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--soft);font-size:11px;line-height:14px;font-weight:500}
+#sd .segment>div:nth-child(3){background:var(--selected);border-radius:32px;color:var(--ink);font-weight:600}
+#sd .segment svg{width:24px;height:24px}
+#sd .rows{padding:0 16px}
+#sd .line{height:52px}
+#sd .line+.line{border-top:1px solid var(--rule)}
+#sd .line svg{width:17px;height:17px;color:var(--soft)}
+#sd .empty{height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#sd .empty>svg{width:64px;height:64px;margin-bottom:10px}
+#sd .empty .action{margin-top:14px}
+#sd .shade{position:absolute;inset:44px 0 0;background:#0006}
+#sd .sheet{position:absolute;bottom:0;left:0;width:390px;background:var(--bg);border-radius:36px 36px 0 0;padding:0 16px 24px;box-shadow:0 -8px 28px #0001}
+#sd .dark .sheet{--bg:#2c2c2e;--paper:#3a3a3c;--rule:#505053}
+#sd .shhead{height:68px;position:relative;padding:0 6px}
+#sd .shhead b{position:absolute;left:50%;transform:translateX(-50%);font-weight:600}
+#sd .pad{display:grid;grid-template-columns:repeat(3,1fr);font-weight:500;font-size:28px;line-height:34px}
+#sd .pad>div{display:grid;place-items:center;height:54px}
+#sd .chooser{padding:10px;display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;gap:8px}
+#sd .chooser .tile{border-radius:50%;height:44px;width:44px}
+#sd .chooser .chosen{background:var(--ink);color:var(--inverse)}
+#sd .under{border-bottom:2px solid #2ea66c;font-weight:600;padding:2px 0}
+#sd .switch{border-radius:17px;background:var(--track);width:50px;height:30px;padding:2px}
+#sd .switch:after{display:block;content:"";width:26px;height:26px;border-radius:50%;background:white;box-shadow:0 1px 4px #0002}
+#sd .periods{display:flex;background:var(--track);border-radius:25px;padding:3px;font-size:15px;text-align:center}
+#sd .periods span{flex:1;padding:7px 0}
+#sd .periods .chosen{background:var(--paper);border-radius:22px;font-weight:600;box-shadow:0 1px 4px #0001}
+#sd .hint{text-align:center;padding:15px 0}
+#sd .entry{text-align:center;font-size:50px;line-height:64px;font-weight:700;letter-spacing:-1.5px;padding:12px 0}
+#sd .error{color:var(--red)}
+#sd .sheet .hint.small{padding:0 0 18px}
+@media(max-width:565px){#sd .stage{grid-template-columns:minmax(0,390px)}}
+
+#sd .phone{--amber:#845500;--sun:#fff1c2;--gold:#d59605}
+#sd .dark .phone{--amber:#ffd36e;--sun:#4b3d21;--gold:#ffcb59}
+#sd .phone button,#sd .phone input,#sd .phone select{appearance:none;border:none;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:0;margin:0;min-width:0}
+#sd .phone button,#sd .phone select{cursor:pointer}
+#sd .phone button:active{opacity:.55}
+#sd .phone .iconBtn{height:44px;width:44px;display:grid;place-items:center}
+#sd .phone .iconBtn .round{height:38px;width:38px}
+#sd .phone .toolbar{gap:4px}
+#sd .phone .calendar{padding:6px 10px 10px}
+#sd .between.month{display:grid;grid-template-columns:44px minmax(0,max-content) 44px;justify-content:center;column-gap:0;text-align:center;align-items:center;font-weight:600;font-size:19px;padding:0}
+#sd .month .flex{gap:0}
+#sd .month svg{width:18px;height:18px}
+#sd .grid{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;align-items:center}
+#sd .grid .dow{font-size:12px;font-weight:500;color:var(--soft);line-height:24px}
+#sd .grid button{position:relative;width:100%;height:44px;display:grid;place-items:center;font-size:16px}
+#sd .grid button span{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;padding-bottom:3px}
+#sd .grid .today span{box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600}
+#sd .grid .picked span{background:var(--ink);color:var(--inverse);font-weight:600}
+#sd .marks{position:absolute;bottom:8px;display:flex;gap:2px;left:50%;transform:translateX(-50%)}
+#sd .marks i{display:block;width:5px;height:5px;border-radius:4px;background:var(--gold)}
+#sd .marks .late{background:var(--red)}
+#sd .marks .paid{background:var(--green)}
+#sd .picked .marks i{background:var(--inverse)}
+#sd .phone .seg{background:var(--track);border-radius:24px;display:flex;padding:3px;gap:2px;margin-bottom:13px}
+#sd .phone .seg button{flex:1;font-size:15px;height:35px;font-weight:500;position:relative}
+#sd .phone .seg .chosen{background:var(--paper);border-radius:22px;box-shadow:0 1px 4px #0001;font-weight:600}
+#sd .phone .mini{font-size:14px;line-height:19px;color:var(--soft)}
+#sd .phone .link{font-size:15px;font-weight:500;color:var(--ink);height:40px}
+#sd .phone .head{min-height:42px;padding:0 4px;font-weight:600}
+#sd .phone .row{width:100%;display:flex;align-items:center;gap:11px;text-align:left;min-height:69px}
+#sd .phone .row+.row{border-top:1px solid var(--rule)}
+#sd .phone .row .tile{flex:none}
+#sd .desc{display:block;flex:1;min-width:0}
+#sd .desc>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sd .row .strong{font-size:16px}
+#sd .phone .warn{color:var(--amber)}
+#sd .phone .good{color:var(--green)}
+#sd .phone .bad{color:var(--red)}
+#sd .phone .cta{display:flex;justify-content:center;align-items:center;gap:6px;padding:0 20px;min-height:46px;font-weight:600;border-radius:28px;color:var(--inverse);background:var(--ink)}
+#sd .phone .cta svg{width:19px;height:19px}
+#sd .phone .wide{width:100%}
+#sd .center{text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px;padding:24px 15px}
+#sd .center .cta{margin-top:10px}
+#sd .center .title{font-size:22px;line-height:28px;letter-spacing:-.5px}
+#sd .phone .heroIcon{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:var(--sun);color:var(--amber);margin-bottom:4px}
+#sd .heroIcon svg{width:27px;height:27px}
+#sd .phone .top .detailTitle{font-size:20px;font-weight:600}
+#sd .phone .sheet{max-height:788px;overflow:auto;scrollbar-width:none;padding-bottom:34px}
+#sd .phone .sheet .shhead{height:65px}
+#sd .phone .sheet .shhead b{white-space:nowrap}
+#sd .phone .line{font-size:16px;min-height:54px}
+#sd .phone .line input,#sd .phone .line select{max-width:185px;text-align:right;font-size:16px;text-align-last:right}
+#sd .phone .line input::placeholder{color:var(--soft)}
+#sd .phone .line .check{color:var(--green)}
+#sd .phone .line .check svg{width:21px;height:21px;color:inherit}
+#sd .phone .amountInput{width:100%;font-weight:700;letter-spacing:-1.5px;font-size:44px;line-height:58px;margin:2px 0 20px;text-align:center}
+#sd .phone .note{padding:0 5px 16px;color:var(--soft);font-size:14px;line-height:20px}
+#sd .phone .on{background:var(--ink)}
+#sd .phone .on:after{background:var(--inverse);margin-left:20px}
+#sd .phone .figure{font-size:34px;font-weight:700;line-height:42px;letter-spacing:-1px}
+#sd .phone .remind{background:var(--sun);color:var(--amber);padding:12px;border-radius:15px;font-size:14px;line-height:20px;margin-bottom:14px}
+#sd .phone .track{margin:14px 0 9px}
+#sd .phone .tag{font-size:14px;line-height:20px;font-weight:600;background:var(--sun);color:var(--amber);border-radius:9px;padding:3px 10px}
+#sd .phone .done{background:var(--tint);color:var(--green)}
+#sd .phone .disabled{opacity:.45}
+#sd .phone .notify{display:flex;align-items:center;gap:13px;box-shadow:0 2px 10px #0001;border-radius:24px}
+#sd .notify .art,#sd .notify .art svg{width:43px;height:43px;display:block;background:transparent;flex:none}
+#sd .notify .art svg:last-child,#sd .dark .notify .art svg:first-child{display:none}
+#sd .dark .notify .art svg:last-child{display:block}
+#sd .notify .msg{flex:1}
+#sd .notify .meta{font-size:13px;line-height:17px;color:var(--soft);margin-bottom:4px}
+#sd .notify .deadline{font-size:18px;line-height:23px;font-weight:700;letter-spacing:-.3px}
+#sd .notify .summary{font-size:15px;line-height:21px;margin-top:1px;color:var(--soft)}
+#sd .phone .shade{inset:0;background:#0005}
+#sd .phone .foot{margin-top:16px}
+#sd .phone .shhead button{min-height:44px}
+#sd .phone .shhead .save{font-weight:600}
+#sd .phone .formError{font-size:14px;color:var(--red);text-align:center}
+#sd .phone .top{padding:0 16px 6px}
+#sd .phone .top>.title{padding-left:4px}
+#sd .phone .top .title{font-size:29px}
+#sd .phone .tile svg{width:22px;height:22px}
+#sd .phone .quiet{color:var(--soft)}
+#sd .phone .listTitle{font-size:17px;line-height:23px;text-align:left}
+#sd .phone .feed .line button{font-size:16px}
+#sd .phone button[data-go="override"]{white-space:nowrap;gap:4px;text-align:left}#sd .phone button[data-go="override"] .flex{gap:4px;font-size:15px;white-space:normal;line-height:19px;text-align:right;justify-content:flex-end;flex:1}</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sd-hide" viewBox="0 0 1024 1024"><path d="M942.2 486.2C847.4 286.5 704.1 186 512 186c-192.2 0-335.4 100.5-430.2 300.3a60.3 60.3 0 0 0 0 51.5C176.6 737.5 319.9 838 512 838c192.2 0 335.4-100.5 430.2-300.3 7.7-16.2 7.7-35 0-51.5zM512 766c-161.3 0-279.4-81.8-362.7-254C232.6 339.8 350.7 258 512 258c161.3 0 279.4 81.8 362.7 254C791.5 684.2 673.4 766 512 766z m-4-430c-97.2 0-176 78.8-176 176s78.8 176 176 176 176-78.8 176-176-78.8-176-176-176z m0 288c-61.9 0-112-50.1-112-112s50.1-112 112-112 112 50.1 112 112-50.1 112-112 112z" /></symbol><symbol id="sd-prev" viewBox="0 0 1024 1024"><path d="M222.927 580.115l301.354 328.512c24.354 28.708 20.825 71.724-7.883 96.078s-71.724 20.825-96.078-7.883L19.576 559.963a67.846 67.846 0 01-13.784-20.022 68.03 68.03 0 01-5.977-29.488l.001-.063a68.343 68.343 0 017.265-29.134 68.28 68.28 0 011.384-2.6 67.59 67.59 0 0110.102-13.687L429.966 21.113c25.592-27.611 68.721-29.247 96.331-3.656s29.247 68.721 3.656 96.331L224.088 443.784h730.46c37.647 0 68.166 30.519 68.166 68.166s-30.519 68.166-68.166 68.166H222.927z"/></symbol><symbol id="sd-insights" viewBox="1.5 1.5 21 21"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4 3a1 1 0 0 0-2 0v17.2A1.8 1.8 0 0 0 3.8 22H21a1 1 0 1 0 0-2H4V3Zm17.707 4.707a1 1 0 0 0-1.414-1.414L14 12.586l-3.293-3.293a1 1 0 0 0-1.414 0l-4 4a1 1 0 1 0 1.414 1.414L10 11.414l3.293 3.293a1 1 0 0 0 1.414 0l7-7Z"/></symbol><symbol id="sd-goal" viewBox="0 0 1024 1024"><g id="SVGRepo_bgCarrier" stroke-width="0"/>
+
+<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+
+<g id="SVGRepo_iconCarrier">
+
+<path d="M522.688 512A10.688 10.688 0 0 0 512 501.184 10.688 10.688 0 0 0 501.376 512a10.624 10.624 0 0 0 21.312 0z m64 0a74.624 74.624 0 1 1-149.248-0.128A74.624 74.624 0 0 1 586.688 512z" fill="currentColor"/>
+
+<path d="M512 260.352a38.4 38.4 0 1 1 0 76.8 175.04 175.04 0 0 0-123.712 298.56 174.976 174.976 0 0 0 298.624-123.648 38.4 38.4 0 0 1 76.8 0 251.84 251.84 0 0 1-498.56 49.088A251.712 251.712 0 0 1 512 260.352z" fill="currentColor"/>
+
+<path d="M307.392 142.4a422.4 422.4 0 0 1 251.52-50.112 38.4 38.4 0 1 1-8.576 76.288A345.6 345.6 0 1 0 855.296 473.6a38.4 38.4 0 0 1 76.352-8.448A422.464 422.464 0 0 1 95.424 582.784a422.528 422.528 0 0 1 211.968-440.384z" fill="currentColor"/>
+
+<path d="M740.864 100.864A38.4 38.4 0 0 1 806.336 128v89.6H896a38.4 38.4 0 0 1 27.2 65.536l-128 128A38.336 38.336 0 0 1 768 422.4h-128a38.4 38.4 0 0 1-38.4-38.4V256c0-10.176 4.032-19.904 11.264-27.136l128-128z m-62.528 171.008v73.792h73.792l51.2-51.264H768a38.4 38.4 0 0 1-38.4-38.4v-35.328l-51.2 51.2z" fill="currentColor"/>
+
+<path d="M612.864 356.864a38.336 38.336 0 1 1 54.272 54.272l-128 128a38.336 38.336 0 1 1-54.272-54.272l128-128z" fill="currentColor"/>
+
+</g></symbol><symbol id="sd-edit" viewBox="0 0 24 24"><path d="M20,16v4a2,2,0,0,1-2,2H4a2,2,0,0,1-2-2V6A2,2,0,0,1,4,4H8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><polygon fill="none" points="12.5 15.8 22 6.2 17.8 2 8.3 11.5 8 16 12.5 15.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol><symbol id="sd-wallet" viewBox="0 0 1024 1024"><g id="SVGRepo_bgCarrier" stroke-width="0"/>
+
+<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+
+<g id="SVGRepo_iconCarrier">
+
+<path d="M874.752 398.6432h-36.4032a146.6368 146.6368 0 0 0-132.4544-140.9024L650.24 152.3712a116.0192 116.0192 0 0 0-156.9792-48.4352L197.2736 260.608l-1.7408 1.0752a146.7392 146.7392 0 0 0-109.8752 141.824v382.0544A146.5856 146.5856 0 0 0 232.0896 931.84h459.9296a146.5856 146.5856 0 0 0 146.432-146.432v-17.152h36.3008a73.8816 73.8816 0 0 0 73.8304-73.7792V472.4224a73.8816 73.8816 0 0 0-73.8304-73.7792zM522.24 158.2592a54.6304 54.6304 0 0 1 73.9328 22.784l40.1408 76.032H335.36z m255.0272 627.3024a85.0432 85.0432 0 0 1-84.992 84.992H232.0896a85.0944 85.0944 0 0 1-84.992-84.992V403.5072a85.0944 85.0944 0 0 1 84.992-84.992h459.9296a85.0944 85.0944 0 0 1 84.8896 80.128h-163.3792a184.8832 184.8832 0 0 0 0 369.7664h163.4816z m110.1312-90.9312a12.3904 12.3904 0 0 1-12.3904 12.3392h-267.4688a111.3088 111.3088 0 0 1-12.4416-1.28 122.3168 122.3168 0 0 1-17.8688-4.096 123.4432 123.4432 0 0 1 36.6592-241.3568h261.12a12.3904 12.3904 0 0 1 12.3904 12.3392z" fill="currentColor"/>
+
+<path d="M606.72 583.5264m-39.168 0a39.168 39.168 0 1 0 78.336 0 39.168 39.168 0 1 0-78.336 0Z" fill="currentColor"/>
+
+</g></symbol></svg>
+
+<div class="controls">
+<label class="form-label">Dues walkthrough
+<select class="form-select">
+<option>01 · Empty and populated calendars</option>
+<option>02 · Choose a type and add a bill</option>
+<option>03 · First bill and bill details</option>
+<option>04 · Installment form and details</option>
+<option>05 · Bills and installments</option>
+<option>06 · Two dues on one day and a free day</option>
+<option>07 · Monthly list and overdue bill</option>
+<option>08 · Record a payment and paid state</option>
+<option>09 · Installment history and completion</option>
+<option>10 · Reminders off and on</option>
+<option>11 · Individual reminder and notification access</option>
+<option>12 · Reminder previews and privacy</option>
+<option>13 · Months without payments</option><option>14 · Installment reminders and custom timing</option></select></label>
+<div class="viz-row"><button type="button" class="btn" id="sd-reset">Reset pair</button><label class="form-check form-switch"><input type="checkbox" class="form-check-input"> Dark mode</label></div>
+</div>
+<div class="stage viz-dotted-background" aria-live="polite"></div>
+<script>
+(()=>{
+const host=document.getElementById('sd'),stage=host.querySelector('.stage'),picker=host.querySelector('select'),dark=host.querySelector('input');
+const paths={
+shield:'M12 2 3.8 5.3V11c0 5 3.6 8.4 8.2 11 4.6-2.6 8.2-6 8.2-11V5.3Z M8.5 11.9l2.3 2.3 4.7-5',
+plane:'M3 11l7-2 1-6q1-2 2 0l1 6 7 2v2l-7-.5-.5 6 3 1.5v1l-4.5-.5-4.5.5v-1l3-1.5-.5-6-7 .5Z',
+mobile:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2Z M10 18.5h4',
+home:'M2 11 12 3l10 8 M5 9v12h5v-7h4v7h5V9',
+study:'M2 9 12 4l10 5-10 5-10-5Z M6 12v5q6 5 12 0v-5M22 9v8',
+car:'M4 10l2-6h12l2 6 2 2v6H2v-6l2-2Zm0 0h16M5 14h2m10 0h2M4 18v2m16-2v2',
+bag:'M4 7h16l1 14H3ZM9 10V6a3 3 0 016 0v4',
+laptop:'M4 16V5h16v11M2 17h20l-2 3H4Z',
+heart:'M12 21 3 12C-2 4 7 0 12 7c5-7 14-3 9 5Z',
+gear:'M10 2h4l.6 2.5 2.2 1.2 2.4-.7 2 3.4-1.9 1.9v3.4l1.9 1.9-2 3.4-2.4-.7-2.2 1.2L14 22h-4l-.6-2.5-2.2-1.2-2.4.7-2-3.4 1.9-1.9v-3.4L2.8 8.4l2-3.4 2.4.7 2.2-1.2Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+plus:'M5 12h14M12 5v14',erase:'M9 5h13v14H9l-7-7ZM12 9l6 6m0-6-6 6',cal:'M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4'
+};
+const matched={"bill":"<svg aria-hidden=\"true\" viewBox=\"0 0 1024 1024\"><g fill=\"none\"><path stroke=\"currentColor\" stroke-width=\"8.5\" stroke-linejoin=\"round\" d=\"M649.152 601.664a38.4 38.4 0 0 1 0 76.8H557.696a38.464 38.464 0 0 1 0-76.8h91.456z m0-170.688a38.4 38.4 0 0 1 0 76.8H374.848a38.4 38.4 0 0 1 0-76.8h274.304z m0-170.624a38.4 38.4 0 0 1 0 76.8H374.848a38.4 38.4 0 1 1 0-76.8h274.304z\" fill=\"currentColor\" /><path stroke=\"currentColor\" stroke-width=\"8.5\" stroke-linejoin=\"round\" d=\"M793.6 192a25.6 25.6 0 0 0-25.6-25.6H256a25.6 25.6 0 0 0-25.6 25.6v634.88l78.464-48.832 5.696-2.944a38.464 38.464 0 0 1 40.832 7.488l65.152 60.8 65.28-60.8 5.888-4.544a38.4 38.4 0 0 1 46.464 4.544l65.216 60.8 65.28-60.8 4.992-3.968a38.4 38.4 0 0 1 41.472-0.576l78.464 48.832V192z m76.8 704a38.4 38.4 0 0 1-58.688 32.64l-112.192-69.824-69.888 65.28a38.4 38.4 0 0 1-52.352 0L512 863.04l-65.28 60.928a38.4 38.4 0 0 1-52.352 0l-69.952-65.28-112.128 69.824A38.4 38.4 0 0 1 153.6 896V192A102.4 102.4 0 0 1 256 89.6h512A102.4 102.4 0 0 1 870.4 192v704z\" fill=\"currentColor\" /></g></svg>","plan":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><g fill=\"none\"><path d=\"M2 8.50488H22\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 16.5049H8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10.5 16.5049H14.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6.44 3.50488H17.55C21.11 3.50488 22 4.38488 22 7.89488V16.1049C22 19.6149 21.11 20.4949 17.56 20.4949H6.44C2.89 20.5049 2 19.6249 2 16.1149V7.89488C2 4.38488 2.89 3.50488 6.44 3.50488Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"};
+const ic=k=>matched[k]||'<svg aria-hidden="true" viewBox="0 0 24 24">'+(paths[k]?'<path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="'+paths[k]+'"/>':'<use href="#sd-'+k+'"/>')+'</svg>';
+const status='<div class="between status">10:30<svg viewBox="0 0 66 16"><path d="M1 14V10h3v4zm5 0V7h3v7zm5 0V4h3v10zm5 0V1h3v13zM23 5q10-9 20 0l-2 2q-8-7-16 0zm4 4q6-6 12 0l-2 2q-4-4-8 0zm4 4q2-2 4 0l-2 2Z"/><rect x="47" y="3" width="16" height="11" rx="3"/><path d="M64 6h2v5h-2z"/></svg></div>';
+
+Object.assign(paths,{
+cal:'M6 4h12q3 0 3 3v11q0 3-3 3H6q-3 0-3-3V7q0-3 3-3ZM7 2v4m10-4v4M3 9h18M9 15l2 2 4-4',
+bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4Zm6 3q2 3 4 0M12 2v1',
+right:'M9 6l6 6-6 6',left:'M15 6l-6 6 6 6',tick:'M4 12l5 5L20 6',
+wifi:'M2 8Q12 0 22 8M5 12q7-6 14 0M8.5 16q3.5-3 7 0M11.8 20h.4',
+bolt:'M14 2 4 14h7l-1 8 10-12h-7Z',
+water:'M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13ZM9 15q0 2 2 3',
+
+
+screen:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Zm6 4 5 3-5 3Z',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2'
+});
+const nav='<div class="segment">'+['Wallet','Goal','Dues','Insights','Settings'].map((x,i)=>'<div>'+ic(['wallet','goal','cal','insights','gear'][i])+x+'</div>').join('')+'</div>';
+const money=v=>'₱'+Number(v).toLocaleString('en-PH',{maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(v)?0:2});
+const btn=(a,t,c='',label='')=>'<button type="button" data-go="'+a+'" class="'+c+'" '+(label?'aria-label="'+label+'"':'')+'>'+t+'</button>';
+const icon=(a,k,label)=>btn(a,ic(k),'iconBtn',label);
+const between=(a,b,c='')=>'<div class="between '+c+'">'+a+b+'</div>';
+const panel=(s,c='')=>'<div class="panel '+c+'">'+s+'</div>';
+const rows=s=>panel(s,'rows');
+const line=(a,b)=>between('<span>'+a+'</span>','<span>'+b+'</span>','line');
+const note=s=>'<div class="note">'+s+'</div>';
+const desc=(a,b,c='')=>'<span class="desc"><span class="strong">'+a+'</span><span class="mini '+c+'">'+b+'</span></span>';
+const tile=k=>'<span class="tile">'+ic(k)+'</span>';
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const months='January February March April May June July August September October November December'.split(' ');
+const dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const data=[
+ {name:'Water',icon:'water',day:15,value:480,paid:true},
+ {name:'Electricity',icon:'bolt',day:20,value:2150},
+ {name:'Streaming',icon:'screen',day:22,value:249},
+ {name:'Internet',icon:'wifi',day:23,value:1699},
+ {name:'New phone',icon:'mobile',day:23,value:2500,n:12,count:4},
+ {name:'Laptop',icon:'laptop',day:28,value:3200,n:6,count:2}
+];
+const rules=['3 days before','1 day before','On the due date'];
+const dates=o=>new Date(2026,11+o.offset,1);
+const month=o=>months[dates(o).getMonth()];
+const stamp=o=>month(o)+' '+dates(o).getFullYear();
+const short=o=>month(o).slice(0,3);
+const state=d=>d.paid?'paid':d.day<22?'late':'due';
+function timing(d){
+ return d.paid?'Paid':d.day<22?'Overdue':d.day===22?'Due today':d.day===23?'Tomorrow':'Due Dec '+d.day;
+}
+const tone=d=>d.paid?'good':d.day<22?'bad':d.day<=25?'warn':'';
+function entry(d,o){
+ const sub=d.n?'Payment '+(d.count+(d.paid?0:1))+' of '+d.n:'Bill';
+ return btn('item'+o.items.indexOf(d),tile(d.n?'plan':'bill')+desc(esc(d.name),(d.day<=23?'Dec '+d.day+' · ':'')+timing(d),tone(d))+'<span style="text-align:right"><span class="strong">'+money(d.value)+'</span><span class="mini" style="display:block">'+sub+'</span></span>','row');
+}
+const filters=o=>'<div class="seg">'+['All','Bills','Installments'].map((t,i)=>btn('filter'+i,t,i===o.filter?'chosen':'')).join('')+'</div>';
+function visible(o){
+ return o.offset?[]:o.items.filter(d=>!o.filter||(o.filter===2?!!d.n:!d.n)).sort((a,b)=>Number(!!a.paid)-Number(!!b.paid)||a.day-b.day);
+}
+function calendar(o,items){
+ const date=dates(o),last=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();
+ let grid=dow.map(x=>'<span class="dow">'+x+'</span>').join('')+'<i></i>'.repeat(date.getDay());
+ for(let i=1;i<=last;i++){
+ const found=items.filter(d=>d.day===i);
+ const dots=found.slice(0,3).map(d=>'<i class="'+state(d)+'"></i>').join('');
+ grid+=btn('day'+i,'<span>'+i+'</span><div class="marks">'+dots+'</div>',(o.day===i?'picked ':'')+(!o.offset&&i===22?'today':''),month(o)+' '+i+', '+found.length+' due items');
+ }
+ return panel(between(icon('prev','left','Previous month'),'<span>'+stamp(o)+'</span>'+icon('next','right','Next month'),'month')+'<div class="grid">'+grid+'</div>','calendar');
+}
+const head=(name,back='home',last='')=>between(icon(back,'prev','Back'),'<span class="detailTitle">'+name+'</span>'+(last||'<span style="width:44px"></span>'),'top');
+const feed=s=>'<div class="feed">'+s+'</div>'+nav;
+function home(o){
+ const empty=!o.items.length,items=visible(o),chosen=o.day?items.filter(d=>d.day===o.day):items.filter(d=>!d.paid);
+ const add=o.offset?'':btn('choose','<span class="round">'+ic('plus')+'</span>','iconBtn','Add a due');
+ const top=between('<span class="title">Dues</span>','<div class="flex toolbar">'+icon('prefs','bell','Reminder settings')+(empty?'':add)+'</div>','top');
+ const msg=(a,b,c)=>'<div class="center"><div class="title">'+a+'</div><div class="small">'+b+'</div>'+c+'</div>';
+ let below='';
+ if(o.offset)below=msg('No scheduled payments','There are no bills or installments due this month.',btn('today','Return to current month','link'));else if(empty)below=msg('No dues yet','Add a bill or installment to get a reminder before it’s due.',btn('choose',ic('plus')+'Add a due','cta'));
+ else{
+ const title=o.day?dow[new Date(2026,11+o.offset,o.day).getDay()]+', '+month(o)+' '+o.day:'Up next';
+ below=between(title,o.day?btn('clear','Show upcoming','link'):btn('list','See all','link'),'head');
+ below+=chosen.length?rows(chosen.map(d=>entry(d,o)).join('')):msg(o.day?'Nothing due':items.length?'All paid':'No dues this month',o.day?'No payments scheduled for this date.':items.length?'You’re caught up for '+month(o)+'.':'No scheduled items in this view.',o.offset?btn('today','Return to current month','link'):'');
+ }
+ return top+feed((empty?'':filters(o))+calendar(o,items)+below);
+}
+function sheet(t,body,action='',name='Save'){
+ return '<div class="shade"></div><div class="sheet"><div class="between shhead">'+btn('close','Cancel')+'<b>'+t+'</b>'+(action?btn(action,name,'save'):'<span></span>')+'</div>'+body+'</div>';
+}
+const choice=()=>sheet('Add a due',rows(btn('bill',tile('bill')+desc('Bill','One time or recurring')+ic('right'),'row')+btn('plan',tile('plan')+desc('Installment','A set number of payments')+ic('right'),'row')));
+const timingText=o=>{
+ if(!o.on)return 'Off';
+ const [three,one,due]=o.rules;
+ if(three&&one)return due?'3 reminders':'3 days and 1 day before';
+ if(three||one)return (three?'3 days':'1 day')+(due?' before and on due date':' before');
+ return due?'On the due date':'Off';
+};
+const select=(k,arr,i)=>'<select aria-label="'+k+'" data-field="'+k+'">'+arr.map((v,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+v+'</option>').join('')+'</select>';
+function form(o){
+ const d=o.draft,n=!!d.n;
+ const input=(key,value)=>'<input aria-label="'+key+'" data-field="'+key+'" maxlength="40" value="'+esc(value)+'">';
+ const days=Array.from({length:31},(_,i)=>'Dec '+(i+1)+', 2026');
+ return sheet(o.edit?'Edit due':n?'New installment':'New bill',
+ '<div class="center" style="padding:0 0 8px"><div class="heroIcon">'+ic(d.n?'plan':'bill')+'</div><div class="small">'+(n?'Monthly payment':'Bill amount')+'</div><input aria-label="Amount" inputmode="decimal" class="amountInput" data-field="value" value="'+money(d.value)+'"></div>'+
+ rows(line('Name',input('name',d.name))+line(n?'First due date':'Due date',select('day',days,d.day-1))+(n?line('Payments',select('n',Array.from({length:36},(_,i)=>(i+1)+' monthly'),d.n-1)):line('Repeat',select('repeat',['Never','Every month'],d.once?0:1))))+
+ (n?'<div class="note" data-total>'+d.n+' payments · '+money(d.value*d.n)+' total</div>':'')+
+ rows(btn('override','Remind me <span class="flex">'+(o.on?(d.alert||timingText(o)):'Off')+ic('right')+'</span>','between line wide'))+
+ note('Reminders arrive around 8:00 AM.')+'<div class="formError" role="alert"></div>','save');
+}
+function all(o){
+ const items=visible(o);
+ return head('All dues')+feed(filters(o)+'<div class="caption">'+stamp(o)+'</div>'+['late','due','paid'].map((k,i)=>{
+ const a=items.filter(d=>state(d)===k);
+ return a.length?'<div class="small" style="margin:12px 4px 6px">'+['Overdue','Upcoming','Paid'][i]+'</div>'+rows(a.map(d=>entry(d,o)).join('')):'';
+ }).join('')+(!items.length?note('Nothing scheduled in this view.'):''));
+}
+function detail(o){
+ const d=o.items[o.idx],n=d.n,finished=n&&d.count===n;
+ const progress=n?panel(between('<span class="strong">'+d.count+' of '+n+' paid</span>','<span class="good strong">'+Math.floor(d.count/n*100)+'%</span>')+'<div class="track"><i style="width:'+d.count/n*100+'%"></i></div>'+between(desc('Paid',money(d.count*d.value)),desc('Left',money((n-d.count)*d.value)))):'';
+ const hist=n?Array.from({length:d.count},(_,i)=>{let date=new Date(2026,11-(d.paid?0:1)-i,d.day);return line(months[date.getMonth()].slice(0,3)+' '+(i===0&&d.paidOn?d.paidOn:d.day)+', '+date.getFullYear(),money(d.value))}).join(''):d.paid?line('Dec '+(d.paidOn||d.day)+', 2026',money(d.value)):'';
+ return head(n?'Installment':'Bill','back',n?'':icon('edit','edit','Edit bill'))+feed(panel('<div class="center" style="padding:2px 0 14px"><div class="heroIcon">'+ic(d.n?'plan':'bill')+'</div><div class="strong">'+esc(d.name)+'</div><div class="figure">'+money(d.value)+'</div><span class="tag '+(d.paid?'done':'')+'">'+(finished?'Completed':timing(d))+'</span></div>'+
+ line(d.paid?'Paid on':'Due date','Dec '+(d.paidOn||d.day)+', 2026')+line(n?'Payment':'Repeat',n?(d.count+(d.paid?0:1))+' of '+n:d.once?'Never':'Every month')+
+ (finished?'':btn('override','Remind me <span class="flex">'+(o.on?(d.alert||timingText(o)):'Off')+ic('right')+'</span>','between line wide'))+
+ (d.paid?btn('undo','Undo payment','wide link'):'<div style="margin-top:12px">'+btn('confirm','Mark as paid','cta wide')+'</div>'))+progress+(hist?'<div class="caption">Payment history</div>'+rows(hist):''));
+}
+function reminders(o){
+ const toggle=btn('enable','<span>Dues reminders</span><span class="switch '+(o.on?'on':'')+'"></span>','between line wide',o.on?'Turn reminders off':'Turn reminders on');
+ const opts=rules.map((v,i)=>btn('rule'+i,v+(o.rules[i]?'<span class="check">'+ic('tick')+'</span>':''),'between line wide')).join('');
+ return head('Reminders')+feed(rows(toggle)+note('Get notified before your bills and installments are due.')+
+ (o.blocked?panel('<div class="strong">Notifications are off</div><p class="small">Allow Savely to send notifications in your phone settings.</p><div class="action">Open phone settings</div>'):o.on?'<div class="caption">Remind me</div>'+rows(opts)+note('Choose one or more. Reminders arrive around 8:00 AM and stop when you mark a payment as paid.')+rows(btn('preview','Notification preview'+ic('right'),'between line wide'))+note('When amounts are hidden or App lock is on, reminders hide names and amounts.'):''));
+}
+const notificationMarks=["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"18 18 72 72\"><title>Savely</title><path fill=\"#2ea66c\" d=\"M36.281 29.481H58.961V37.277H32.383V33.379A3.898 3.898 0 0 1 36.281 29.481Z\"/><path fill=\"#f2b705\" d=\"M61.796 29.481H71.719A3.898 3.898 0 0 1 75.617 33.379V37.277H61.796ZM70.124 53.224A4.075 4.075 0 0 1 78.275 53.224A4.075 4.075 0 0 1 70.124 53.224Z\"/><path fill=\"#1c1c1e\" d=\"M37.699 40.821H70.301A9.922 9.922 0 0 1 79.348 46.668H73.491A6.556 6.556 0 0 0 67.58 50.389H45.849A2.835 2.835 0 0 0 45.849 56.059H67.58A6.556 6.556 0 0 0 73.491 59.78H80.224V68.462A9.922 9.922 0 0 1 70.301 78.384H37.699A9.922 9.922 0 0 1 27.783 68.816H62.151A2.835 2.835 0 0 0 62.151 63.146H27.776V50.743A9.922 9.922 0 0 1 37.699 40.821Z\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"18 18 72 72\"><title>Savely</title><path fill=\"#2ea66c\" d=\"M36.281 29.481H58.961V37.277H32.383V33.379A3.898 3.898 0 0 1 36.281 29.481Z\"/><path fill=\"#f2b705\" d=\"M61.796 29.481H71.719A3.898 3.898 0 0 1 75.617 33.379V37.277H61.796ZM70.124 53.224A4.075 4.075 0 0 1 78.275 53.224A4.075 4.075 0 0 1 70.124 53.224Z\"/><path fill=\"#ffffff\" d=\"M37.699 40.821H70.301A9.922 9.922 0 0 1 79.348 46.668H73.491A6.556 6.556 0 0 0 67.58 50.389H45.849A2.835 2.835 0 0 0 45.849 56.059H67.58A6.556 6.556 0 0 0 73.491 59.78H80.224V68.462A9.922 9.922 0 0 1 70.301 78.384H37.699A9.922 9.922 0 0 1 27.783 68.816H62.151A2.835 2.835 0 0 0 62.151 63.146H27.776V50.743A9.922 9.922 0 0 1 37.699 40.821Z\"/></svg>"];
+function preview(o){
+ const h=o.private;
+ const art='<span class="art" aria-hidden="true">'+notificationMarks.join('')+'</span>';
+ const card=(title,summary,qty=1)=>panel(art+'<div class="msg">'+between('Savely','now','meta')+'<div class="deadline">'+title+'</div><div class="summary">'+(h?(qty===1?'1 payment':'2 payments')+' · Tap to review':summary)+'</div></div>','notify');
+ return head('Notification preview','prefs')+feed(
+ card('Due in 3 days','Internet bill · ₱1,699')+
+ card('Due tomorrow','2 payments · ₱4,199 total',2)+
+ card('Due today','Phone installment · ₱2,500')+
+ note(h?'Names and amounts are hidden when App lock is on or you hide amounts.':'Payments due on the same day share one reminder.'));
+}
+function modal(o){
+ if(o.modal==='choose')return choice();
+ if(o.modal==='form')return form(o);
+ if(o.modal==='override'){
+ const d=o.draft||o.items[o.idx];
+ return sheet('Remind me',rows(['Default','3 days before','1 day before','On the due date','Off'].map((v,i)=>btn('option'+i,v+((d.alert||'Default')===v?'<span class="check">'+ic('tick')+'</span>':''),'between line wide')).join(''))+note('Default: '+timingText(o)+'. This choice applies only to '+esc(d.name)+'.'));
+ }
+ if(o.modal==='confirm'||o.modal==='undo'){
+ const d=o.items[o.idx],undo=o.modal==='undo';
+ return sheet(undo?'Undo payment':'Confirm payment',panel(between(esc(d.name),'<b>'+money(d.value)+'</b>')+line('Date','Dec '+(undo?(d.paidOn||d.day):22)+', 2026'))+note(undo?'This due will be marked unpaid.':'This records a payment you already made. Savely won’t transfer money.')+btn('paid',undo?'Mark as unpaid':'Mark as paid','cta wide'));
+ }
+ return '';
+}
+const pairs=[
+ [['No dues yet',{empty:true,on:false}],['December calendar',{}]],
+ [['Choose a type',{empty:true,modal:'choose'}],['New bill',{empty:true,create:3}]],
+ [['First bill added',{single:true}],['Internet bill',{view:'detail',idx:3}]],
+ [['New installment',{single:true,create:4}],['First payment scheduled',{view:'detail',idx:4,start:true}]],
+ [['Bills',{filter:1}],['Installments',{filter:2}]],
+ [['Two payments · Dec 23',{day:23}],['Nothing due · Dec 24',{day:24}]],
+ [['All December dues',{view:'list'}],['Overdue bill',{view:'detail',idx:1}]],
+ [['Confirm a payment',{view:'detail',idx:2,modal:'confirm'}],['Payment recorded',{view:'detail',idx:2,paid:true}]],
+ [['Installment in progress',{view:'detail',idx:4}],['Final payment recorded',{view:'detail',idx:5,complete:true}]],
+ [['Reminders off',{view:'prefs',on:false}],['One and three days before',{view:'prefs'}]],
+ [['Reminder for one bill',{view:'detail',idx:3,modal:'override'}],['Permission needed',{view:'prefs',blocked:true,on:false}]],
+ [['Standard notifications',{view:'preview'}],['Private notifications',{view:'preview',private:true}]]
+];
+let states=[];
+pairs.push([['Previous month',{offset:-1}],['Next month',{offset:1}]]);pairs.push([['Default reminders',{view:'detail',idx:4,modal:'override'}],['Custom reminder',{view:'detail',idx:4,custom:true}]]);function initial(config){
+ const o={items:data.map(d=>({...d})),view:'home',idx:0,filter:0,offset:0,day:0,on:true,rules:[true,true,false],...config};
+ if(o.empty)o.items=[];
+ if(o.single)o.items=[{...data[3]}];
+ if(o.custom)o.items[o.idx].alert=rules[1];if(o.start)o.items[o.idx].count=0;
+ if(o.paid)o.items[o.idx].paid=true;
+ if(o.complete)Object.assign(o.items[o.idx],{day:15,count:6,paid:true});
+ if(o.create)prepare(o,o.create);
+ return o;
+}
+function prepare(o,i){o.edit=false;o.draft={...data[i],day:o.day||23,count:0};o.modal='form'}
+function phone(o){
+ const content=({home,detail,list:all,prefs:reminders,preview})[o.view](o);
+ return status+'<div '+(o.modal?'inert':'')+'>'+content+'</div>'+modal(o);
+}
+function scale(){stage.querySelectorAll('.window').forEach(w=>w.style.setProperty('--scale',w.clientWidth/390))}
+function draw(){
+ stage.classList.toggle('dark',dark.checked);
+ states=pairs[picker.selectedIndex].map(p=>initial(p[1]));
+ stage.innerHTML=pairs[picker.selectedIndex].map(([label],i)=>'<figure><figcaption>'+label+'</figcaption><div class="window"><div class="phone" data-side="'+i+'">'+phone(states[i])+'</div></div></figure>').join('');
+ scale();
+}
+stage.oninput=e=>{
+ const k=e.target.dataset.field;if(!k)return;
+ const p=e.target.closest('.phone'),o=states[p.dataset.side],d=o.draft,v=e.target.value;
+ if(k==='value')d.value=Number(v.replace(/[₱,]/g,''));
+ if(k==='name')d.name=v;
+ if(k==='repeat')d.once=v==='0';
+ if(k==='day'||k==='n')d[k]=Number(v)+1;
+ const total=p.querySelector('[data-total]');
+ if(total)total.textContent=d.n+' payments · '+money((d.value||0)*d.n)+' total';
+};
+stage.onclick=e=>{
+ const b=e.target.closest('button[data-go]');if(!b)return;
+ const p=b.closest('.phone'),o=states[p.dataset.side],a=b.dataset.go,i=Number(a.match(/\d+$/)?.[0]||0);
+ if(a==='home'){o.view='home';o.blocked=false}
+ else if(a==='back')o.view=o.from||'home';
+ else if(a==='prefs'||a==='list'||a==='preview')o.view=a;
+ else if(a==='choose'||a==='override'||a==='confirm'||a==='undo')o.modal=a;
+ else if(a==='close'){if(o.modal==='override'&&o.draft)o.modal='form';else{o.modal='';o.draft=null}}
+ else if(a==='prev'||a==='next'||a==='today'){o.offset=a==='today'?0:o.offset+(a==='prev'?-1:1);o.day=0}
+ else if(a.startsWith('day'))o.day=o.day===i?0:i;
+ else if(a==='clear')o.day=0;
+ else if(a.startsWith('filter')){o.filter=i;o.day=0}
+ else if(a.startsWith('item')){o.from=o.view;o.view='detail';o.idx=i}
+ else if(a==='bill'||a==='plan')prepare(o,a==='bill'?3:4);
+ else if(a==='edit'){o.draft={...o.items[o.idx]};o.edit=true;o.modal='form'}
+ else if(a==='save'){
+  const d=o.draft;
+  if(!d.name.trim()||!(d.value>0&&d.value<=9999999.99)){p.querySelector('.formError').textContent='Enter a name and a valid amount.';return}
+  if(o.edit)o.items[o.idx]=d;else{o.items.push(d);o.filter=0;o.day=d.day;o.offset=0}
+  o.modal='';o.draft=null;
+ }
+ else if(a==='enable'){o.on=!o.on;o.blocked=false;if(o.on&&!o.rules.some(Boolean))o.rules[1]=true}
+ else if(a.startsWith('rule')){o.rules[i]=!o.rules[i];o.on=o.rules.some(Boolean)}
+ else if(a.startsWith('option')){(o.draft||o.items[o.idx]).alert=['','3 days before','1 day before','On the due date','Off'][i];o.modal=o.draft?'form':''}
+ else if(a==='paid'){const d=o.items[o.idx];d.paid=!d.paid;d.paidOn=d.paid?22:null;if(d.n)d.count+=d.paid?1:-1;o.modal=''}
+ p.innerHTML=phone(o);
+};
+function restore(s){const n=location.hash==='#notifications'?11:s?.privateContent?.pair;picker.selectedIndex=Number.isInteger(n)&&pairs[n]?n:0;dark.checked=s?.modelContent?.dark===true;draw()}
+function save(){}
+picker.onchange=()=>{draw();save()};dark.onchange=()=>{stage.classList.toggle('dark',dark.checked);save()};
+host.querySelector('#sd-reset').onclick=draw;
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState)});
+new ResizeObserver(scale).observe(stage);restore(null);
+})();
+</script>
+</div>
+</main></body></html>

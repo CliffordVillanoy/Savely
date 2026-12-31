@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  deleteGoalNote, deleteSavingNote, firstDue, goalProgress, moveProblem, neededPer, timeLeft, type Goal, type Period,
+  deleteGoalNote, deleteSavingNote, firstDue, savingsByMonth, goalProgress, neededPer, timeLeft, type Goal, type Period,
 } from './goal.ts';
 
 test('rounds the percent down', () => {
@@ -50,16 +50,6 @@ test('names a deleted saving by its amount', () => {
   );
 });
 
-test('says why Extra cannot go to a goal, also when moved money is changed', () => {
-  const goal = { id: 1, name: 'New phone', price: 1000, planned: 1, period: 'week' as const, savings: [{ id: 1, cents: 200, date: '2026-12-01' }] };
-  assert.equal(moveProblem(800, { extra: 900, goal }), '');
-  assert.equal(moveProblem(801, { extra: 900, goal }), 'New phone needs only ₱8');
-  assert.equal(moveProblem(901, { extra: 900, goal }), 'You have ₱9 Extra');
-  assert.equal(moveProblem(300, { extra: 100, goal, already: 200 }), '');
-  assert.equal(moveProblem(301, { extra: 100, goal, already: 200 }), 'You have ₱3 Extra');
-  assert.equal(moveProblem(100, { extra: 0, goal: { ...goal, price: 1 }, already: 200 }), ''); // less is always fine
-});
-
 test('spreads what is left over the whole periods before the target date, in whole pesos', () => {
   const need = (due: string, period: Period, left = 800000, today = '2026-12-22') => neededPer(left, due, period, today);
   assert.equal(need('2027-04-30', 'week'), 44500); // 129 days are 18 weeks
@@ -75,4 +65,16 @@ test('starts the target date at the end of the month, four months from now', () 
   assert.equal(firstDue('2026-12-22'), '2027-04-30');
   assert.equal(firstDue('2026-10-31'), '2027-02-28');
   assert.equal(firstDue('2100-11-05'), '2100-12-31');
+});
+
+test('groups savings newest first and recomputes monthly subtotals after edits', () => {
+  const a = { id: 1, cents: 525, date: '2026-12-28' };
+  const b = { id: 2, cents: 150, date: '2027-01-09' };
+  const c = { id: 3, cents: 975, date: '2026-12-28' };
+  assert.deepEqual(savingsByMonth([a, b, c]), [
+    { key: '2027-01', total: 150, data: [b] },
+    { key: '2026-12', total: 1500, data: [c, a] },
+  ]);
+  b.date = '2026-12-01';
+  assert.equal(savingsByMonth([a, b, c])[0].total, 1650);
 });

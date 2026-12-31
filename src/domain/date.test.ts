@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addMonths, dayHeading, fullDate, monthName, shortDate, monthOf, startDate, toIsoDate } from './date.ts';
+import { addMonths, dayHeading, daysBetween, fullDate, monthName, shortDate, monthOf, startDate, toIsoDate } from './date.ts';
+
+test('calendar differences ignore timezone transitions and retain direction', () => {
+  // Samoa skipped a local midnight when its time zone changed in December 2011.
+  assert.equal(daysBetween('2011-12-29', '2011-12-31'), 2);
+  assert.equal(daysBetween('2028-03-01', '2028-02-28'), -2);
+  assert.equal(daysBetween('2027-01-01', '2027-01-01'), 0);
+});
 
 test('steps months across a year end in both directions', () => {
   assert.equal(addMonths('2026-12', 1), '2027-01');

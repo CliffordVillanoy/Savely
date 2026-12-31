@@ -1,9 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, StyleSheet } from 'react-native';
-import { fullDate } from '../../domain/date';
-import { newestFirst } from '../../domain/entry';
-import type { Goal, Saving } from '../../domain/goal';
+import { SectionList, StyleSheet, View } from 'react-native';
+import { monthName, shortDate } from '../../domain/date';
+import { savingsByMonth, type Goal, type Saving } from '../../domain/goal';
 import { formatPeso } from '../../domain/money';
 import { useGoals } from '../../state/goals';
 import { IconButton } from '../../ui/controls';
@@ -28,8 +27,8 @@ export function GoalScreen() {
 
 function OneGoal({ goal, deleted }: { goal: Goal; deleted: boolean }) {
   const router = useRouter();
-  const [open, setOpen] = useState<'goal' | 'new saving' | Saving | null>(null);
-  const savings = [...goal.savings].sort(newestFirst);
+  const [open, setOpen] = useState<'goal' | 'reschedule' | 'new saving' | Saving | null>(null);
+  const sections = savingsByMonth(goal.savings);
 
   return (
     <Screen>
@@ -39,27 +38,32 @@ function OneGoal({ goal, deleted }: { goal: Goal; deleted: boolean }) {
         onBack={() => router.back()}
         right={<IconButton icon="edit" size={20} label="Edit goal" onPress={() => setOpen('goal')} />}
       />
-      <GoalCard goal={goal} onAdd={() => setOpen('new saving')} />
-      <FlatList
-        data={savings}
+      <SectionList
+        sections={sections}
+        stickySectionHeadersEnabled={false}
         keyExtractor={(saving) => String(saving.id)}
-        renderItem={({ item, index }) => (
+        ListHeaderComponent={
+          <>
+            <GoalCard goal={goal} onAdd={() => setOpen('new saving')} onReschedule={() => setOpen('reschedule')} />
+            <Txt weight={600} role="heading" style={styles.heading}>Savings history</Txt>
+          </>
+        }
+        renderSectionHeader={({ section }) => (
+          <View style={styles.month}>
+            <Txt size={15} color="label" weight={600}>{monthName(section.key)}</Txt>
+            <Txt size={15} weight={600} color="goal">+{formatPeso(section.total)}</Txt>
+          </View>
+        )}
+        renderItem={({ item, index, section }) => (
           <EditRow
-            name={fullDate(item.date)}
-            detail={item.entryId ? 'Extra' : undefined}
-            amount={formatPeso(item.cents)}
+            name={shortDate(item.date).split(',')[0]}
+            detail={item.entryId ? 'Wallet' : undefined}
+            amount={`+${formatPeso(item.cents)}`}
             first={index === 0}
-            last={index === savings.length - 1}
+            last={index === section.data.length - 1}
             onPress={() => setOpen(item)}
           />
         )}
-        ListHeaderComponent={
-          savings.length ? (
-            <Txt size={15} line={20} weight={600} role="heading" style={styles.heading}>
-              Savings
-            </Txt>
-          ) : undefined
-        }
         ListEmptyComponent={
           <Txt color="label" style={styles.empty}>
             No savings yet
@@ -68,9 +72,10 @@ function OneGoal({ goal, deleted }: { goal: Goal; deleted: boolean }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: useTabBarSpace() }}
       />
-      {open === 'goal' ? (
+      {open === 'goal' || open === 'reschedule' ? (
         <GoalSheet
           goal={goal}
+          reschedule={open === 'reschedule'}
           onClosed={() => {
             setOpen(null);
             if (deleted) router.back();
@@ -86,6 +91,7 @@ function OneGoal({ goal, deleted }: { goal: Goal; deleted: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  heading: { marginHorizontal: 16, marginBottom: 8 },
+  heading: { marginHorizontal: 12, marginTop: 20 },
+  month: { flexDirection: 'row', justifyContent: 'space-between', marginHorizontal: 12, marginTop: 14, marginBottom: 8 },
   empty: { textAlign: 'center', paddingTop: 120 },
 });

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { deleteEntry, insertEntry, readEntries, updateEntry } from './entries.ts';
 import { open } from './test-database.ts';
 
-const alone = { billId: null, billDay: null, goalId: null };
+const alone = { icon: null, billId: null, billDay: null, goalId: null };
 const food = { type: 'expense', cents: 9950, label: 'Food', date: '2026-12-22' } as const;
 
 test('reads entries back in the order they were added', () => {

@@ -7,7 +7,7 @@ const DAYS_AHEAD = 60; // so they still come when Savely is not opened for some 
 const HOUR = 8;
 const WHEN: Record<number, string> = { 0: 'today', 1: 'tomorrow' };
 
-export type BillReminder = { at: Date; title: string; body: string };
+export type BillReminder = { at: Date; title: string; body: string; data?: { due: string; plan: number } };
 type Due = { date: string; label: string; cents: number };
 type Input = {
   bills: readonly Bill[];

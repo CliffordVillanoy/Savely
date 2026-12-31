@@ -13,6 +13,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
+import { Pill } from './controls';
 import { Txt } from './text';
 import { confirm } from './haptics';
 import { SheetSurface, SLIDE, useColors } from './theme';
@@ -65,6 +66,8 @@ type Props = {
   title: string;
   action: string;
   actionDisabled?: boolean;
+  hideCancel?: boolean;
+  onBack?: () => void;
   onAction: () => void;
   /** Called after the sheet has slid away. The parent then stops rendering it. */
   onClosed: () => void;
@@ -167,26 +170,24 @@ export function Sheet(props: Props) {
   const top = (
     <View style={styles.top}>
       <View style={styles.side}>
-        <Touch role="button" onPress={leave} style={styles.cancel}>
-          <Txt>Cancel</Txt>
-        </Touch>
+        {(!props.hideCancel || props.onBack) && (
+          <Touch role="button" onPress={props.onBack ?? leave} style={styles.cancel}>
+            <Txt>{props.onBack ? 'Back' : 'Cancel'}</Txt>
+          </Touch>
+        )}
       </View>
-      <Txt weight={600} role="heading" numberOfLines={1} style={styles.title}>
+      <Txt weight={600} role="heading" numberOfLines={1} adjustsFontSizeToFit style={styles.title}>
         {title}
       </Txt>
       <View style={[styles.side, styles.end]}>
-        <Touch
-          role="button"
+        {!!action && <Pill
+          title={action}
+          padding={12}
           disabled={actionDisabled}
           onPress={() => {
             if (!closing.current) onAction(); // a second tap must not save twice
           }}
-          style={styles.cancel}
-        >
-          <Txt weight={600} color={actionDisabled ? 'disabledIcon' : 'ink'}>
-            {action}
-          </Txt>
-        </Touch>
+        />}
       </View>
     </View>
   );
@@ -264,7 +265,7 @@ export function PageQuestion(props: Question & { onNo: () => void }) {
 export function QuestionBox({ title, note, yes, onYes, alt, onAlt, no, onNo, calm }: Question & { onNo: () => void }) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const button = [styles.answer, { backgroundColor: colors.questionButton }];
+  const primary = [styles.answer, styles.firstAnswer, { backgroundColor: calm || !yes ? colors.ink : colors.questionButton }];
   return (
     <View style={[StyleSheet.absoluteFill, styles.question, { paddingBottom: Math.max(28, insets.bottom + 12) }]}>
       <Animated.View
@@ -282,21 +283,21 @@ export function QuestionBox({ title, note, yes, onYes, alt, onAlt, no, onNo, cal
           </Txt>
         )}
         {yes && (
-          <Touch role="button" onPress={onYes} style={[button, styles.firstAnswer]}>
-            <Txt weight={600} color={calm ? 'ink' : 'red'}>
+          <Touch role="button" onPress={onYes} style={primary}>
+            <Txt weight={600} color={calm ? 'onInk' : 'red'}>
               {yes}
             </Txt>
           </Touch>
         )}
         {alt && (
-          <Touch role="button" onPress={onAlt} style={button}>
-            <Txt weight={600} color={calm ? 'ink' : 'red'}>
+          <Touch role="button" onPress={onAlt} style={styles.answer}>
+            <Txt weight={500} color={calm ? 'ink' : 'red'}>
               {alt}
             </Txt>
           </Touch>
         )}
-        <Touch role="button" onPress={onNo} style={[button, !yes && styles.firstAnswer]}>
-          <Txt weight={600}>
+        <Touch role="button" onPress={onNo} style={yes ? styles.answer : primary}>
+          <Txt weight={yes ? 400 : 600} color={yes ? 'ink' : 'onInk'}>
             {no}
           </Txt>
         </Touch>

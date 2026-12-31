@@ -38,6 +38,13 @@ test('says Overspent with the missing amount', () => {
   assert.deepEqual([extraName, extra, over, spent], ['Overspent', '−₱500', true, 1]);
 });
 
+test('the widget reports only the expense shortfall when savings exceed the available amount', () => {
+  const rows = [...december, entry('savings', 15000, '2026-12-15')];
+  assert.deepEqual([data(rows).extra, data(rows).over], ['₱0', false]);
+  const over = data([...rows, entry('expense', 16000, '2026-12-16')]);
+  assert.deepEqual([over.extra, over.over], ['−₱200', true]);
+});
+
 test('starts empty, and stays without lines in a month without entries', () => {
   const { state, extra, spent } = data([]);
   assert.deepEqual([state, extra, spent], ['empty', '₱0', 0]);

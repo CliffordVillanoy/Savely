@@ -1,7 +1,11 @@
+import { newestFirst } from './entry.ts';
 import { addMonths, daysBetween, lastDay, monthOf } from './date.ts';
 import { formatPeso, groupThousands } from './money.ts';
 
 export const MAX_GOALS = 5;
+
+export const GOAL_ICONS = ['shield', 'plane', 'mobile', 'home', 'study', 'car', 'bag', 'laptop', 'heart', 'goal'] as const;
+export type GoalIcon = (typeof GOAL_ICONS)[number];
 
 export type Period = 'day' | 'week' | 'month';
 
@@ -15,6 +19,7 @@ export type Saving = NewSaving & {
 /** Amounts are whole centavos. `planned` is what the user will save per period. */
 export type NewGoal = {
   name: string;
+  icon?: GoalIcon;
   price: number;
   planned: number;
   period: Period;
@@ -27,18 +32,17 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 export const savedOf = (savings: readonly { cents: number }[]) => savings.reduce((sum, { cents }) => sum + cents, 0);
 
-/** What is still to save. */
-export const goalLeft = ({ price, savings }: Goal) => goalProgress(price, savedOf(savings)).left;
-
-/** Why this much Extra cannot go to the goal, or '' when it can. `already` is what this saving holds now. */
-export function moveProblem(
-  cents: number,
-  { extra, goal, already = 0 }: { extra: number; goal: Goal; already?: number },
-): string {
-  if (cents <= already) return ''; // less is always possible
-  if (cents > extra + already) return `You have ${formatPeso(extra + already)} Extra`;
-  const { left } = goalProgress(goal.price, savedOf(goal.savings) - already);
-  return cents > left ? `${goal.name} needs only ${formatPeso(left)}` : '';
+export function savingsByMonth(savings: readonly Saving[]) {
+  const sections: { key: string; data: Saving[]; total: number }[] = [];
+  for (const saving of [...savings].sort(newestFirst)) {
+    const key = monthOf(saving.date);
+    const last = sections.at(-1);
+    if (last?.key === key) {
+      last.data.push(saving);
+      last.total += saving.cents;
+    } else sections.push({ key, data: [saving], total: saving.cents });
+  }
+  return sections;
 }
 
 export function goalProgress(price: number, saved: number) {

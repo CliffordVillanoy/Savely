@@ -15,7 +15,7 @@ type Props = {
   spoken?: string;
   first: boolean;
   last: boolean;
-  onPress: () => void;
+  onPress?: () => void;
 };
 
 /** One saved amount in a list. The first and last row round off the card they form together. */
@@ -23,12 +23,14 @@ export function EditRow({ name, detail, badge, amount, spoken, first, last, onPr
   const colors = useColors();
   return (
     <Touch
-      role="button"
-      accessibilityLabel={['Edit ' + name, detail, badge?.spoken, spoken ?? amount].filter(Boolean).join(', ')}
+      role={onPress ? 'button' : undefined}
+      disabled={!onPress}
+      accessibilityLabel={[onPress ? 'Edit ' + name : name, detail, badge?.spoken, spoken ?? amount].filter(Boolean).join(', ')}
       onPress={onPress}
       style={[styles.row, { backgroundColor: colors.card }, first && styles.first, last && styles.last]}
     >
-      <View style={[styles.line, !first && { borderTopWidth: 1, borderColor: colors.line }]}>
+      {!first && <View style={{ height: 1, backgroundColor: colors.line, opacity: 0.55 }} />}
+      <View style={styles.line}>
         <View style={styles.name}>
           <Txt style={styles.text}>
             {name}
@@ -42,7 +44,7 @@ export function EditRow({ name, detail, badge, amount, spoken, first, last, onPr
           {badge && <Icon name={badge.icon} size={16} color="label" />}
         </View>
         <Txt>{amount}</Txt>
-        <Icon name="edit" size={16} color="pencil" />
+        {!!onPress && <Icon name="edit" size={16} color="pencil" />}
       </View>
     </Touch>
   );

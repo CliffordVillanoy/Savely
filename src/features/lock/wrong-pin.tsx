@@ -33,8 +33,8 @@ export function WrongPin({ onReset, onRetry }: { onReset: () => void; onRetry: (
                 Reset PIN
               </Txt>
             </Touch>
-            <Touch role="button" onPress={onRetry} style={[styles.button, { backgroundColor: colors.questionButton }]}>
-              <Txt weight={600}>Retry</Txt>
+            <Touch role="button" onPress={onRetry} style={styles.button}>
+              <Txt>Retry</Txt>
             </Touch>
           </View>
         </Animated.View>

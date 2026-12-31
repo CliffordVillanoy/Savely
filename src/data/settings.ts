@@ -2,6 +2,10 @@ import type { Database } from './database.ts';
 
 /** A setting is missing until it is first saved. Dates are calendar dates, "2026-12-22". */
 export type Settings = {
+  savingsBuffer?: string;
+  payday?: string;
+  dueAlerts?: string;
+  duesEnabled?: 'on' | 'off';
   look?: 'light' | 'dark';
   lastBackup?: string;
   /** Set once the welcome pages are done. */

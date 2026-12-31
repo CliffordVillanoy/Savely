@@ -1,3 +1,5 @@
+import { MAX_GOALS } from '../domain/goal.ts';
+
 /** The part of expo-sqlite's SQLiteDatabase that the app uses. */
 export type Database = {
   execSync(sql: string): void;
@@ -39,6 +41,29 @@ const MIGRATIONS = [
   ALTER TABLE entries ADD COLUMN bill_id INTEGER REFERENCES bills (id) ON DELETE SET NULL;
   ALTER TABLE goal_savings ADD COLUMN entry_id INTEGER REFERENCES entries (id) ON DELETE CASCADE;`,
   `ALTER TABLE goals ADD COLUMN due TEXT;`,
+  `ALTER TABLE entries ADD COLUMN icon TEXT;
+  ALTER TABLE bills ADD COLUMN icon TEXT;`,
+  `ALTER TABLE goals ADD COLUMN icon TEXT;
+  CREATE TRIGGER goal_limit BEFORE INSERT ON goals
+  WHEN (SELECT count(*) FROM goals) >= ${MAX_GOALS}
+  BEGIN SELECT RAISE(ABORT, 'Goal limit reached'); END;`,
+  `CREATE TABLE dues (id INTEGER PRIMARY KEY AUTOINCREMENT, details TEXT NOT NULL);`,
+  `CREATE TABLE payments (
+    plan_id INTEGER NOT NULL REFERENCES dues(id) ON DELETE CASCADE,
+    month TEXT NOT NULL,
+    entry_id INTEGER NOT NULL UNIQUE REFERENCES entries(id) ON DELETE RESTRICT,
+    origin TEXT NOT NULL CHECK(origin IN ('wallet','dues')),
+    PRIMARY KEY(plan_id, month)
+  );`,
+  `CREATE TABLE allocations (
+    plan_id INTEGER NOT NULL REFERENCES dues(id) ON DELETE RESTRICT,
+    month TEXT NOT NULL,
+    entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE RESTRICT,
+    cents INTEGER NOT NULL CHECK(typeof(cents) = 'integer' AND cents > 0),
+    origin TEXT NOT NULL CHECK(origin IN ('wallet','dues')),
+    PRIMARY KEY(plan_id,month,entry_id)
+  );
+  CREATE INDEX allocated_entry ON allocations(entry_id);`,
 ];
 
 /** Stores all of `change`, or nothing when a part of it fails. */

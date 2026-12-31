@@ -26,7 +26,7 @@ if (savedLook) Appearance.setColorScheme(savedLook);
 /** Goes inside WalletProvider: it replaces what that shows. */
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(() => readSettings(db));
-  const { entries, goals, startAgain } = useWallet();
+  const { entries, goals, plans, startAgain } = useWallet();
 
   const save: SettingsState['save'] = (name, value) => {
     saveSetting(db, name, value);
@@ -42,7 +42,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         save,
         backUp: async () => {
           const date = today();
-          const text = packBackup({ bills: readBills(db), entries, goals }, date);
+          const text = packBackup({ plans, bills: readBills(db), entries, goals }, date);
           if (await saveFile(`savely-${date}.json`, 'application/json', text)) save('lastBackup', date);
         },
         replaceData: (data) => {

@@ -2,8 +2,11 @@ import { monthOf } from './date.ts';
 import { formatPeso } from './money.ts';
 
 export type EntryType = 'expense' | 'savings' | 'budget';
+export const EXPENSE_ICONS = ['Bills', 'Installments', 'Food', 'Transportation', 'Medicine'] as const;
+export type ExpenseIcon = (typeof EXPENSE_ICONS)[number];
 
 export type NewEntry = {
+  icon?: ExpenseIcon | null;
   type: EntryType;
   /** Whole centavos. */
   cents: number;
@@ -42,8 +45,6 @@ export const typedLabel = ({ type, label }: Entry) => (label === DEFAULT_LABEL[t
 /** `goal` is the name of the goal that the money was moved to. */
 export function deleteNote(entry: Entry, goal?: string): string {
   if (goal) return movedNote(entry.cents, goal);
-  // Only money for a goal that is gone, or from a CSV file, has a name here.
-  if (entry.type === 'savings' && typedLabel(entry)) return `${formatPeso(entry.cents)} will go back to Extra.`;
   const what = typedLabel(entry)
     ? `“${entry.label}”`
     : `This ${formatPeso(entry.cents)} ${ENTRY_NOUN[entry.type]}`;
@@ -51,7 +52,7 @@ export function deleteNote(entry: Entry, goal?: string): string {
 }
 
 export const movedNote = (cents: number, goal: string) =>
-  `${formatPeso(cents)} will leave “${goal}” and go back to Extra.`;
+  `${formatPeso(cents)} will be deleted from Wallet and “${goal}”.`;
 
 type Dated = { id: number; date: string };
 

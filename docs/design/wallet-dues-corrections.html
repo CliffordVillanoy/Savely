@@ -1,0 +1,583 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Savely · Wallet and Dues walkthrough</title>
+<style>
+body{margin:0;background:#eceef2;color:#222;font:15px system-ui,sans-serif}main{max-width:860px;margin:auto;padding:18px 10px}h1{font-size:21px;margin:0 0 16px}.viz-row,.form-label,.form-check{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.form-select,.btn{max-width:100%;font:inherit;border:1px solid #aaa;border-radius:10px;background:white;color:#222;padding:9px}.form-label{max-width:100%}.btn{cursor:pointer}.stage{background:radial-gradient(#92929240 1px,transparent 1px) 0 0/16px 16px;border-radius:20px}
+@media(prefers-color-scheme:dark){body{background:#212124;color:white}}
+#plain-date-sd .phone .result.compact{height:auto;min-height:0;flex:none;padding:20px 0 24px;gap:8px} #plain-date-sd .phone .result.compact .mark{height:44px;min-height:44px;flex:none} #plain-date-sd .phone .result.compact .figure{line-height:42px;margin:0} #plain-date-sd .phone .result.compact .tag{flex:none} #plain-date-sd .phone .line{height:auto;min-height:54px;padding:12px 0;align-items:center} #plain-date-sd .phone .line>span:last-child{text-align:right}</style></head><body><main><h1>Savely · Wallet and Dues</h1><style>@font-face{font-family:Inter;font-weight:400;src:url('../../node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf') format('truetype')}@font-face{font-family:Inter;font-weight:500;src:url('../../node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf') format('truetype')}@font-face{font-family:Inter;font-weight:600;src:url('../../node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf') format('truetype')}@font-face{font-family:Inter;font-weight:700;src:url('../../node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf') format('truetype')}#plain-date-sd .phone .result.compact{height:auto;min-height:0;flex:none;padding:20px 0 24px;gap:8px} #plain-date-sd .phone .result.compact .mark{height:44px;min-height:44px;flex:none} #plain-date-sd .phone .result.compact .figure{line-height:42px;margin:0} #plain-date-sd .phone .result.compact .tag{flex:none} #plain-date-sd .phone .line{height:auto;min-height:54px;padding:12px 0;align-items:center} #plain-date-sd .phone .line>span:last-child{text-align:right}</style>
+<div id="savely-simple-review">
+<style>
+#savely-simple-review .controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 16px}
+#savely-simple-review .stage{display:grid;grid-template-columns:repeat(2,minmax(0,390px));gap:22px;justify-content:center;padding:14px 10px 20px;border-radius:18px}
+#savely-simple-review figure{margin:0;min-width:0}
+#savely-simple-review figcaption{text-align:center;font-weight:550;margin-bottom:12px}
+#savely-simple-review .window{width:100%;aspect-ratio:390/844;position:relative;overflow:hidden;border-radius:12.3% / 5.69%;box-shadow:0 2px 15px #0002;container-type:inline-size}
+#savely-simple-review .phone{--bg:#f2f2f7;--ink:#1c1c1e;--paper:white;--inverse:white;--soft:#636366;--green:#1c7a4e;--track:#e3e3e9;--rule:#e5e5ea;--red:#c0362c;--pill:#ececf0;--bar:#ffffffde;--selected:#0000000e;--tint:#2ea66c1b;background:var(--bg);color:var(--ink);position:absolute;top:0;left:0;transform-origin:0 0;transform:scale(var(--scale,1));width:390px;height:844px;overflow:hidden;font:400 17px/22px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.25px}
+#savely-simple-review .dark .phone{--bg:#1c1c1e;--ink:white;--paper:#2c2c2e;--inverse:#1c1c1e;--soft:#b4b4b8;--green:#55cb92;--track:#48484a;--rule:#48484a;--red:#ff8a80;--pill:#48484a;--bar:#2c2c2ee8;--selected:#ffffff20;--tint:#55cb9224}
+#savely-simple-review .phone *{box-sizing:border-box}
+#savely-simple-review .phone svg{width:22px;height:22px;flex:none;display:block;fill:currentColor}
+#savely-simple-review .flex{display:flex;align-items:center;gap:10px}
+#savely-simple-review .between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#savely-simple-review .status{height:44px;padding:6px 28px 0;font-size:16px;font-weight:600}
+#savely-simple-review .status svg{width:66px;height:16px}
+#savely-simple-review .top{height:60px;padding:0 20px 6px}
+#savely-simple-review .title{font-size:28px;font-weight:700;line-height:34px;letter-spacing:-.85px}
+#savely-simple-review .small{color:var(--soft);font-size:15px;line-height:20px}
+#savely-simple-review .round{border-radius:50%;height:40px;width:40px;display:grid;place-items:center;background:var(--ink);color:var(--inverse)}
+#savely-simple-review .feed{height:740px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 16px 112px}
+#savely-simple-review .feed::-webkit-scrollbar{display:none}
+#savely-simple-review .panel{padding:16px;background:var(--paper);border-radius:20px;margin:0 0 12px}
+#savely-simple-review .hero .big{font-size:38px;font-weight:700;line-height:48px;letter-spacing:-1.25px;margin-top:4px}
+#savely-simple-review .hero .flex{gap:6px}
+#savely-simple-review .hero svg{width:19px;height:19px}
+#savely-simple-review .hero .cents{font-size:22px;color:var(--soft);letter-spacing:-.5px}
+#savely-simple-review .tile{width:40px;height:40px;display:grid;place-items:center;background:var(--bg);border-radius:12px}
+#savely-simple-review .strong{font-weight:600}
+#savely-simple-review .green{color:var(--green)}
+#savely-simple-review .amount{margin-top:14px;font-weight:700;font-size:26px;line-height:32px;letter-spacing:-.65px}
+#savely-simple-review .target{font-size:16px;line-height:22px;color:var(--soft);font-weight:500;letter-spacing:-.3px}
+#savely-simple-review .track{margin:10px 0 9px;background:var(--track);height:12px;overflow:hidden;border-radius:10px}
+#savely-simple-review .track i{display:block;background:#2ea66c;height:100%;border-radius:10px}
+#savely-simple-review .foot{border-top:1px solid var(--rule);padding-top:12px;margin-top:13px}
+#savely-simple-review .action{border-radius:30px;background:var(--ink);color:var(--inverse);display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:83px;height:44px;padding:0 15px;font-weight:600}
+#savely-simple-review .action svg{width:17px;height:17px}
+#savely-simple-review .badge{font-weight:600;font-size:14px;color:var(--green);background:var(--tint);padding:2px 9px;border-radius:8px}
+#savely-simple-review .muted-action{font-weight:500;font-size:15px;padding:6px 16px;background:var(--pill);border-radius:24px}
+#savely-simple-review .caption{padding:8px 4px 10px;font-weight:600}
+#savely-simple-review .segment{position:absolute;bottom:24px;left:16px;width:358px;height:64px;border-radius:36px;display:flex;padding:4px;background:var(--bar);backdrop-filter:blur(20px);box-shadow:0 3px 20px #0002,0 0 0 1px #8883}
+#savely-simple-review .segment>div{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--soft);font-size:11px;line-height:14px;font-weight:500}
+#savely-simple-review .segment>div:nth-child(3){background:var(--selected);border-radius:32px;color:var(--ink);font-weight:600}
+#savely-simple-review .segment svg{width:24px;height:24px}
+#savely-simple-review .rows{padding:0 16px}
+#savely-simple-review .line{height:52px}
+#savely-simple-review .line+.line{border-top:1px solid var(--rule)}
+#savely-simple-review .line svg{width:17px;height:17px;color:var(--soft)}
+#savely-simple-review .empty{height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#savely-simple-review .empty>svg{width:64px;height:64px;margin-bottom:10px}
+#savely-simple-review .empty .action{margin-top:14px}
+#savely-simple-review .shade{position:absolute;inset:44px 0 0;background:#0006}
+#savely-simple-review .sheet{position:absolute;bottom:0;left:0;width:390px;background:var(--bg);border-radius:36px 36px 0 0;padding:0 16px 24px;box-shadow:0 -8px 28px #0001}
+#savely-simple-review .dark .sheet{--bg:#2c2c2e;--paper:#3a3a3c;--rule:#505053}
+#savely-simple-review .shhead{height:68px;position:relative;padding:0 6px}
+#savely-simple-review .shhead b{position:absolute;left:50%;transform:translateX(-50%);font-weight:600}
+#savely-simple-review .pad{display:grid;grid-template-columns:repeat(3,1fr);font-weight:500;font-size:28px;line-height:34px}
+#savely-simple-review .pad>div{display:grid;place-items:center;height:54px}
+#savely-simple-review .chooser{padding:10px;display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;gap:8px}
+#savely-simple-review .chooser .tile{border-radius:50%;height:44px;width:44px}
+#savely-simple-review .chooser .chosen{background:var(--ink);color:var(--inverse)}
+#savely-simple-review .under{border-bottom:2px solid #2ea66c;font-weight:600;padding:2px 0}
+#savely-simple-review .switch{border-radius:17px;background:var(--track);width:50px;height:30px;padding:2px}
+#savely-simple-review .switch:after{display:block;content:"";width:26px;height:26px;border-radius:50%;background:white;box-shadow:0 1px 4px #0002}
+#savely-simple-review .periods{display:flex;background:var(--track);border-radius:25px;padding:3px;font-size:15px;text-align:center}
+#savely-simple-review .periods span{flex:1;padding:7px 0}
+#savely-simple-review .periods .chosen{background:var(--paper);border-radius:22px;font-weight:600;box-shadow:0 1px 4px #0001}
+#savely-simple-review .hint{text-align:center;padding:15px 0}
+#savely-simple-review .entry{text-align:center;font-size:50px;line-height:64px;font-weight:700;letter-spacing:-1.5px;padding:12px 0}
+#savely-simple-review .error{color:var(--red)}
+#savely-simple-review .sheet .hint.small{padding:0 0 18px}
+@media(max-width:565px){#savely-simple-review .stage{grid-template-columns:minmax(0,390px)}}
+
+#savely-simple-review .phone{--amber:#845500;--sun:#fff1c2;--gold:#d59605}
+#savely-simple-review .dark .phone{--amber:#ffd36e;--sun:#4b3d21;--gold:#ffcb59}
+#savely-simple-review .phone button,#savely-simple-review .phone input,#savely-simple-review .phone select{appearance:none;border:none;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:0;margin:0;min-width:0}
+#savely-simple-review .phone button,#savely-simple-review .phone select{cursor:pointer}
+#savely-simple-review .phone button:active{opacity:.55}
+#savely-simple-review .phone .iconBtn{height:44px;width:44px;display:grid;place-items:center}
+#savely-simple-review .phone .iconBtn .round{height:38px;width:38px}
+#savely-simple-review .phone .toolbar{gap:4px}
+#savely-simple-review .phone .calendar{padding:6px 10px 10px}
+#savely-simple-review .between.month{display:grid;grid-template-columns:44px minmax(0,max-content) 44px;justify-content:center;column-gap:0;text-align:center;align-items:center;font-weight:600;font-size:19px;padding:0}
+#savely-simple-review .month .flex{gap:0}
+#savely-simple-review .month svg{width:18px;height:18px}
+#savely-simple-review .grid{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;align-items:center}
+#savely-simple-review .grid .dow{font-size:12px;font-weight:500;color:var(--soft);line-height:24px}
+#savely-simple-review .grid button{position:relative;width:100%;height:44px;display:grid;place-items:center;font-size:16px}
+#savely-simple-review .grid button span{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;padding-bottom:3px}
+#savely-simple-review .grid .today span{box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600}
+#savely-simple-review .grid .picked span{background:var(--ink);color:var(--inverse);font-weight:600}
+#savely-simple-review .marks{position:absolute;bottom:8px;display:flex;gap:2px;left:50%;transform:translateX(-50%)}
+#savely-simple-review .marks i{display:block;width:5px;height:5px;border-radius:4px;background:var(--gold)}
+#savely-simple-review .marks .late{background:var(--red)}
+#savely-simple-review .marks .paid{background:var(--green)}
+#savely-simple-review .picked .marks i{background:var(--inverse)}
+#savely-simple-review .phone .seg{background:var(--track);border-radius:24px;display:flex;padding:3px;gap:2px;margin-bottom:13px}
+#savely-simple-review .phone .seg button{flex:1;font-size:15px;height:35px;font-weight:500;position:relative}
+#savely-simple-review .phone .seg .chosen{background:var(--paper);border-radius:22px;box-shadow:0 1px 4px #0001;font-weight:600}
+#savely-simple-review .phone .mini{font-size:14px;line-height:19px;color:var(--soft)}
+#savely-simple-review .phone .link{font-size:15px;font-weight:500;color:var(--ink);height:40px}
+#savely-simple-review .phone .head{min-height:42px;padding:0 4px;font-weight:600}
+#savely-simple-review .phone .row{width:100%;display:flex;align-items:center;gap:11px;text-align:left;min-height:69px}
+#savely-simple-review .phone .row+.row{border-top:1px solid var(--rule)}
+#savely-simple-review .phone .row .tile{flex:none}
+#savely-simple-review .desc{display:block;flex:1;min-width:0}
+#savely-simple-review .desc>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#savely-simple-review .row .strong{font-size:16px}
+#savely-simple-review .phone .warn{color:var(--amber)}
+#savely-simple-review .phone .good{color:var(--green)}
+#savely-simple-review .phone .bad{color:var(--red)}
+#savely-simple-review .phone .cta{display:flex;justify-content:center;align-items:center;gap:6px;padding:0 20px;min-height:46px;font-weight:600;border-radius:28px;color:var(--inverse);background:var(--ink)}
+#savely-simple-review .phone .cta svg{width:19px;height:19px}
+#savely-simple-review .phone .wide{width:100%}
+#savely-simple-review .center{text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px;padding:24px 15px}
+#savely-simple-review .center .cta{margin-top:10px}
+#savely-simple-review .center .title{font-size:22px;line-height:28px;letter-spacing:-.5px}
+#savely-simple-review .phone .heroIcon{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:var(--sun);color:var(--amber);margin-bottom:4px}
+#savely-simple-review .heroIcon svg{width:27px;height:27px}
+#savely-simple-review .phone .top .detailTitle{font-size:20px;font-weight:600}
+#savely-simple-review .phone .sheet{max-height:788px;overflow:auto;scrollbar-width:none;padding-bottom:34px}
+#savely-simple-review .phone .sheet .shhead{height:65px}
+#savely-simple-review .phone .sheet .shhead b{white-space:nowrap}
+#savely-simple-review .phone .line{font-size:16px;min-height:54px}
+#savely-simple-review .phone .line input,#savely-simple-review .phone .line select{max-width:185px;text-align:right;font-size:16px;text-align-last:right}
+#savely-simple-review .phone .line input::placeholder{color:var(--soft)}
+#savely-simple-review .phone .line .check{color:var(--green)}
+#savely-simple-review .phone .line .check svg{width:21px;height:21px;color:inherit}
+#savely-simple-review .phone .amountInput{width:100%;font-weight:700;letter-spacing:-1.5px;font-size:44px;line-height:58px;margin:2px 0 20px;text-align:center}
+#savely-simple-review .phone .note{padding:0 5px 16px;color:var(--soft);font-size:14px;line-height:20px}
+#savely-simple-review .phone .on{background:var(--ink)}
+#savely-simple-review .phone .on:after{background:var(--inverse);margin-left:20px}
+#savely-simple-review .phone .figure{font-size:34px;font-weight:700;line-height:42px;letter-spacing:-1px}
+#savely-simple-review .phone .remind{background:var(--sun);color:var(--amber);padding:12px;border-radius:15px;font-size:14px;line-height:20px;margin-bottom:14px}
+#savely-simple-review .phone .track{margin:14px 0 9px}
+#savely-simple-review .phone .tag{font-size:14px;line-height:20px;font-weight:600;background:var(--sun);color:var(--amber);border-radius:9px;padding:3px 10px}
+#savely-simple-review .phone .done{background:var(--tint);color:var(--green)}
+#savely-simple-review .phone .disabled{opacity:.45}
+#savely-simple-review .phone .notify{box-shadow:0 8px 30px #0001}
+#savely-simple-review .phone .notify .tile{border-radius:10px;width:30px;height:30px;background:var(--sun);color:var(--amber)}
+#savely-simple-review .phone .notify .tile svg{width:19px;height:19px}
+#savely-simple-review .phone .notify .strong{margin:12px 0 3px}
+#savely-simple-review .phone .shade{inset:0;background:#0005}
+#savely-simple-review .phone .foot{margin-top:16px}
+#savely-simple-review .phone .shhead button{min-height:44px}
+#savely-simple-review .phone .shhead .save{font-weight:600}
+#savely-simple-review .phone .formError{font-size:14px;color:var(--red);text-align:center}
+#savely-simple-review .phone .top{padding:0 16px 6px}
+#savely-simple-review .phone .top>.title{padding-left:4px}
+#savely-simple-review .phone .top .title{font-size:29px}
+#savely-simple-review .phone .tile svg{width:22px;height:22px}
+#savely-simple-review .phone .quiet{color:var(--soft)}
+#savely-simple-review .phone .listTitle{font-size:17px;line-height:23px;text-align:left}
+#savely-simple-review .phone .feed .line button{font-size:16px}
+#savely-simple-review .phone button[data-go="override"]{white-space:nowrap;gap:4px;text-align:left}#savely-simple-review .phone button[data-go="override"] .flex{gap:4px;font-size:15px;white-space:normal;line-height:19px;text-align:right;justify-content:flex-end;flex:1}
+#savely-simple-review .wallet .segment>div:nth-child(3){background:none;color:var(--soft);font-weight:500}
+#savely-simple-review .wallet .segment>div:first-child{background:var(--selected);color:var(--ink);font-weight:600;border-radius:32px}
+#savely-simple-review .phone .exp{color:var(--red)}
+#savely-simple-review .phone .sums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#savely-simple-review .sums .panel{background:#19774c;color:white;font-size:15px}
+#savely-simple-review .sums .panel+.panel{background:#c32e26}
+#savely-simple-review .dark .sums .panel{background:#19774c;color:white}
+#savely-simple-review .dark .sums .panel+.panel{background:#c4483f}
+#savely-simple-review .sums b{display:block;font-size:21px;margin-top:12px;line-height:26px}
+#savely-simple-review .phone .balance{font-weight:700;letter-spacing:-1.6px;font-size:40px;line-height:55px}
+#savely-simple-review .balance small{font-size:22px;letter-spacing:-.5px;color:var(--soft)}
+#savely-simple-review .phone .pill{border-radius:24px;background:var(--ink);color:var(--inverse);padding:0 13px;min-height:40px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:3px}
+#savely-simple-review .phone .pill svg{width:17px;height:17px}
+#savely-simple-review .phone .actionline{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;gap:6px;min-height:54px;font-size:16px}
+#savely-simple-review .phone .actionline+.line,#savely-simple-review .phone .line+.actionline,#savely-simple-review .phone .actionline+.actionline{border-top:1px solid var(--rule)}
+#savely-simple-review .actionline .flex{gap:5px}
+#savely-simple-review .actionline svg{width:16px;height:16px;color:var(--soft)}
+#savely-simple-review .phone .muted{font-size:15px;color:var(--soft)}
+#savely-simple-review .phone .alt{display:block;width:100%;min-height:46px;background:var(--pill);font-weight:600;text-align:center;border-radius:26px;margin-top:9px;font-size:16px}
+#savely-simple-review .phone .danger{color:var(--red)}
+#savely-simple-review .phone .boxTitle{font-weight:700;font-size:23px;line-height:28px;letter-spacing:-.5px;text-align:center;padding:12px 0 9px}
+#savely-simple-review .phone .intro{font-size:15px;color:var(--soft);line-height:21px;text-align:center;padding:0 8px 20px}
+#savely-simple-review .phone .mark{width:49px;height:49px;border-radius:16px;display:grid;place-items:center;background:var(--paper);margin:24px auto 0}
+#savely-simple-review .phone .mark svg{width:25px;height:25px}
+#savely-simple-review .phone .linked{background:var(--tint);color:var(--green)}
+#savely-simple-review .phone .footnote{padding:10px 12px;display:flex;gap:9px;align-items:center;border-radius:14px;background:var(--tint);margin-bottom:12px;color:var(--green);font-size:14px;line-height:20px}
+#savely-simple-review .phone .footnote svg{width:19px;height:19px}
+#savely-simple-review .phone .chips{justify-content:space-around;padding:9px;margin:0 0 12px}
+#savely-simple-review .phone .chips .tile{border-radius:24px;width:44px;height:44px}
+#savely-simple-review .phone .chips .picked{background:var(--ink);color:var(--inverse)}
+#savely-simple-review .phone .entryValue{font-size:44px;font-weight:700;text-align:center;line-height:56px;padding:5px 0 16px;letter-spacing:-1px}
+#savely-simple-review .phone .pad>div{height:46px}
+#savely-simple-review .phone .pad{font-size:26px}
+#savely-simple-review .phone .entryhint{margin:0 3px 9px;font-size:14px;color:var(--soft);line-height:19px}
+#savely-simple-review .phone .shhead{height:60px}
+#savely-simple-review .phone .sheet{padding-bottom:24px}
+#savely-simple-review .phone .subheading{font-size:15px;font-weight:600;padding:4px 4px 9px}
+#savely-simple-review .phone .panel .row:last-child{border-bottom:0}
+#savely-simple-review .phone .line strong{font-weight:600}
+#savely-simple-review .phone .result{display:flex;flex-direction:column;align-items:center;gap:7px;padding:3px 0 18px}
+#savely-simple-review .phone .result .mark{margin:0 auto 4px;background:var(--bg)}
+#savely-simple-review .phone .result .figure{font-size:36px}
+#savely-simple-review .phone .shade{background:#0005}
+#savely-simple-review .phone .amountChange{font-weight:600;font-size:16px}
+#savely-simple-review .phone .last{margin-top:6px}
+#savely-simple-review .phone .compact{height:45px;min-height:45px}
+#savely-simple-review .phone .save{font-size:16px}
+#savely-simple-review .phone .sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+#savely-simple-review .phone .link:hover{text-decoration:underline}
+#savely-simple-review .phone .selection{padding:10px 2px;min-height:52px}
+#savely-simple-review .phone .selection+.selection{border-top:1px solid var(--rule)}
+#savely-simple-review .phone .infoicon{width:19px;height:19px}
+#savely-simple-review .phone .hero .flex{font-size:15px}
+#savely-simple-review .phone .hero .flex svg{width:18px;height:18px}
+#savely-simple-review .phone .subline{font-size:15px;color:var(--soft);padding-top:4px}
+#savely-simple-review .phone .backtxt{font-size:16px;min-height:44px}
+#savely-simple-review .phone .outcome{margin:8px 0 14px}
+#savely-simple-review .phone .fix{white-space:nowrap}
+#savely-simple-review .phone .segment{z-index:1}
+#savely-simple-review .phone .shade{z-index:2}
+#savely-simple-review .phone .sheet{z-index:3}
+#savely-simple-review .hintbox{padding:14px 15px;border-radius:17px;background:var(--sun);color:var(--amber);margin-bottom:12px;font-size:15px;line-height:21px}
+#savely-simple-review .hintbox b{display:flex;align-items:center;gap:7px;margin-bottom:4px;font-size:16px}
+#savely-simple-review .hintbox svg{width:19px;height:19px}
+#savely-simple-review .phone .hintbox button{font-size:15px;font-weight:600;color:inherit;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+#savely-simple-review .phone .hintbox .between{margin-bottom:-7px}
+#savely-simple-review .phone .sums .panel{color:white}
+#savely-simple-review .phone .compact{padding:11px 0}
+#savely-simple-review .phone .compact .figure{font-size:31px}
+#savely-simple-review .phone .compact .mark{margin:0}
+#savely-simple-review .phone .quiet{font-size:14px;line-height:20px;color:var(--soft);margin:0 4px 13px}
+#savely-simple-review .phone .subtle{color:var(--soft);font-size:15px}
+#savely-simple-review .phone .link.wide{height:46px;font-weight:600}
+#savely-simple-review .phone .review{display:flex;gap:12px;align-items:center}
+#savely-simple-review .phone .review .desc>span{white-space:normal}
+#savely-simple-review .controls label{max-width:100%;min-width:0}
+#savely-simple-review .controls select{max-width:100%}
+#savely-simple-review .phone .timing{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:0 0 12px;border-radius:15px;background:var(--sun);color:var(--amber);font-size:14px;line-height:20px}
+#savely-simple-review .phone .timing svg{width:20px;height:20px;margin-top:1px}
+#savely-simple-review .phone .timing b{display:block;font-size:15px;font-weight:600}
+#savely-simple-review .phone .timing span{display:block;margin-top:2px}
+#savely-simple-review .phone .timing.late{background:color-mix(in srgb,var(--paper) 90%,var(--red));color:var(--red)}
+#savely-simple-review .phone .result.compact{height:auto;min-height:0;flex:none;padding:20px 0 24px;gap:8px} #savely-simple-review .phone .result.compact .mark{height:44px;min-height:44px;flex:none} #savely-simple-review .phone .result.compact .figure{line-height:42px;margin:0} #savely-simple-review .phone .result.compact .tag{flex:none} #savely-simple-review .phone .line{height:auto;min-height:54px;padding:12px 0;align-items:center} #savely-simple-review .phone .line>span:last-child{text-align:right}#savely-simple-review .phone button.alt[data-go$="date-clear"]{background:transparent;border:0;border-radius:0;font-weight:500;min-height:46px;width:100%;color:var(--ink)} #savely-simple-review .phone button.alt[data-go$="date-clear"]:active{opacity:.6}</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="savely-simple-review-hide" viewBox="0 0 1024 1024"><path d="M942.2 486.2C847.4 286.5 704.1 186 512 186c-192.2 0-335.4 100.5-430.2 300.3a60.3 60.3 0 0 0 0 51.5C176.6 737.5 319.9 838 512 838c192.2 0 335.4-100.5 430.2-300.3 7.7-16.2 7.7-35 0-51.5zM512 766c-161.3 0-279.4-81.8-362.7-254C232.6 339.8 350.7 258 512 258c161.3 0 279.4 81.8 362.7 254C791.5 684.2 673.4 766 512 766z m-4-430c-97.2 0-176 78.8-176 176s78.8 176 176 176 176-78.8 176-176-78.8-176-176-176z m0 288c-61.9 0-112-50.1-112-112s50.1-112 112-112 112 50.1 112 112-50.1 112-112 112z" /></symbol><symbol id="savely-simple-review-prev" viewBox="0 0 1024 1024"><path d="M222.927 580.115l301.354 328.512c24.354 28.708 20.825 71.724-7.883 96.078s-71.724 20.825-96.078-7.883L19.576 559.963a67.846 67.846 0 01-13.784-20.022 68.03 68.03 0 01-5.977-29.488l.001-.063a68.343 68.343 0 017.265-29.134 68.28 68.28 0 011.384-2.6 67.59 67.59 0 0110.102-13.687L429.966 21.113c25.592-27.611 68.721-29.247 96.331-3.656s29.247 68.721 3.656 96.331L224.088 443.784h730.46c37.647 0 68.166 30.519 68.166 68.166s-30.519 68.166-68.166 68.166H222.927z"/></symbol><symbol id="savely-simple-review-insights" viewBox="1.5 1.5 21 21"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4 3a1 1 0 0 0-2 0v17.2A1.8 1.8 0 0 0 3.8 22H21a1 1 0 1 0 0-2H4V3Zm17.707 4.707a1 1 0 0 0-1.414-1.414L14 12.586l-3.293-3.293a1 1 0 0 0-1.414 0l-4 4a1 1 0 1 0 1.414 1.414L10 11.414l3.293 3.293a1 1 0 0 0 1.414 0l7-7Z"/></symbol><symbol id="savely-simple-review-goal" viewBox="0 0 1024 1024"><g id="SVGRepo_bgCarrier" stroke-width="0"/>
+
+<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+
+<g id="SVGRepo_iconCarrier">
+
+<path d="M522.688 512A10.688 10.688 0 0 0 512 501.184 10.688 10.688 0 0 0 501.376 512a10.624 10.624 0 0 0 21.312 0z m64 0a74.624 74.624 0 1 1-149.248-0.128A74.624 74.624 0 0 1 586.688 512z" fill="currentColor"/>
+
+<path d="M512 260.352a38.4 38.4 0 1 1 0 76.8 175.04 175.04 0 0 0-123.712 298.56 174.976 174.976 0 0 0 298.624-123.648 38.4 38.4 0 0 1 76.8 0 251.84 251.84 0 0 1-498.56 49.088A251.712 251.712 0 0 1 512 260.352z" fill="currentColor"/>
+
+<path d="M307.392 142.4a422.4 422.4 0 0 1 251.52-50.112 38.4 38.4 0 1 1-8.576 76.288A345.6 345.6 0 1 0 855.296 473.6a38.4 38.4 0 0 1 76.352-8.448A422.464 422.464 0 0 1 95.424 582.784a422.528 422.528 0 0 1 211.968-440.384z" fill="currentColor"/>
+
+<path d="M740.864 100.864A38.4 38.4 0 0 1 806.336 128v89.6H896a38.4 38.4 0 0 1 27.2 65.536l-128 128A38.336 38.336 0 0 1 768 422.4h-128a38.4 38.4 0 0 1-38.4-38.4V256c0-10.176 4.032-19.904 11.264-27.136l128-128z m-62.528 171.008v73.792h73.792l51.2-51.264H768a38.4 38.4 0 0 1-38.4-38.4v-35.328l-51.2 51.2z" fill="currentColor"/>
+
+<path d="M612.864 356.864a38.336 38.336 0 1 1 54.272 54.272l-128 128a38.336 38.336 0 1 1-54.272-54.272l128-128z" fill="currentColor"/>
+
+</g></symbol><symbol id="savely-simple-review-edit" viewBox="0 0 24 24"><path d="M20,16v4a2,2,0,0,1-2,2H4a2,2,0,0,1-2-2V6A2,2,0,0,1,4,4H8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><polygon fill="none" points="12.5 15.8 22 6.2 17.8 2 8.3 11.5 8 16 12.5 15.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol><symbol id="savely-simple-review-wallet" viewBox="0 0 1024 1024"><g id="SVGRepo_bgCarrier" stroke-width="0"/>
+
+<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+
+<g id="SVGRepo_iconCarrier">
+
+<path d="M874.752 398.6432h-36.4032a146.6368 146.6368 0 0 0-132.4544-140.9024L650.24 152.3712a116.0192 116.0192 0 0 0-156.9792-48.4352L197.2736 260.608l-1.7408 1.0752a146.7392 146.7392 0 0 0-109.8752 141.824v382.0544A146.5856 146.5856 0 0 0 232.0896 931.84h459.9296a146.5856 146.5856 0 0 0 146.432-146.432v-17.152h36.3008a73.8816 73.8816 0 0 0 73.8304-73.7792V472.4224a73.8816 73.8816 0 0 0-73.8304-73.7792zM522.24 158.2592a54.6304 54.6304 0 0 1 73.9328 22.784l40.1408 76.032H335.36z m255.0272 627.3024a85.0432 85.0432 0 0 1-84.992 84.992H232.0896a85.0944 85.0944 0 0 1-84.992-84.992V403.5072a85.0944 85.0944 0 0 1 84.992-84.992h459.9296a85.0944 85.0944 0 0 1 84.8896 80.128h-163.3792a184.8832 184.8832 0 0 0 0 369.7664h163.4816z m110.1312-90.9312a12.3904 12.3904 0 0 1-12.3904 12.3392h-267.4688a111.3088 111.3088 0 0 1-12.4416-1.28 122.3168 122.3168 0 0 1-17.8688-4.096 123.4432 123.4432 0 0 1 36.6592-241.3568h261.12a12.3904 12.3904 0 0 1 12.3904 12.3392z" fill="currentColor"/>
+
+<path d="M606.72 583.5264m-39.168 0a39.168 39.168 0 1 0 78.336 0 39.168 39.168 0 1 0-78.336 0Z" fill="currentColor"/>
+
+</g></symbol></svg>
+
+
+<div class="controls">
+<label class="form-label"><span id="all-chapter">Payment walkthrough</span>
+<select class="form-select" id="sync-select"></select></label>
+<div class="viz-row"><button class="btn" id="backStep">Previous</button><button class="btn btn-primary" id="nextStep">Next</button><button id="pair-reset" type="button" class="btn">Reset</button><label class="form-check form-switch"><input type="checkbox" class="form-check-input"> Dark mode</label></div>
+</div>
+<div class="stage viz-dotted-background" aria-live="polite"></div>
+<script>
+(()=>{
+const host=document.getElementById('savely-simple-review'),stage=host.querySelector('.stage'),picker=host.querySelector('select'),dark=host.querySelector('input');
+const paths={
+shield:'M12 2 3.8 5.3V11c0 5 3.6 8.4 8.2 11 4.6-2.6 8.2-6 8.2-11V5.3Z M8.5 11.9l2.3 2.3 4.7-5',
+plane:'M3 11l7-2 1-6q1-2 2 0l1 6 7 2v2l-7-.5-.5 6 3 1.5v1l-4.5-.5-4.5.5v-1l3-1.5-.5-6-7 .5Z',
+mobile:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2Z M10 18.5h4',
+home:'M2 11 12 3l10 8 M5 9v12h5v-7h4v7h5V9',
+study:'M2 9 12 4l10 5-10 5-10-5Z M6 12v5q6 5 12 0v-5M22 9v8',
+car:'M4 10l2-6h12l2 6 2 2v6H2v-6l2-2Zm0 0h16M5 14h2m10 0h2M4 18v2m16-2v2',
+bag:'M4 7h16l1 14H3ZM9 10V6a3 3 0 016 0v4',
+laptop:'M4 16V5h16v11M2 17h20l-2 3H4Z',
+heart:'M12 21 3 12C-2 4 7 0 12 7c5-7 14-3 9 5Z',
+gear:'M10 2h4l.6 2.5 2.2 1.2 2.4-.7 2 3.4-1.9 1.9v3.4l1.9 1.9-2 3.4-2.4-.7-2.2 1.2L14 22h-4l-.6-2.5-2.2-1.2-2.4.7-2-3.4 1.9-1.9v-3.4L2.8 8.4l2-3.4 2.4.7 2.2-1.2Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+plus:'M5 12h14M12 5v14',erase:'M9 5h13v14H9l-7-7ZM12 9l6 6m0-6-6 6',cal:'M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4'
+};
+const matched={"bill":"<svg aria-hidden=\"true\" viewBox=\"0 0 1024 1024\"><g fill=\"none\"><path stroke=\"currentColor\" stroke-width=\"8.5\" stroke-linejoin=\"round\" d=\"M649.152 601.664a38.4 38.4 0 0 1 0 76.8H557.696a38.464 38.464 0 0 1 0-76.8h91.456z m0-170.688a38.4 38.4 0 0 1 0 76.8H374.848a38.4 38.4 0 0 1 0-76.8h274.304z m0-170.624a38.4 38.4 0 0 1 0 76.8H374.848a38.4 38.4 0 1 1 0-76.8h274.304z\" fill=\"currentColor\" /><path stroke=\"currentColor\" stroke-width=\"8.5\" stroke-linejoin=\"round\" d=\"M793.6 192a25.6 25.6 0 0 0-25.6-25.6H256a25.6 25.6 0 0 0-25.6 25.6v634.88l78.464-48.832 5.696-2.944a38.464 38.464 0 0 1 40.832 7.488l65.152 60.8 65.28-60.8 5.888-4.544a38.4 38.4 0 0 1 46.464 4.544l65.216 60.8 65.28-60.8 4.992-3.968a38.4 38.4 0 0 1 41.472-0.576l78.464 48.832V192z m76.8 704a38.4 38.4 0 0 1-58.688 32.64l-112.192-69.824-69.888 65.28a38.4 38.4 0 0 1-52.352 0L512 863.04l-65.28 60.928a38.4 38.4 0 0 1-52.352 0l-69.952-65.28-112.128 69.824A38.4 38.4 0 0 1 153.6 896V192A102.4 102.4 0 0 1 256 89.6h512A102.4 102.4 0 0 1 870.4 192v704z\" fill=\"currentColor\" /></g></svg>","plan":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><g fill=\"none\"><path d=\"M2 8.50488H22\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 16.5049H8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10.5 16.5049H14.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6.44 3.50488H17.55C21.11 3.50488 22 4.38488 22 7.89488V16.1049C22 19.6149 21.11 20.4949 17.56 20.4949H6.44C2.89 20.5049 2 19.6249 2 16.1149V7.89488C2 4.38488 2.89 3.50488 6.44 3.50488Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"};
+matched.med="<svg fill=\"currentColor\" aria-hidden=\"true\" viewBox=\"0 0 32 32\" style=\"fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;\" version=\"1.1\" xml:space=\"preserve\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:serif=\"http://www.serif.com/\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><path d=\"M9.966,9.784l0.006,1.192c0.002,0.262 -0.102,0.514 -0.287,0.7c-0.185,0.186 -0.436,0.291 -0.699,0.291l-0.002,-0l0,-0c-0.796,-0 -1.559,0.316 -2.122,0.878c-0.564,0.563 -0.88,1.326 -0.88,2.122c-0,3.076 -0,8.936 -0,12.013c-0,0.796 0.316,1.559 0.88,2.122c0.563,0.562 1.326,0.878 2.122,0.878c3.464,-0 10.532,-0 13.995,-0c0.796,-0 1.56,-0.316 2.123,-0.878c0.563,-0.563 0.88,-1.326 0.88,-2.122c-0,-3.077 -0,-8.937 -0,-12.013c-0,-0.796 -0.317,-1.559 -0.88,-2.122c-0.563,-0.562 -1.327,-0.878 -2.123,-0.878l-0.001,-0c-0.55,-0 -0.997,-0.446 -0.998,-0.996l-0.002,-1.193c0.412,-0.148 0.792,-0.386 1.108,-0.702c0.562,-0.563 0.878,-1.326 0.878,-2.121l0,-1.974c0,-0.796 -0.316,-1.559 -0.878,-2.122c-0.563,-0.562 -1.326,-0.878 -2.122,-0.878l-10,-0c-0.795,-0 -1.558,0.316 -2.121,0.878c-0.563,0.563 -0.879,1.326 -0.879,2.122c0,0.635 0,1.338 0,1.974c0,0.795 0.316,1.558 0.879,2.121c0.32,0.32 0.704,0.56 1.123,0.708Zm13.012,4.183l0.001,-0c0.266,-0 0.521,0.105 0.709,0.293c0.188,0.188 0.294,0.442 0.294,0.707l-0,12.013c-0,0.265 -0.106,0.519 -0.294,0.706c-0.188,0.188 -0.443,0.294 -0.709,0.294l-13.995,-0c-0.266,-0 -0.521,-0.106 -0.709,-0.294c-0.188,-0.187 -0.293,-0.441 -0.293,-0.706l-0,-12.013c-0,-0.265 0.105,-0.519 0.293,-0.707c0.188,-0.188 0.443,-0.293 0.709,-0.293l0.002,-0c0.795,-0 1.557,-0.317 2.117,-0.88c0.56,-0.564 0.873,-1.327 0.869,-2.122l-0.005,-0.985c0,-0 8.011,-0 8.011,-0c-0,-0 0.002,0.995 0.002,0.995c0.003,1.653 1.345,2.992 2.998,2.992Zm-1.014,-8.986l0,1.974c0,0.265 -0.105,0.519 -0.293,0.707c-0.187,0.187 -0.441,0.293 -0.707,0.293c0,-0 -10,-0 -10,-0c-0.265,-0 -0.519,-0.106 -0.707,-0.293c-0.187,-0.188 -0.293,-0.442 -0.293,-0.707l0,-1.974c0,-0.266 0.106,-0.52 0.293,-0.707c0.188,-0.188 0.442,-0.293 0.707,-0.293c0,-0 10,-0 10,-0c0.266,-0 0.52,0.105 0.707,0.293c0.188,0.187 0.293,0.441 0.293,0.707Z\"/><path d=\"M14.982,17.98l-2.012,-0c-0.552,-0 -1,0.448 -1,1c0,0.552 0.448,1 1,1l2.012,-0l-0,2.011c-0,0.552 0.448,1 1,1c0.552,0 1,-0.448 1,-1l-0,-2.011l2.011,-0c0.552,-0 1,-0.448 1,-1c0,-0.552 -0.448,-1 -1,-1l-2.011,-0l-0,-2.012c-0,-0.552 -0.448,-1 -1,-1c-0.552,0 -1,0.448 -1,1l-0,2.012Z\"/></svg>";
+const ic=k=>matched[k]||'<svg aria-hidden="true" viewBox="0 0 24 24">'+(paths[k]?'<path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="'+paths[k]+'"/>':'<use href="#savely-simple-review-'+k+'"/>')+'</svg>';
+const status='<div class="between status">10:30<svg viewBox="0 0 66 16"><path d="M1 14V10h3v4zm5 0V7h3v7zm5 0V4h3v10zm5 0V1h3v13zM23 5q10-9 20 0l-2 2q-8-7-16 0zm4 4q6-6 12 0l-2 2q-4-4-8 0zm4 4q2-2 4 0l-2 2Z"/><rect x="47" y="3" width="16" height="11" rx="3"/><path d="M64 6h2v5h-2z"/></svg></div>';
+
+Object.assign(paths,{
+cal:'M6 4h12q3 0 3 3v11q0 3-3 3H6q-3 0-3-3V7q0-3 3-3ZM7 2v4m10-4v4M3 9h18M9 15l2 2 4-4',
+bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4Zm6 3q2 3 4 0M12 2v1',
+right:'M9 6l6 6-6 6',left:'M15 6l-6 6 6 6',tick:'M4 12l5 5L20 6',
+wifi:'M2 8Q12 0 22 8M5 12q7-6 14 0M8.5 16q3.5-3 7 0M11.8 20h.4',
+bolt:'M14 2 4 14h7l-1 8 10-12h-7Z',
+water:'M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13ZM9 15q0 2 2 3',
+
+
+screen:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Zm6 4 5 3-5 3Z',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2'
+});
+const nav='<div class="segment">'+['Wallet','Goal','Dues','Insights','Settings'].map((x,i)=>'<div>'+ic(['wallet','goal','cal','insights','gear'][i])+x+'</div>').join('')+'</div>';
+const money=v=>'₱'+Number(v).toLocaleString('en-PH',{maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(v)?0:2});
+const btn=(a,t,c='',label='')=>'<button type="button" data-go="'+a+'" class="'+c+'" '+(label?'aria-label="'+label+'"':'')+'>'+t+'</button>';
+const icon=(a,k,label)=>btn(a,ic(k),'iconBtn',label);
+const between=(a,b,c='')=>'<div class="between '+c+'">'+a+b+'</div>';
+const panel=(s,c='')=>'<div class="panel '+c+'">'+s+'</div>';
+const rows=s=>panel(s,'rows');
+const line=(a,b)=>between('<span>'+a+'</span>','<span>'+b+'</span>','line');
+const note=s=>'<div class="note">'+s+'</div>';
+const desc=(a,b,c='')=>'<span class="desc"><span class="strong">'+a+'</span><span class="mini '+c+'">'+b+'</span></span>';
+const tile=k=>'<span class="tile">'+ic(k)+'</span>';
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const months='January February March April May June July August September October November December'.split(' ');
+const dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const data=[
+ {name:'Water',icon:'water',day:15,value:480,paid:true},
+ {name:'Electricity',icon:'bolt',day:20,value:2150},
+ {name:'Streaming',icon:'screen',day:22,value:249},
+ {name:'Internet',icon:'wifi',day:23,value:1699},
+ {name:'New phone',icon:'mobile',day:23,value:2500,n:12,count:4},
+ {name:'Laptop',icon:'laptop',day:28,value:3200,n:6,count:2}
+];
+const rules=['3 days before','1 day before','On the due date'];
+const dates=o=>new Date(2026,11+o.offset,1);
+const month=o=>months[dates(o).getMonth()];
+const stamp=o=>month(o)+' '+dates(o).getFullYear();
+const short=o=>month(o).slice(0,3);
+const state=d=>d.paid?'paid':d.day<22?'late':'due';
+function timing(d){
+ return d.paid?'Paid':d.day<22?'Overdue':d.day===22?'Due today':d.day===23?'Tomorrow':'Due Dec '+d.day;
+}
+const tone=d=>d.paid?'good':d.day<22?'bad':d.day<=25?'warn':'';
+function entry(d,o){
+ const sub=d.n?'Payment '+(d.count+(d.paid?0:1))+' of '+d.n:'Bill';
+ return btn('item'+o.items.indexOf(d),tile(d.n?'plan':'bill')+desc(esc(d.name),(d.day<=23?'Dec '+d.day+' · ':'')+timing(d),tone(d))+'<span style="text-align:right"><span class="strong">'+money(d.value)+'</span><span class="mini" style="display:block">'+sub+'</span></span>','row');
+}
+const filters=o=>'<div class="seg">'+['All','Bills','Installments'].map((t,i)=>btn('filter'+i,t,i===o.filter?'chosen':'')).join('')+'</div>';
+function visible(o){
+ return o.offset?[]:o.items.filter(d=>!o.filter||(o.filter===2?!!d.n:!d.n)).sort((a,b)=>Number(!!a.paid)-Number(!!b.paid)||a.day-b.day);
+}
+function calendar(o,items){
+ const date=dates(o),last=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();
+ let grid=dow.map(x=>'<span class="dow">'+x+'</span>').join('')+'<i></i>'.repeat(date.getDay());
+ for(let i=1;i<=last;i++){
+ const found=items.filter(d=>d.day===i);
+ const dots=found.slice(0,3).map(d=>'<i class="'+state(d)+'"></i>').join('');
+ grid+=btn('day'+i,'<span>'+i+'</span><div class="marks">'+dots+'</div>',(o.day===i?'picked ':'')+(!o.offset&&i===22?'today':''),month(o)+' '+i+', '+found.length+' due items');
+ }
+ return panel(between(icon('prev','left','Previous month'),'<span>'+stamp(o)+'</span>'+icon('next','right','Next month'),'month')+'<div class="grid">'+grid+'</div>','calendar');
+}
+const head=(name,back='home',last='')=>between(icon(back,'prev','Back'),'<span class="detailTitle">'+name+'</span>'+(last||'<span style="width:44px"></span>'),'top');
+const feed=s=>'<div class="feed">'+s+'</div>'+nav;
+
+Object.assign(paths,{chain:'M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l1.5-1.5',food:'M4 3v6q3 4 6 0V3M7 3v18M19 21V3q-6 4-5 11h5',car2:'M4 11l2-6h12l2 6M3 11h18v7H3ZM6 15h1m10 0h1M5 18v2m14-2v2',med:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z'});
+const cash=n=>money(n)+'.00';
+const lead=s=>'<div class="subheading">'+s+'</div>';
+const go=(a,t)=>btn(a,t,'cta wide');
+const alt=(a,t,red=false)=>btn(a,t,'alt'+(red?' danger':''));
+const link=(a,t)=>btn(a,t,'link');
+const action=(a,t,v='')=>btn(a,'<span>'+t+'</span><span class="flex">'+v+ic('right')+'</span>','actionline');
+const tick=t=>'<div class="footnote">'+ic('tick')+'<span>'+t+'</span></div>';
+const group=(k,t,x,a,v='')=>btn(a,tile(k)+desc(t,x)+'<span class="strong">'+v+'</span>'+ic('right'),'row');
+const stub=(t,back='before')=>head(t,back);
+const flowNav=s=>'<div class="wallet">'+s+'</div>';
+const summary=(v,label='Payment')=>rows(line(label,money(v))+line('Paid on','Dec 22, 2026'));
+function over(base,body){return '<div inert>'+base+'</div><div class="shade"></div><div class="sheet">'+body+'</div>'}
+function form(base,title,back,body,next,end='Save'){
+ return over(base,between(btn(back,'Cancel','backtxt'),'<b>'+title+'</b>'+(next?btn(next,end,'save'):'<span></span>'),'shhead')+body);
+}
+function dialog(base,k,title,text,body,yes,cta,no='before',cancel='Cancel',extra=''){
+ return over(base,'<div class="mark">'+ic(k)+'</div><div class="boxTitle">'+title+'</div><div class="intro">'+text+'</div>'+body+go(yes,cta)+extra+alt(no,cancel));
+}
+const views={},pairs=[],dateActions={};
+const pad='<div class="pad">'+[1,2,3,4,5,6,7,8,9,'.',0,ic('erase')].map(n=>'<div>'+n+'</div>').join('')+'</div>';
+const hint=(title,body,actions='',symbol='chain')=>'<div class="hintbox"><b>'+ic(symbol)+title+'</b>'+body+(actions?'<div class="between">'+actions+'</div>':'')+'</div>';
+for(const p of [false,true]){
+ const k=p?'plan':'bill',name=p?'New phone':'Internet',cat=p?'Installments':'Bills',type=p?'Installment':'Bill',v=p?2500:1699,amt=money(v),bal=money(14800-v),prefix=p?'i':'b',id=s=>prefix+s;
+ const add=(s,label,fn)=>views[id(s)]=[type+' · '+label,fn];
+ const spec=p?'Monthly payment':'Monthly bill',other=p?'Tablet':'Home Wi-Fi';
+ const item=(a,b,c=amt)=>panel(tile(k)+desc(a,b)+'<strong>'+c+'</strong>','review');
+ const hero=(paid=false,standalone=false)=>'<div class="result compact"><div class="mark">'+ic(k)+'</div><div class="strong">'+name+'</div><div class="figure">'+amt+'</div><span class="tag '+(paid?'done':'')+'">'+(paid?'Paid':standalone?'Scheduled':'Due tomorrow')+'</span></div>';
+ const progress=()=>'';
+ function wallet(mode='start'){
+  const paid=mode!=='start',solo=['invite','solo','future','separate'].includes(mode),total=paid?v:0;
+  const top='<div class="period flex" style="height:60px;justify-content:center;gap:28px;font-size:20px;font-weight:600">'+ic('left')+'December 2026'+ic('right')+'</div>';
+  const moneyCard=panel('<div class="small flex">Available balance '+ic('hide')+'</div>'+between('<span class="balance">'+money(14800-total)+'<small>.00</small></span>',btn(id(paid?'repeat':'entry'),ic('plus')+'Add','pill'))+'<div class="green small" style="margin-top:8px">Carried over　<strong>+₱7,400.00</strong></div>');
+  const sums='<div class="sums">'+['Savings','Expenses'].map((t,i)=>panel(t+'<div style="font-size:13px">This month</div><b>'+cash(i?1600+total:1000)+'</b>')).join('')+'</div>';
+  const nudge=mode==='invite'?hint(p?'More payments left?':'Remind me next month?',p?'This payment is in Dues. Add a schedule for the remaining installments.':'Internet is paid. Set a reminder for the next bill.',link(id('next'),'Set reminder')+link(id('solo'),'Not now'),'bell'):mode==='separate'?hint('Saved separately','The scheduled '+name+' payment is still unpaid.',link(id('prior'),'Review payment')):mode==='future'?tick('Next reminder set for January 20.'):'';
+  const row=(icon,label,when,value,to)=>btn(to,tile(icon)+desc(label,when)+'<span class="strong exp">−'+cash(value)+'</span>','row');
+  const recent=(paid?row(k,name,'Today · '+(p&&!solo?'This month':cat),v,id(solo?'single':mode==='fromDues'?'receiptD':'receipt')):'')+row('food','Food','Today',100,'')+row('car2','Transport','Dec 16',300,'');
+  return flowNav(top+feed(moneyCard+sums+nudge+between('Recent expenses','<span class="small">See all</span>','head')+rows(recent)));
+ }
+ let chosenDay=23,offset=0,back='entry',savedDay=23,savedOffset=0;
+ const displayDay=(day,off)=>month({offset:off}).slice(0,3)+' '+day+', '+dates({offset:off}).getFullYear();
+ const entry=(repeat=false,chosen=false,unmatched=false)=>{
+  const value=chosen?displayDay(savedDay,savedOffset):'<span class="subtle">Optional</span>';
+  const guide=unmatched?'No matching due. This payment will appear in Dues as paid.':chosen?'Savely checks for a matching payment before saving.':p?'Add the due date to help match this installment.':'Add the due date to help match this bill.';
+  return form(wallet(repeat?'paid':'start'),'New entry',id(repeat?'wallet':'start'),'<div class="seg"><button class="chosen">Expense</button><button>Savings</button><button>Monthly budget</button></div><div class="entryValue">'+amt+'</div><div class="panel flex chips">'+['bill','plan','food','car2','med'].map(x=>'<span class="tile '+(x===k?'picked':'')+'">'+ic(x)+'</span>').join('')+'</div>'+rows(line('Label',name)+line('Paid on','Dec 22, 2026')+btn(id('choose'),'<span>Due date</span><span>'+value+'</span>','actionline'))+'<div class="entryhint">'+guide+'</div>'+pad,id(repeat?'duplicate':unmatched?'invite':'match'));
+ };
+ function datePicker(){
+  const o={offset,day:chosenDay},grid=calendar(o,offset===0&&!['unmatched','withDate','repeat'].includes(back)?[{day:23,paid:false}]:[]).replaceAll('data-go="','data-go="'+prefix+'date-');
+  const info=chosenDay===23&&!offset&&!['unmatched','withDate','repeat'].includes(back)?item(name,spec+' · Due Dec 23'):note('Your payment date stays December 22.');
+  return form(wallet(),'Due date',id('date-cancel'),grid+info+alt(id('date-clear'),'No due date'),id('date-done'),'Done');
+ }
+ dateActions[prefix]=(key,from)=>{
+  if(key==='choose'){
+   back=from.slice(1);
+   chosenDay=['chosen','withDate'].includes(back)?savedDay:23;
+   offset=['chosen','withDate'].includes(back)?savedOffset:0;
+  }else if(key==='date-cancel')return id(back);
+  else if(key==='date-clear')return id(back==='chosen'?'entry':back==='withDate'?'unmatched':back);
+  else if(key==='date-done'){
+   savedDay=chosenDay;savedOffset=offset;
+   return id(back==='repeat'?'repeat':['unmatched','withDate'].includes(back)||offset!==0||chosenDay!==23?'withDate':'chosen');
+  }else if(key.startsWith('date-day'))chosenDay=Number(key.slice(8));
+  else if(key==='date-prev'||key==='date-next'){
+   offset+=key==='date-prev'?-1:1;
+   chosenDay=Math.min(chosenDay,new Date(2026,12+offset,0).getDate());
+  }
+  return id('choose');
+ };
+ dateActions[prefix+'reset']=()=>{chosenDay=savedDay=23;offset=savedOffset=0;back='entry'};
+ function cal(paid=false,solo=false){
+  const d={...data[p?4:3],paid,day:solo?22:23,count:paid?1:0},o={day:d.day,offset:0,filter:0,items:[d]};
+  return between('<span class="title">Dues</span>','<div class="flex">'+ic('bell')+btn(id('new'),'<span class="round">'+ic('plus')+'</span>','iconBtn','Add due')+'</div>','top')+feed(filters(o)+calendar(o,[d])+between(solo?'Tue, December 22':'Wed, December 23','<span class="mini">'+(paid?'Paid':amt+' due')+'</span>','head')+rows(group(k,name,solo?'Paid · From Wallet':paid?'Paid Dec 22 · '+(p?'This month':'Bill'):spec,id(solo?'single':paid?'paid':'unpaid'),amt)));
+ }
+ const unpaid=(existing=false)=>stub(type,id('cal'))+feed(panel(hero()+line('Due date','Dec 23, 2026')+line('Repeat','Every month')+line('Remind me','3 days and 1 day before'))+
+ (existing?hint('Possible Wallet match',name+' · '+amt+' · Dec 22. Is this the same payment?',link(id('prior'),'Review match')+link(id('find'),'Choose another')):hint('Not yet in Wallet','Mark this as paid to record one Wallet expense.',link(id('find'),'Link existing expense')))+go(id(existing?'prior':'confirm'),'Mark as paid')+'<div style="height:12px"></div>'+progress(false));
+ function paid(origin='wallet'){
+  const solo=origin==='single',direct=origin==='dues';
+  return stub(type,id(solo?'singleCal':'paidCal'))+feed(panel(hero(true)+line('Paid on','Dec 22, 2026')+(solo?line('Schedule','None'):line('Due date','Dec 23, 2026'))+action(id(direct?'walletD':solo?'solo':'wallet'),'Wallet expense','View'))+(solo?hint('Recorded from Wallet','No future payments have been scheduled.',link(id('next'),'Set reminder'),'bell'):progress(true)+rows(line('Next due','Jan 23, 2027'))+tick('Paid for this month')+btn(id(direct?'undo':'unlink'),direct?'Undo payment':'Unlink expense','link wide')));
+ }
+ const receipt=direct=>flowNav(stub('Expense',id(direct?'walletD':'wallet'))+feed(panel('<div class="center">'+tile(k)+'<b>'+name+'</b><div class="figure exp">−'+cash(v)+'</div><span class="small">December 22, 2026</span></div>'+line('Category',cat)+line('Recorded from',direct?'Dues':'Wallet')+action(id(direct?'paidD':'paid'),spec,'View in Dues'))+tick('Linked to the December 23 payment.')+rows(action(id('edit'),'Edit expense')+action(id(direct?'undo':'unlink'),direct?'Undo payment':'Unlink expense'))));
+ const review=(base,title,text,body,target,label,back,extra='')=>dialog(base,k,title,text,body,id(target),label,id(back),'Cancel',extra);
+ add('start','Wallet',()=>wallet());
+ add('entry','New expense',()=>entry());
+ add('choose','Select due date',datePicker);
+ add('chosen','Paid early',()=>entry(false,true));
+ add('withDate','No matching due',()=>entry(false,true,true));
+ add('match','Possible match',()=>review(wallet(),'Is this the same payment?','Your Wallet entry matches a scheduled '+(p?'installment.':'bill.'),item(name,spec+' · Dec 23')+hint('One expense in Wallet','Saving also marks this payment as paid and stops its reminders.'),'wallet','Save and mark paid','entry',btn(id('separate'),'Save separately','link wide')));
+ add('separate','Keep separate',()=>review(wallet(),'Save as a different payment?','The scheduled payment will stay unpaid and reminders will continue.',item(name,'New Wallet expense')+note('This expense will appear separately in Dues as paid.'),'separated','Save separately','entry'));
+ add('separated','Saved separately',()=>wallet('separate'));
+ add('wallet','Saved in Wallet',()=>wallet('paid'));
+ add('paidCal','Paid in Dues',()=>cal(true));
+ add('paid','Linked payment',()=>paid());
+ add('receipt','Wallet expense',()=>receipt(false));
+ add('unmatched','No matching due',()=>entry(false,false,true));
+ add('invite','Optional reminder',()=>wallet('invite'));
+ add('solo','Reminder dismissed',()=>wallet('solo'));
+ add('singleCal','Paid from Wallet',()=>cal(true,true));
+ add('single','No schedule',()=>paid('single'));
+ add('next','Next reminder',()=>form(wallet('solo'),'Set reminder',id('invite'),item(name,'Next payment')+rows(line('Next due','Jan 23, 2027')+line(p?'Remaining payments':'Repeat',p?'11 monthly':'Every month'))+rows(line('Remind me','3 days and 1 day before'))+note(p?'Example schedule for the remaining 11 payments. The payment you recorded stays paid.':'Only future bills will have reminders.'),id('future')));
+ add('future','Reminder saved',()=>wallet('future'));
+ add('new','Add in Dues',()=>form(cal(),'New '+(p?'installment':'bill'),id('cal'),'<div class="center"><div class="heroIcon">'+ic(k)+'</div><span class="small">'+(p?'Monthly payment':'Bill amount')+'</span><div class="figure">'+amt+'</div></div>'+rows(line('Name',name)+line(p?'First due date':'Due date','Dec 23, 2026')+line(p?'Payments':'Repeat',p?'12 monthly':'Every month'))+(p?note('12 payments · ₱30,000 total'):'')+rows(line('Remind me','3 days and 1 day before'))+note('Your Wallet balance changes only when you record a payment.'),id('cal')));
+ add('cal','Scheduled',()=>cal());
+ add('unpaid','Not yet in Wallet',()=>unpaid());
+ add('confirm','Confirm payment',()=>review(unpaid(),'Mark '+name+' as paid?',amt+' · '+spec,rows(line('Paid on','Dec 22, 2026')+line('Available now','₱14,800')+line('After payment','<b>'+bal+'</b>'))+note('Savely records one expense. No money is transferred.'),'paidD','Mark as paid','unpaid',btn(id('find'),'Already recorded in Wallet?','link wide')));
+ add('paidD','Marked as paid',()=>paid('dues'));
+ add('walletD','Added to Wallet',()=>wallet('fromDues'));
+ add('receiptD','Created by Dues',()=>receipt(true));
+ add('existing','Possible Wallet match',()=>unpaid(true));
+ add('find','Select an expense',()=>form(unpaid(),'Wallet expenses',id('unpaid'),lead('Unlinked expenses')+rows(group(k,name,'Dec 22',id('prior'),amt)+group(k,other,'Dec 20',id('other'),amt)+group(k,name,'Dec 18',id('amount'),money(v-100)))+note('Expenses linked to another payment are excluded.')+alt(id('none'),'None of these match')));
+ add('amount','Different amount',()=>review(unpaid(),'Check the amount','This Wallet expense is ₱100 below the scheduled payment.',rows(line('Due Dec 23',amt)+line('Recorded Dec 18',money(v-100)))+hint('Payment still open','Check the receipt before marking this as fully paid. No new expense has been added.'),'find','Choose another expense','unpaid'));
+ add('prior','Review existing expense',()=>review(unpaid(true),'Link this expense?',spec+' · Due Dec 23',item(name,'Wallet · Dec 22')+hint('Balance stays at '+bal,'Wallet already counted this expense. Only the Dues status will change.'),'paid','Link and mark paid','existing',btn(id('find'),'Choose another expense','link wide')));
+ add('other','Different label',()=>review(unpaid(),'Is this the right expense?','The labels differ. Check both records before linking.',item(other,'Wallet · Dec 20')+item(name,'Dues · Dec 23')+note('Your balance will stay the same.'),'otherPaid','Link and mark paid','find'));
+ add('otherPaid','Linked by user',()=>paid().replace('Dec 22, 2026','Dec 20, 2026').replace('Wallet expense',other).replace('data-go="bwallet"','data-go="botherReceipt"').replace('data-go="iwallet"','data-go="iotherReceipt"'));
+ add('otherReceipt','Original expense',()=>receipt(false).replace(name,other).replace('December 22','December 20').replace('data-go="'+id('paid')+'"','data-go="'+id('otherPaid')+'"'));
+ add('none','No expense selected',()=>review(unpaid(),'Record a new expense?','Only continue if you haven’t recorded this payment in Wallet.',item(name,spec)+note('This will deduct '+amt+' from your current balance.'),'paidD','Record and mark paid','find'));
+ add('repeat','Repeated entry',()=>entry(true));
+ add('duplicate','Already paid',()=>review(wallet('paid'),'Already paid on Dec 22','This scheduled payment already has a Wallet expense.',item(name,spec)+hint('No new deduction','Open the original expense to check or correct it.'),'receipt','View expense','wallet',btn(id('distinct'),'This is a different payment','link wide')));
+ add('distinct','Separate payment',()=>review(wallet('paid'),'Record another '+amt+'?','Only continue for a different payment. The original stays linked.',rows(line('Available now',bal)+line('After second expense',money(14800-2*v))),'two','Save as separate expense','wallet'));
+ add('two','Two distinct payments',()=>flowNav(stub('Expenses',id('twoCal'))+feed(panel(line('Available balance',cash(14800-2*v)))+rows(group(k,name,'Dec 22 · Linked',id('twoCal'),'−'+amt)+group(k,name,'Dec 22 · Separate',id('twoCal'),'−'+amt))+note('Only the linked payment counts toward the schedule.'))));
+ add('twoCal','Separate records',()=>stub('Paid in December',id('two'))+feed(rows(line(spec,amt)+line('Separate payment',amt))+action(id('two'),'Wallet expenses','View')));
+ add('edit','Correct the date',()=>form(wallet('paid'),'Edit expense',id('receipt'),item(name,spec)+rows(line('Amount',amt)+line('Paid on','Dec 21, 2026'))+hint('Linked payment','The paid date will update in both tabs. The due date stays December 23.'),id('corrected')));
+ add('corrected','Updated date',()=>paid().replace('Dec 22, 2026','Dec 21, 2026').replace('data-go="'+id('wallet')+'"','data-go="'+id('correctReceipt')+'"'));
+ add('correctReceipt','Updated expense',()=>receipt(false).replace('December 22','December 21').replace('data-go="'+id('paid')+'"','data-go="'+id('corrected')+'"'));
+ add('unlink','Keep Wallet expense',()=>review(paid(),'Unlink this expense?','The payment will be unpaid in Dues. Your original Wallet expense stays.',rows(line('Balance stays at',bal))+note('Any remaining reminders will resume.'),'existing','Unlink and keep expense','paid'));
+ add('undo','Restore balance',()=>review(paid('dues'),'Undo this payment?','The payment will be unpaid again. The expense created by Dues will be removed.',rows(line('Expense removed',amt)+line('Balance after undo','₱14,800'))+note(p?'Progress returns to 0 of 12.':'Any remaining reminders will resume.'),'unpaid','Undo payment','paidD'));
+ add('error','Save interrupted',()=>review(unpaid(),'Payment couldn’t be saved','The payment is still unpaid. Your balance hasn’t changed.',item(name,spec)+note('Savely checks for an existing expense before retrying.'),'confirm','Try again','unpaid'));
+}
+for(const prefix of ['b','i']){
+ for(const [days,date] of [[0,28],[1,27],[5,23]]){
+  const title=days===0?'Due today':days===1?'Overdue · 1 day':'Overdue · 5 days';
+  const nudge=days===0?'Payment is due today.':days===1?'This payment was due yesterday.':'This payment was due 5 days ago.';
+  const timing='<div class="timing '+(days?'late':'')+'">'+ic(days?'clock':'cal')+'<div><b>'+title+'</b><span>'+nudge+'</span></div></div>';
+  const original=views[prefix+'unpaid'][1];
+  views[prefix+'timing'+days]=[(prefix==='b'?'Bill':'Installment')+' · '+title,()=>original().replace('Due tomorrow',title).replaceAll('Dec 23, 2026','Dec '+date+', 2026').replace('<div class="feed">','<div class="feed"><div class="quiet">Today · December 28, 2026</div>').replace('<div class="between line"><span>Remind me</span>', '</div>'+timing+'<div class="panel rows"><div class="between line"><span>Remind me</span>')];
+  const originalEntry=views[prefix+'chosen'][1];
+  const paidText=days===0?'Paid on the due date.':'Paid '+days+' '+(days===1?'day':'days')+' after the due date.';
+  views[prefix+'logged'+days]=[(prefix==='b'?'Bill':'Installment')+' · '+(days?'Paid '+days+' '+(days===1?'day':'days')+' late':'Paid today'),()=>originalEntry().replaceAll('Dec 22, 2026','Dec 28, 2026').replaceAll('Dec 23, 2026','Dec '+date+', 2026').replace(/<div class="entryhint">.*?<\/div>/,'<div class="timing">'+ic('clock')+'<div><b>'+paidText+'</b></div></div>')];
+ }
+}
+for(const prefix of ['b','i'])for(const days of [1,5]){
+ const key=prefix+'logged'+days,original=views[key][1];
+ views[key][1]=()=>original().replace('<div class="timing">','<div class="timing late">');
+}
+const timingSections=[
+ ['Dues · Unpaid · Today is December 28',[['Due today · December 28','timing0'],['1 day overdue · December 27','timing1'],['5 days overdue · December 23','timing5']]],
+ ['Wallet · Recording a payment on December 28',[['Paid on the due date','logged0'],['Paid 1 day after due date','logged1'],['Paid 5 days after due date','logged5']]]
+];
+const oldSections=[
+ ['Wallet → Dues',[['Optional due date','entry'],['Choose a due date','choose'],['Paid date and due date','chosen'],['Review a suggested match','match'],['Keep separate','separate'],['One Wallet deduction','wallet'],['Paid on the calendar','paidCal'],['Linked payment details','paid']]],
+ ['Wallet · No match',[['No matching schedule','unmatched'],['Offer a reminder','invite'],['Set the next reminder','next'],['One-time payment in Dues','singleCal'],['No reminder selected','single']]],
+ ['Dues → Wallet',[['Schedule a payment','new'],['Check the calendar','cal'],['Not yet in Wallet','unpaid'],['Confirm one deduction','confirm'],['Paid and linked','paidD'],['Wallet after payment','walletD'],['View the expense','receiptD']]],
+ ['Dues · Already recorded',[['Suggest a Wallet match','existing'],['Choose an existing expense','find'],['Link without deducting','prior'],['Check different labels','other'],['Check different amounts','amount'],['No match in Wallet','none']]],
+ ['Duplicate prevention',[['Already paid','duplicate'],['Confirm a distinct payment','distinct'],['Correct a linked entry','edit'],['Keep the original expense','unlink'],['Undo a Dues payment','undo'],['Retry a failed save','error']]],
+ ['Wallet · Additional views',[['Starting balance','start'],['Separate expense saved','separated'],['Linked Wallet expense','receipt'],['Date without a match','withDate'],['Reminder dismissed','solo'],['Reminder saved','future']]],
+ ['Payment details · Additional views',[['Link confirmed','otherPaid'],['Original expense','otherReceipt'],['Repeat entry','repeat'],['Two distinct expenses','two'],['Separate records in Dues','twoCal'],['Corrected payment','corrected'],['Corrected Wallet expense','correctReceipt']]]
+];
+for(const p of [false,true]){
+ const q=p?'i':'b',name=p?'New phone':'Internet',amt=money(p?2500:1699),kind=p?'plan':'bill',id=k=>q+k,put=(key,label,fn)=>views[id(key)]=[(p?'Installment':'Bill')+' · '+label,fn];
+ const basePaid=views[id('paid')][1],basePrior=views[id('prior')][1],baseMatch=views[id('match')][1],baseEntry=views[id('chosen')][1];
+ const mini=(date,extra='')=>panel('<div class="review">'+tile(kind)+desc(name,'Wallet · '+date+extra)+'<b>'+amt+'</b></div>');
+ const detail=wrong=>basePaid().replace('Wallet expense','Payment').replace('>View</span>','>View payment</span>').replace('data-go="'+id('wallet')+'"','data-go="'+id(wrong?'paymentWrong':'payment')+'"').replace('data-go="'+id('unlink')+'"','data-go="'+id(wrong?'menuWrong':'menu')+'"').replace('Unlink expense','Edit payment').replaceAll('Dec 22, 2026',wrong?'Dec 20, 2026':'Dec 22, 2026');
+ put('simpleEntry','Record a payment',()=>baseEntry().replace('data-go="'+id('wallet')+'"','data-go="'+id('simpleMatch')+'"').replace('data-go="'+id('match')+'"','data-go="'+id('simpleMatch')+'"'));
+ put('simpleMatch','Confirm once',()=>baseMatch().replace('Is this the same payment?','Is this your '+name+' payment for December?').replace('One expense in Wallet','Also updates Dues').replace('data-go="'+id('wallet')+'"','data-go="'+id('simplePaid')+'"'));
+ put('simplePrior','Already recorded?',()=>basePrior().replace('Link this expense?','Already recorded this payment?').replace('Link and mark paid','Use this payment').replace('data-go="'+id('paid')+'"','data-go="'+id('simplePaid')+'"').replace('Choose another expense','Record a new payment').replace('data-go="'+id('find')+'"','data-go="'+id('confirm')+'"'));
+ put('simplePaid','Paid this month',()=>detail(false));
+ put('wrongPaid','Wrong payment selected',()=>detail(true));
+ function payment(wrong){
+  return stub('Payment',id(wrong?'wrongPaid':'simplePaid'))+feed(mini(wrong?'Dec 20, 2026':'Dec 22, 2026')+rows(line('Due date','Dec 23, 2026')+line('Month','December 2026')+action(id(wrong?'menuWrong':'menu'),'Edit payment'))+tick('Paid for this month'));
+ }
+ put('payment','View payment',()=>payment(false));
+ put('paymentWrong','Review the payment',()=>payment(true));
+ function menu(wrong){
+  return form(detail(wrong),'Edit payment',id(wrong?'wrongPaid':'simplePaid'),rows(group('clock','Correct payment details','Update the amount or date',id('edit'))+group('chain','Change payment','Choose the correct Wallet payment',id('replacement')))+note('Use Change payment if you selected the wrong expense.'));
+ }
+ put('menu','Correction options',()=>menu(false));
+ put('menuWrong','Correction options',()=>menu(true));
+ put('replacement','Choose the right payment',()=>form(detail(true),'Change payment',id('menuWrong'),lead('Current payment')+mini('Dec 20, 2026',' · Selected')+lead('Other payments')+rows(group(kind,name,'Dec 22, 2026',id('replaceConfirm'),amt))+note('Only payments available for this bill or installment are shown.')+alt(id('missing'),'I haven’t recorded it yet')));
+ put('replaceConfirm','Review the change',()=>dialog(detail(true),'chain','Use the December 22 payment?',name+' · '+amt,rows(line('Current payment','Dec 20, 2026')+line('Correct payment','Dec 22, 2026'))+hint('Your balance stays the same','Both Wallet expenses stay in your history. Only the December 22 payment will mark this due as paid.'),id('replaced'),'Use this payment',id('replacement'),'Cancel'));
+ put('replaced','Payment corrected',()=>detail(false).replace('Paid for this month','Paid for this month · Updated'));
+ put('missing','Payment not recorded',()=>dialog(detail(true),'clock','Record the correct payment?',name+' · '+amt,note('The original Wallet expense will stay. This due will reopen so you can record the correct payment.')+hint('Review before continuing','Recording another payment will add an expense and reduce your balance.'),id('reopened'),'Continue',id('replacement'),'Cancel'));
+ put('reopened','Ready to record',()=>views[id('unpaid')][1]().replace('Not yet in Wallet','Ready to record').replace('Mark this as paid to record one Wallet expense.','The previous expense stays in Wallet. Record this payment only if you’ve made it.'));
+}
+const sections=[
+ ['Draft · Everyday payments',[['Record in Wallet','simpleEntry'],['Confirm the suggested payment','simpleMatch'],['Already recorded in Wallet','simplePrior'],['Paid for this month','simplePaid'],['View the payment','payment']]],
+ ['Draft · Correct a wrong payment',[['Review the wrong payment','wrongPaid'],['Open correction options','menuWrong'],['Choose the correct payment','replacement'],['Confirm the correction','replaceConfirm'],['Updated payment','replaced'],['Correct payment not recorded','missing'],['Return to the unpaid payment','reopened']]]
+];
+for(const [section,steps] of sections)for(const [title,key] of steps)pairs.push([title,'b'+key,'i'+key]);
+let num=0;
+picker.innerHTML=sections.map(([section,steps])=>'<optgroup label="'+section+'">'+steps.map(([t])=>'<option>'+String(++num).padStart(2,'0')+' · '+t+'</option>').join('')+'</optgroup>').join('');
+const prevStep=host.querySelector('#backStep'),nextStep=host.querySelector('#nextStep');
+prevStep.onclick=()=>{picker.selectedIndex--;picker.onchange()};
+nextStep.onclick=()=>{picker.selectedIndex++;picker.onchange()};
+let current=[];
+function scale(){stage.querySelectorAll('.window').forEach(w=>w.style.setProperty('--scale',w.clientWidth/390))}
+function draw(){
+ host.querySelector('#all-chapter').textContent=sections.find(([,steps])=>steps.some(([,s])=>'b'+s===pairs[picker.selectedIndex][1]))[0];
+ prevStep.disabled=picker.selectedIndex===0;nextStep.disabled=picker.selectedIndex===pairs.length-1;
+ stage.classList.toggle('dark',dark.checked);
+ stage.innerHTML=current.map((key,i)=>'<figure><figcaption>'+views[key][0]+'</figcaption><div class="window"><div class="phone" data-side="'+i+'">'+status+views[key][1]()+'</div></div></figure>').join('');
+ scale();
+}
+function reset(){dateActions.breset();dateActions.ireset();current=pairs[picker.selectedIndex].slice(1);draw()}
+stage.onclick=e=>{
+ const b=e.target.closest('button[data-go]');if(!b)return;
+ const i=Number(b.closest('.phone').dataset.side);
+ let k=b.dataset.go;
+ if(/^[bi](choose$|date-)/.test(k))k=dateActions[k[0]](k.slice(1),current[i]);
+ if(!Object.hasOwn(views,k))return;
+ current[i]=k;draw();save();
+};
+function restore(s){const n=s?.privateContent?.pair;picker.selectedIndex=Number.isInteger(n)&&pairs[n]?n:0;dark.checked=s?.modelContent?.dark===true;const saved=s?.privateContent?.screens;if(Array.isArray(saved)&&saved.length===2&&saved.every(x=>Object.hasOwn(views,x))){current=saved;draw()}else reset()}
+function save(){window.openai?.setWidgetState?.({modelContent:{view:picker.value,dark:dark.checked},privateContent:{pair:picker.selectedIndex,screens:current}})?.catch(()=>{})}
+picker.onchange=()=>{reset();save()};dark.onchange=()=>{stage.classList.toggle('dark',dark.checked);save()};
+host.querySelector('#pair-reset').onclick=()=>{reset();save()};
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState)});
+new ResizeObserver(scale).observe(stage);restore(window.openai?.widgetState);
+})();
+</script>
+</div>
+</main></body></html>

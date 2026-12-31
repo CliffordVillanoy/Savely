@@ -1,53 +1,74 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import type { Week } from '../../domain/overview';
-import { weekRange } from '../../domain/overview';
+import { View } from 'react-native';
+import { monthName } from '../../domain/date';
+import { weekRange, type Metric, type Sums, type Week } from '../../domain/overview';
+import { Amount } from '../../ui/amount';
 import { Card } from '../../ui/controls';
-import { Stat } from '../../ui/stat';
 import { Txt } from '../../ui/text';
+import { Touch } from '../../ui/touch';
 import { EyeButton } from '../wallet/eye-button';
 import { useMoney } from '../wallet/use-money';
+import { Observation, styles } from './report';
 import { WeekGraph } from './week-graph';
+import { YearGraph } from './year-graph';
 
-type Props = { month: string; name: string; weeks: Week[] };
+type Props = {
+  month: string;
+  weeks: Week[];
+  series?: (Sums & { month: string })[];
+  picked: number;
+  onPick: (index: number) => void;
+  note?: string;
+};
 
-/** The month's savings and expenses, or those of the week tapped in the graph. */
-export function MonthCard({ month, name, weeks }: Props) {
-  const { money, spoken } = useMoney();
-  const [picked, setPicked] = useState(-1);
-  // Changing the month clears the choice, also when the user comes back to this month.
-  const [shownMonth, setShownMonth] = useState(month);
-  if (shownMonth !== month) {
-    setShownMonth(month);
-    setPicked(-1);
-  }
-
-  const chosen = picked < 0 ? weeks : [weeks[picked]];
-  const sum = (key: 'savings' | 'expenses') => money(chosen.reduce((total, week) => total + week[key], 0));
+export function Activity({ month, weeks, series, picked, onPick, note }: Props) {
+  const { money, spoken, hidden } = useMoney();
+  const [filter, setFilter] = useState<Metric | null>(null);
+  const rows: Sums[] = series ?? weeks;
+  const name = monthName(month).split(' ')[0];
+  const title = picked < 0 ? (series ? 'Whole year' : 'Whole month')
+    : series ? monthName(series[picked].month) : `${name} ${weekRange(weeks[picked])}`;
+  const graph = { picked, filter, onPick: (i: number) => onPick(i === picked ? -1 : i) };
 
   return (
     <Card>
-      <View style={styles.label}>
-        <Txt size={15} line={20} color="label" accessibilityLiveRegion="polite">
-          {picked < 0 ? 'Whole month' : `${name} ${weekRange(weeks[picked])}`}
-        </Txt>
+      <View style={styles.line}>
+        <Txt weight={600} accessibilityLiveRegion="polite">{title}</Txt>
         <EyeButton />
       </View>
-      <View style={styles.pair}>
-        <Stat name="Savings" nameColor="savings" color="savings" text={sum('savings')} spoken={spoken} />
-        <Stat name="Expenses" nameColor="expenses" color="expenses" text={sum('expenses')} spoken={spoken} />
+      <View style={[styles.split, { marginTop: 10 }]}>
+        {(['savings', 'expenses'] as const).map(key => {
+          const value = picked < 0 ? rows.reduce((sum, row) => sum + row[key], 0) : rows[picked][key];
+          const label = key === 'savings' ? 'Savings' : 'Expenses';
+          const color = key === 'savings' ? 'goal' : 'expenses';
+          return (
+            <Touch key={key} role="button" disabled={hidden} aria-selected={filter === key}
+              accessibilityLabel={`${label}, ${spoken ?? money(value)}`}
+              style={{ flex: 1, opacity: filter && filter !== key ? 0.35 : 1 }}
+              onPress={() => setFilter(filter === key ? null : key)}>
+              <Txt size={15} line={20} color={color}>{label}</Txt>
+              <Amount size={24} line={30} color={color} text={money(value)} spoken={spoken} />
+            </Touch>
+          );
+        })}
       </View>
-      <WeekGraph
-        name={name}
-        weeks={weeks}
-        picked={picked}
-        onPick={(week) => setPicked(week === picked ? -1 : week)}
-      />
+      {hidden ? (
+        <Txt color="label" style={[styles.centered, { paddingVertical: 45 }]}>Amounts hidden</Txt>
+      ) : series ? (
+        <>
+          <YearGraph series={series} {...graph} />
+          {note && <Observation>{note}</Observation>}
+        </>
+      ) : (
+        <>
+          <WeekGraph name={name} weeks={weeks} {...graph} />
+          {(picked >= 0 || note) && (
+            <Txt size={14} line={20} color="label" style={{ marginTop: 8 }}>
+              {picked >= 0 ? 'Tap the selected week to see the full month.' : note}
+            </Txt>
+          )}
+        </>
+      )}
     </Card>
   );
 }
-
-const styles = StyleSheet.create({
-  label: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 20 },
-  pair: { flexDirection: 'row', gap: 12, marginTop: 10 },
-});

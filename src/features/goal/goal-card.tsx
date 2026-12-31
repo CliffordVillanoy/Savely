@@ -8,108 +8,102 @@ import { Stat } from '../../ui/stat';
 import { Txt } from '../../ui/text';
 import { Touch } from '../../ui/touch';
 import { SETTLE, useColors } from '../../ui/theme';
+import { GoalTile } from './goal-icon';
 
-type Props = { goal: Goal; onView: () => void; onAdd?: never } | { goal: Goal; onAdd: () => void; onView?: never };
+type Props = {
+  goal: Goal;
+  hidden?: boolean;
+  onView?: () => void;
+  onAdd: () => void;
+  onReschedule: () => void;
+};
 
-/** In the list it shows the goal's name and "View"; on the goal's own screen "Price" and "Add". */
-export function GoalCard({ goal, onView, onAdd }: Props) {
-  const colors = useColors();
-  const saved = savedOf(goal.savings);
-  const { left, percent } = goalProgress(goal.price, saved);
-  const { due, period } = goal;
-  const now = today();
-  if (!left) return <ReachedCard goal={goal} saved={saved} onView={onView} />;
-  const passed = !!due && duePassed(due, now);
-  return (
-    <Card>
-      <View style={styles.line}>
-        <View style={styles.fill}>
-          <Txt weight={600}>{onView ? goal.name : 'Price'}</Txt>
-          <Txt size={26} line={32} weight={700} style={styles.price}>
-            {formatPeso(goal.price)}
-          </Txt>
-        </View>
-        <Txt size={22} line={28} weight={700} color="goal">
-          {percent}%
-        </Txt>
-      </View>
-      <ProgressBar name={goal.name} percent={percent} />
-      <View style={styles.pair}>
-        <Stat name="Saved" text={formatPeso(saved)} color="goal" roll />
-        <Stat name="Left" text={formatPeso(left)} roll />
-      </View>
-      <View style={[styles.rule, { backgroundColor: colors.line }]} />
-      <View style={styles.line}>
-        <View style={styles.fill}>
-          <Txt weight={600} color={passed ? 'red' : 'ink'}>
-            {passed ? 'Target date passed' : due ? `By ${shortDate(due)}` : timeLeft(left, goal.planned, period, now)}
-          </Txt>
-          <Txt size={15} line={20} color="label">
-            {passed
-              ? 'Edit the goal to pick a new one'
-              : `${formatPeso(due ? neededPer(left, due, period, now) : goal.planned)} per ${period}`}
-          </Txt>
-        </View>
-        {onView && <Pill title="View" label={`View ${goal.name}`} onPress={onView} />}
-        {onAdd && <Pill title="Add" label={`Add savings to ${goal.name}`} onPress={onAdd} />}
-      </View>
-    </Card>
-  );
-}
-
-/** A reached goal has a short card. Without `onView` it is on the goal's own screen. */
-function ReachedCard({ goal, saved, onView }: { goal: Goal; saved: number; onView?: () => void }) {
+export function GoalCard({ goal, hidden, onView, onAdd, onReschedule }: Props) {
   const colors = useColors();
   const dark = useColorScheme() === 'dark';
+  const saved = savedOf(goal.savings);
+  const { left, percent } = goalProgress(goal.price, saved);
+  const { due, period, name } = goal;
+  const now = today();
+  const passed = !!due && duePassed(due, now);
+  const money = (amount: number) => hidden ? '₱••••' : formatPeso(amount);
+  const plan = due ? neededPer(left, due, period, now) : goal.planned;
+  const when = due ? shortDate(due) : timeLeft(left, goal.planned, period, now);
+  const savedText = money(saved);
+  const leftText = money(left);
+  const fitText = savedText.length >= leftText.length ? savedText : leftText;
+  const summary = hidden ? 'Amounts hidden' : `${money(saved)} saved of ${money(goal.price)}`;
+  const status = left ? (hidden ? `${percent}%` : `${percent}%, ${leftText} left`) : 'Goal reached';
+
   return (
-    <Card style={styles.reached}>
-      <View style={styles.top}>
-        {onView ? (
-          <Txt weight={600} style={styles.fill}>
-            {goal.name}
-          </Txt>
-        ) : (
-          <Txt size={15} line={20} color="label" style={styles.fill}>
-            Saved
-          </Txt>
+    <Card>
+      {onView && (
+        <Touch role="button" accessibilityLabel={`View ${name}, ${summary}, ${status}`}
+          onPress={onView} style={StyleSheet.absoluteFill} />
+      )}
+      <View pointerEvents="none" aria-hidden={!!onView}>
+        <View style={styles.line}>
+          <GoalTile icon={goal.icon} />
+          <View style={styles.fill}>
+            <Txt weight={600}>{onView ? name : left ? 'Target amount' : 'Saved'}</Txt>
+            {!!left && <Txt size={15} line={20} color="label">{onView ? 'Target ' : ''}{money(goal.price)}</Txt>}
+          </View>
+          {left ? (
+            <Txt weight={600} color="goal">{percent}%</Txt>
+          ) : (
+            <View style={[styles.badge, { backgroundColor: colors.goal + (dark ? '2e' : '1a') }]}>
+              <Txt size={15} line={22} weight={600} color="goal">Goal reached</Txt>
+            </View>
+          )}
+        </View>
+        {!left && (
+          <View style={[styles.line, { marginTop: 14 }]}>
+            <View accessible accessibilityLabel={summary} style={styles.of}>
+              <Txt size={26} line={32} weight={700} numberOfLines={1} adjustsFontSizeToFit style={styles.saved}>
+                {money(saved)}
+              </Txt>
+              <Txt weight={600} color="label" numberOfLines={1} adjustsFontSizeToFit style={styles.saved}>
+                / {money(goal.price)}
+              </Txt>
+            </View>
+            {onView && (
+              <View style={[styles.quiet, { backgroundColor: colors.quietButton }]}>
+                <Txt size={15} line={20} weight={500}>View</Txt>
+              </View>
+            )}
+          </View>
         )}
-        <View style={[styles.badge, { backgroundColor: colors.goal + (dark ? '2e' : '1a') }]}>
-          <Txt size={15} line={22} weight={600} color="goal">
-            Goal reached
-          </Txt>
-        </View>
+        {left ? (
+          <>
+            <ProgressBar name={name} percent={percent} />
+            <View style={styles.line}>
+              <Stat name="Saved" text={savedText} fitText={fitText} size={23} line={29} color="goal" roll={!hidden} />
+              <View style={{ width: 1, alignSelf: 'stretch', backgroundColor: colors.line }} />
+              <Stat name="Left" text={leftText} fitText={fitText} size={23} line={29} roll={!hidden} />
+            </View>
+            <View style={{ height: 1, marginVertical: 12, backgroundColor: colors.line }} />
+          </>
+        ) : saved > goal.price && !hidden && (
+          <Txt size={15} line={20} color="label">{money(saved - goal.price)} more than your goal</Txt>
+        )}
       </View>
-      <View style={styles.line}>
-        <View
-          accessible
-          accessibilityLabel={`${formatPeso(saved)} saved of ${formatPeso(goal.price)}`}
-          style={styles.of}
-        >
-          <Txt size={28} line={44} weight={700} numberOfLines={1} adjustsFontSizeToFit style={styles.saved}>
-            {formatPeso(saved)}
-          </Txt>
-          <Txt weight={600} color="label">
-            / {formatPeso(goal.price)}
-          </Txt>
-        </View>
-        {onView && (
-          <Touch
-            role="button"
-            accessibilityLabel={`View ${goal.name}`}
-            onPress={onView}
-            hitSlop={{ top: 5, bottom: 5 }}
-            style={[styles.quiet, { backgroundColor: colors.quietButton }]}
-          >
-            <Txt size={15} line={20} weight={500}>
-              View
+      {!!left && (
+        <View pointerEvents="box-none" style={styles.line}>
+          <View pointerEvents="none" style={styles.fill}>
+            <Txt weight={600} color={passed ? 'red' : 'ink'}>
+              {passed ? 'Target date passed' : `${money(plan)} per ${period}`}
             </Txt>
-          </Touch>
-        )}
-      </View>
-      {saved > goal.price && (
-        <Txt size={15} line={20} color="label">
-          {formatPeso(saved - goal.price)} more than your goal
-        </Txt>
+            <Txt size={15} line={20} color="label">{due && !passed ? 'By ' : ''}{when}</Txt>
+          </View>
+          {passed && <Pill title="Reschedule" padding={14} onPress={onReschedule} />}
+          {!passed && <Pill title="+ Add" padding={17} label={`Add savings to ${name}`} onPress={onAdd} />}
+        </View>
+      )}
+      {!!left && passed && (
+        <Touch role="button" accessibilityLabel={`Add savings to ${name}`} onPress={onAdd}
+          style={{ alignSelf: 'flex-end', paddingHorizontal: 14, paddingVertical: 11 }}>
+          <Txt weight={600}>+ Add</Txt>
+        </Touch>
       )}
     </Card>
   );
@@ -134,15 +128,10 @@ function ProgressBar({ name, percent }: { name: string; percent: number }) {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  pair: { flexDirection: 'row', gap: 12 },
-  rule: { height: 1, marginVertical: 10 },
-  price: { letterSpacing: -0.4 },
-  reached: { gap: 8 },
-  top: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   badge: { paddingVertical: 2, paddingHorizontal: 10, borderRadius: 8 },
   of: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 },
   saved: { letterSpacing: -0.6, maxWidth: '100%' },
   quiet: { height: 34, borderRadius: 17, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
-  track: { height: 16, borderRadius: 8, overflow: 'hidden', marginVertical: 14 },
-  bar: { height: 16, borderRadius: 8 },
+  track: { height: 12, borderRadius: 8, overflow: 'hidden', marginVertical: 10 },
+  bar: { height: 12, borderRadius: 8 },
 });

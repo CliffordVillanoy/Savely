@@ -12,14 +12,14 @@ const ROWS = [
   ['.', '0', BACKSPACE],
 ];
 
-type Props = { onKey: (key: string) => void; noPoint?: boolean; noDelete?: boolean; disabled?: boolean };
+type Props = { compact?: boolean; onKey: (key: string) => void; noPoint?: boolean; noDelete?: boolean; disabled?: boolean };
 
 /** Makes room for the phone's keyboard while a text field is in use. */
-export function NumberPad({ onKey, noPoint, noDelete, disabled }: Props) {
+export function NumberPad({ compact, onKey, noPoint, noDelete, disabled }: Props) {
   const colors = useColors();
   if (useKeyboardOpen()) return null;
   return (
-    <View style={[styles.pad, disabled && styles.waiting]}>
+    <View style={[styles.pad, compact && { height: 212 }, disabled && styles.waiting]}>
       {ROWS.map((row) => (
         <View key={row[0]} style={styles.row}>
           {row.map((key) =>

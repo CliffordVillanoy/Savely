@@ -1,64 +1,71 @@
-import { StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { View } from 'react-native';
 import { monthName } from '../../domain/date';
-import type { yearTotals } from '../../domain/overview';
+import type { annualReport, Metric } from '../../domain/overview';
 import { Amount } from '../../ui/amount';
 import { Card } from '../../ui/controls';
 import { Txt } from '../../ui/text';
 import { useColors } from '../../ui/theme';
+import { Touch } from '../../ui/touch';
 import { useMoney } from '../wallet/use-money';
+import { DetailSheet, styles } from './report';
 
-type Props = { year: string; totals: ReturnType<typeof yearTotals> };
+type Props = { report: ReturnType<typeof annualReport>; onPick: (index: number) => void };
 
-export function YearTable({ year, totals }: Props) {
+export function YearTable({ report, onPick }: Props) {
+  const colors = useColors();
+  const { hidden, money, spoken } = useMoney();
+  const [all, setAll] = useState(false);
+  const choose = (month: string) => {
+    setAll(false);
+    onPick(Number(month.slice(5)) - 1);
+  };
+  const highlight = (key: Metric) => {
+    const saved = key === 'savings';
+    const row = saved ? report.saved : report.spent;
+    if (!row[key]) return null;
+    return (
+      <Touch role="button" style={styles.fill} onPress={() => choose(row.month)}>
+        <Card>
+          <Txt color="label" size={15}>{saved ? 'Most saved' : 'Most spent'}</Txt>
+          <Amount text={money(row[key])} color={saved ? 'goal' : 'expenses'} />
+          <Txt size={15} color="label">{monthName(row.month).split(' ')[0]}</Txt>
+        </Card>
+      </Touch>
+    );
+  };
+  const table = (count: number) => (
+    <Card style={{ paddingVertical: 4 }}>
+      <View style={[styles.line, { height: 40 }]}>
+        <Txt size={15} color="label" style={{ width: 56 }}>Month</Txt>
+        <Txt size={15} color="label" style={{ flex: 1, textAlign: 'right' }}>Savings</Txt>
+        <Txt size={15} color="label" style={{ flex: 1, textAlign: 'right' }}>Expenses</Txt>
+      </View>
+      {report.months.slice(0, count).map(({ month, savings, expenses }) => (
+        <Touch key={month} role="button" disabled={hidden} onPress={() => choose(month)}
+          accessibilityLabel={hidden ? monthName(month) + ', amounts hidden' :
+            `${monthName(month)}, savings ${money(savings)}, expenses ${money(expenses)}`}
+          style={[styles.row, { borderColor: colors.line }]}>
+          <Txt style={{ width: 56 }}>{monthName(month).slice(0, 3)}</Txt>
+          <Amount end size={16} weight={400} style={styles.fill} color="goal" text={money(savings)} spoken={spoken} />
+          <Amount end size={16} weight={400} style={styles.fill} color="expenses" text={money(expenses)} spoken={spoken} />
+        </Touch>
+      ))}
+    </Card>
+  );
   return (
     <>
-      <Txt size={15} line={20} weight={600} role="heading">
-        Whole year {year}
-      </Txt>
-      <Card style={styles.card}>
-        <View style={styles.row}>
-          <Txt size={15} weight={500} color="label" style={styles.name}>
-            Month
-          </Txt>
-          <Txt size={15} weight={500} color="savings" style={styles.heading}>
-            Savings
-          </Txt>
-          <Txt size={15} weight={500} color="expenses" style={styles.heading}>
-            Expenses
-          </Txt>
-        </View>
-        <Row name="Total" savings={totals.savings} expenses={totals.expenses} total />
-        {totals.months.map(({ month, savings, expenses }) => (
-          <Row key={month} name={monthName(month).split(' ')[0]} savings={savings} expenses={expenses} />
-        ))}
-      </Card>
+      {!hidden && <View style={styles.split}>{highlight('savings')}{highlight('expenses')}</View>}
+      <View style={[styles.line, { marginHorizontal: 12, marginTop: 6 }]}>
+        <Txt weight={600} role="heading" style={styles.fill}>Monthly breakdown</Txt>
+        {!hidden && report.months.length > 3 && (
+          <Touch role="button" onPress={() => setAll(true)} style={styles.link}>
+            <Txt size={15} weight={600}>See all</Txt>
+          </Touch>
+        )}
+      </View>
+      {table(3)}
+      {all && !hidden && <DetailSheet title="All months" onClosed={() => setAll(false)}>{table(12)}</DetailSheet>}
     </>
   );
 }
-
-type RowProps = { name: string; savings: number; expenses: number; total?: boolean };
-
-function Row({ name, savings, expenses, total }: RowProps) {
-  const colors = useColors();
-  const { money, spoken } = useMoney();
-  const weight = total ? 700 : 400;
-  const amount = { size: 17, line: 22, weight, end: true, style: styles.amount } as const;
-  const say = (what: string, cents: number) => `${name}, ${what} ${spoken ?? money(cents)}`;
-  return (
-    <View style={[styles.row, { borderTopWidth: 1, borderColor: colors.line }]}>
-      <Txt weight={weight} style={styles.name}>
-        {name}
-      </Txt>
-      <Amount {...amount} text={money(savings)} spoken={say('savings', savings)} color={total ? 'savings' : 'ink'} />
-      <Amount {...amount} text={money(expenses)} spoken={say('expenses', expenses)} color={total ? 'expenses' : 'ink'} />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  card: { paddingVertical: 5 },
-  row: { flexDirection: 'row', gap: 12, paddingVertical: 11 },
-  name: { width: 96 },
-  heading: { flex: 1, textAlign: 'right' },
-  amount: { flex: 1 },
-});

@@ -50,9 +50,9 @@ export function lastDay(month: string): number {
   return new Date(year, number, 0).getDate();
 }
 
-/** Whole days from one date to another. Negative when `to` comes first. */
+/** ISO date-only strings parse at UTC midnight, independent of local clock changes. */
 export const daysBetween = (from: string, to: string) =>
-  Math.round((fromIsoDate(to).getTime() - fromIsoDate(from).getTime()) / 86_400_000); // rounded: a clock change makes a day shorter
+  (Date.parse(to) - Date.parse(from)) / 86_400_000;
 
 /** The date a new entry starts on while `month` is open. */
 export const startDate = (month: string, todayDate: string) =>

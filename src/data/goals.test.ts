@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  deleteGoal, deleteSaving, insertGoal, insertSaving, moveExtra, readGoals, updateGoal, updateSaving,
+  deleteGoal, deleteSaving, insertGoal, insertSaving, readGoals, updateGoal, updateSaving,
 } from './goals.ts';
-import { deleteEntry, readEntries, updateEntry } from './entries.ts';
+import { deleteEntry, insertEntry, readEntries, updateEntry } from './entries.ts';
 import { migrate } from './database.ts';
 import { open } from './test-database.ts';
 
@@ -77,7 +77,8 @@ function moved() {
   const { db } = open();
   const id = insertGoal(db, phone);
   insertSaving(db, id, saving);
-  moveExtra(db, { id, name: phone.name }, { cents: 700, date: '2026-12-02' });
+  const amount = { cents: 700, date: '2026-12-02' };
+  insertSaving(db, id, amount, insertEntry(db, { ...amount, type: 'savings', label: phone.name }));
   const [entry] = readEntries(db);
   const both = () => [readEntries(db).map((e) => [e.label, e.cents, e.date]), readGoals(db)[0]?.savings.map((s) => [s.cents, s.date])];
   return { db, id, entry, linked: readGoals(db)[0].savings[1], both };
@@ -114,4 +115,19 @@ test('a new goal name shows in Wallet, and the money stays there when the goal i
   deleteGoal(db, id);
   const [entry] = readEntries(db);
   assert.deepEqual([entry.label, entry.goalId], ['Laptop', null]);
+});
+
+test('completed goals count toward five, edits still work, and deleting frees one slot', () => {
+  const { db } = open();
+  const id = insertGoal(db, { ...phone, icon: 'plane' });
+  insertSaving(db, id, { ...saving, cents: phone.price });
+  for (let i = 0; i < 4; i++) insertGoal(db, phone);
+  assert.throws(() => insertGoal(db, phone), /Goal limit/);
+  assert.equal(readGoals(db)[0].icon, 'plane');
+  updateGoal(db, { ...phone, id, icon: 'car' });
+  assert.equal(readGoals(db)[0].icon, 'car');
+  deleteGoal(db, id);
+  insertGoal(db, phone);
+  assert.equal(readGoals(db).length, 5);
+  assert.deepEqual(readEntries(db), []);
 });

@@ -1,5 +1,5 @@
 import { CardStyleInterpolators, Stack, type StackCardStyleInterpolator } from 'expo-router/js-stack';
-import { Animated, Easing, useWindowDimensions } from 'react-native';
+import { Animated, Easing, Platform, useWindowDimensions } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { useColors } from './theme';
 
@@ -27,17 +27,17 @@ export function SlidingStack() {
   const still = useReducedMotion();
   return (
     <Stack
-      screenOptions={{
+      screenOptions={({route}) => ({
         headerShown: false,
         animation: still ? 'none' : 'slide_from_right',
         gestureEnabled: !still,
         gestureDirection: 'horizontal',
-        // From anywhere, as on iOS 26: Android keeps the very edge of the screen for its own back gesture.
-        gestureResponseDistance: width,
+        // Leave vertical drags over Wallet charts and lists to Android's scroll views.
+        gestureResponseDistance: Platform.OS === 'android' && ['analytics','activity','expenses'].includes(route.name) ? 28 : width,
         transitionSpec: { open: MOVE, close: MOVE },
         cardStyleInterpolator: still ? CardStyleInterpolators.forNoAnimation : slide,
         cardStyle: { backgroundColor: bg },
-      }}
+      })}
     />
   );
 }

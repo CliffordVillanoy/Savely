@@ -10,7 +10,7 @@ type Props = ComponentProps<typeof Amount> & { name: string; nameColor?: keyof C
 export function Stat({ name, nameColor = 'label', ...amount }: Props) {
   return (
     <View style={{ flex: 1 }}>
-      <Txt size={15} line={20} color={nameColor}>
+      <Txt size={15} line={20} color={nameColor} style={amount.end && { textAlign: 'right' }}>
         {name}
       </Txt>
       <Amount {...amount} />

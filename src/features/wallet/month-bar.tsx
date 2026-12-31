@@ -8,41 +8,44 @@ import { Txt } from '../../ui/text';
 import { Touch } from '../../ui/touch';
 import { MonthSheet } from './month-sheet';
 
-export function MonthBar() {
+export function MonthBar({ yearly = false }: { yearly?: boolean } = {}) {
   const { month, setMonth } = useWallet();
   const [choosing, setChoosing] = useState(false);
+  const step = yearly ? 12 : 1;
+  const unit = yearly ? 'year' : 'month';
+  const title = yearly ? month.slice(0, 4) : monthName(month);
   return (
     <View style={styles.bar}>
       <IconButton
         icon="chevron-left"
-        label="Previous month"
-        disabled={month === FIRST_MONTH}
-        onPress={() => setMonth(addMonths(month, -1))}
+        label={`Previous ${unit}`}
+        disabled={month.startsWith(FIRST_MONTH.slice(0, yearly ? 4 : 7))}
+        onPress={() => setMonth(addMonths(month, -step))}
       />
       <Touch
         role="button"
-        accessibilityLabel={monthName(month)}
-        accessibilityHint="Opens the month wheel"
+        accessibilityLabel={title}
+        accessibilityHint={`Opens the ${unit} wheel`}
         onPress={() => setChoosing(true)}
         style={styles.name}
       >
-        <Txt size={20} line={25} weight={600} accessibilityLiveRegion="polite">
-          {monthName(month)}
+        <Txt numberOfLines={1} adjustsFontSizeToFit allowFontScaling style={{flexShrink:1}} size={20} line={25} weight={600} accessibilityLiveRegion="polite">
+          {title}
         </Txt>
         <Icon name="expand-more" size={20} color="label" />
       </Touch>
       <IconButton
         icon="chevron-right"
-        label="Next month"
-        disabled={month === LAST_MONTH}
-        onPress={() => setMonth(addMonths(month, 1))}
+        label={`Next ${unit}`}
+        disabled={month.startsWith(LAST_MONTH.slice(0, yearly ? 4 : 7))}
+        onPress={() => setMonth(addMonths(month, step))}
       />
-      {choosing && <MonthSheet onClosed={() => setChoosing(false)} />}
+      {choosing && <MonthSheet yearly={yearly} onClosed={() => setChoosing(false)} />}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', justifyContent: 'center', height: 44 },
-  name: { minWidth: 204, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2 },
+  name: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2 },
 });

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { EntryType } from './entry.ts';
-import { compareMonths, graphStep, labelTotals, monthWeeks, shortPeso, weekRange, yearTotals } from './overview.ts';
+import { annualReport, spending, compareMonths, graphStep, labelTotals, monthWeeks, shortPeso, weekRange, yearTotals } from './overview.ts';
 
 const entry = (type: EntryType, pesos: number, date: string) => ({ type, cents: pesos * 100, date });
 
@@ -118,4 +118,42 @@ test('compares nothing without expenses in both months, in a future month, or be
   assert.equal(compareMonths(entries, '2026-12', '2026-12-22'), null); // November has none up to the 22nd
   assert.equal(compareMonths(entries, '2027-01', '2026-12-22'), null);
   assert.equal(compareMonths(entries, '2000-01', '2026-12-22'), null);
+});
+
+test('history determines eligibility, regardless of import order, first use or gaps', () => {
+  const today = '2027-03-10';
+  const list = [spent('Lunch', 400, '2027-03-08'), spent('Lunch', 600, '2026-12-10')];
+  assert.equal(compareMonths([], '2027-03', today), null);
+  assert.equal(compareMonths(list, '2026-12', today), null);
+  assert.equal(compareMonths(list, '2027-03', today), null);
+  list.push(spent('Lunch', 100, '2027-02-11'));
+  assert.equal(compareMonths(list, '2027-03', today), null);
+  list.push(spent('Lunch', 200, '2027-02-10'));
+  assert.equal(compareMonths(list, '2027-03', today)?.was, 200);
+  assert.equal(compareMonths(list, '2027-02', today), null);
+  assert.equal(compareMonths(list, '2027-03', '2027-03-07'), null);
+});
+
+test('monthly categories reconcile with totals and keep unassigned entries and upcoming bills', () => {
+  const rows = [
+    { ...spent('Rent', 900, '2026-12-31'), icon: 'Bills' as const, billId: 1, id: 1 },
+    { ...spent('Lunch', 300, '2026-12-05'), id: 2 },
+    { ...spent('Lunch', 100, '2026-12-06'), id: 3 },
+    { ...spent('Rain', 300, '2026-11-20'), id: 4 },
+  ];
+  const report = spending(rows, '2026-12', '2026-12-22');
+  assert.deepEqual([report.total, report.due], [1300, 900]);
+  assert.deepEqual(report.categories.map(c => [c.name, c.cents, c.items.map(e => e.id)]), [
+    ['Bills', 900, [1]], ['Uncategorized', 400, [3, 2]],
+  ]);
+  assert.equal(compareMonths(rows, '2026-12', '2026-12-22')?.now, 400);
+});
+
+test('annual chart and highlights use calendar positions, exclude budgets and other years', () => {
+  const report = annualReport([entry('expense', 50, '2026-12-22'), entry('savings', 10, '2026-01-05'),
+    entry('expense', 100, '2027-01-01'), entry('budget', 120, '2026-07-12')], '2026');
+  assert.deepEqual([report.saved.month, report.spent.month], ['2026-01', '2026-12']);
+  assert.equal(report.series.length, 12);
+  assert.equal(report.series[6].expenses, 0);
+  assert.deepEqual([report.savings, report.expenses], [1000, 5000]);
 });

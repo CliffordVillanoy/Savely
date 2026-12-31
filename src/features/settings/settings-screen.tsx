@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
+import { PaydaySheet } from '../wallet/payday-sheet';
+import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, useColorScheme, View } from 'react-native';
 import { pickFile } from '../../data/files';
 import { readBackup, type Data } from '../../domain/backup';
@@ -41,10 +42,11 @@ const Group = ({ label, note, children }: { label: string; note?: string; childr
 export function SettingsScreen() {
   const router = useRouter();
   const look = useColorScheme() === 'dark' ? 'dark' : 'light';
-  const { entries, goals } = useWallet();
+  const { entries, goals, plans, payday } = useWallet();
+  const [editingPayday, editPayday] = useState(false);
   const { lock = 'off', lastBackup, reminder, save, backUp, replaceData } = useSettings();
   const { run, ask, box } = useTask();
-  const empty = !entries.length && !goals.length;
+  const empty = !entries.length && !goals.length && !plans.length;
 
   const replace = (data: Data) => {
     replaceData(data);
@@ -81,10 +83,10 @@ export function SettingsScreen() {
   const deleteAll = () =>
     ask({
       title: 'Are you sure?',
-      note: 'All your entries and goals will be deleted. You can’t undo this.',
+      note: 'All your entries, goals and dues will be deleted. You can’t undo this.',
       yes: 'Delete',
       onYes: () =>
-        run(() => replace({ bills: [], entries: [], goals: [] }), { title: 'Your data could not be deleted.' }),
+        run(() => replace({ plans: [], bills: [], entries: [], goals: [] }), { title: 'Your data could not be deleted.' }),
       no: 'Cancel',
     });
 
@@ -111,6 +113,11 @@ export function SettingsScreen() {
             </ChoiceRow>
           </Fields>
         </Group>
+        <Group label="Wallet">
+          <Fields><Row icon="dues" title="Payday" detail={!payday || payday === 'skip' ? 'Not set' :
+            payday.hidden ? 'Hidden' : payday.frequency} opens onPress={() => editPayday(true)} /></Fields>
+        </Group>
+        {editingPayday && <PaydaySheet close={() => editPayday(false)} />}
         <Group label="Security">
           <Fields>
             <Row

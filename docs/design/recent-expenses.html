@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savely · Recent Expenses and Dues</title>
+<style>
+body{margin:24px auto;padding:0 12px;max-width:900px;font:15px system-ui;background:#f7f7fa;color:#202024}
+.controls .viz-row,.controls label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.controls button,.controls select{background:white;color:inherit;border:1px solid #ccc;border-radius:12px;padding:10px;font:inherit;max-width:100%;cursor:pointer}
+.controls button:disabled{opacity:.4}.controls .btn-primary{background:#202024;color:white}
+.stage{background:radial-gradient(#cdced5 1px,transparent 1px) 0 0/16px 16px}
+figure{margin:0}figcaption{text-align:center;font-weight:600}
+</style></head><body><div id="sv-recent-flow">
+<style>
+#sv-recent-flow .controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 16px}
+#sv-recent-flow .stage{display:grid;grid-template-columns:repeat(2,minmax(0,390px));gap:22px;justify-content:center;padding:14px 10px 20px;border-radius:18px}
+#sv-recent-flow figure{margin:0;min-width:0}
+#sv-recent-flow figcaption{text-align:center;font-weight:550;margin-bottom:12px}
+#sv-recent-flow .window{width:100%;aspect-ratio:390/844;position:relative;overflow:hidden;border-radius:12.3% / 5.69%;box-shadow:0 2px 15px #0002;container-type:inline-size}
+#sv-recent-flow .phone{--bg:#f2f2f7;--ink:#1c1c1e;--paper:white;--inverse:white;--soft:#636366;--green:#1c7a4e;--track:#e3e3e9;--rule:#e5e5ea;--divider:color-mix(in srgb,var(--rule) 55%,transparent);--red:#c0362c;--pill:#ececf0;--bar:#ffffffde;--selected:#0000000e;--tint:#2ea66c1b;background:var(--bg);color:var(--ink);position:absolute;top:0;left:0;transform-origin:0 0;transform:scale(var(--scale,1));width:390px;height:844px;overflow:hidden;font:400 17px/22px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.25px}
+#sv-recent-flow .dark .phone{--bg:#1c1c1e;--ink:white;--paper:#2c2c2e;--inverse:#1c1c1e;--soft:#b4b4b8;--green:#55cb92;--track:#48484a;--rule:#48484a;--red:#ff8a80;--pill:#48484a;--bar:#2c2c2ee8;--selected:#ffffff20;--tint:#55cb9224}
+#sv-recent-flow .phone *{box-sizing:border-box}
+#sv-recent-flow .phone svg{width:22px;height:22px;flex:none;display:block;fill:currentColor}
+#sv-recent-flow .flex{display:flex;align-items:center;gap:10px}
+#sv-recent-flow .between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sv-recent-flow .status{height:44px;padding:6px 28px 0;font-size:16px;font-weight:600}
+#sv-recent-flow .status svg{width:66px;height:16px}
+#sv-recent-flow .top{height:60px;padding:0 20px 6px}
+#sv-recent-flow .title{font-size:28px;font-weight:700;line-height:34px;letter-spacing:-.85px}
+#sv-recent-flow .small{color:var(--soft);font-size:15px;line-height:20px}
+#sv-recent-flow .round{border-radius:50%;height:40px;width:40px;display:grid;place-items:center;background:var(--ink);color:var(--inverse)}
+#sv-recent-flow .feed{height:740px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 16px 112px}
+#sv-recent-flow .feed::-webkit-scrollbar{display:none}
+#sv-recent-flow .panel{padding:16px;background:var(--paper);border-radius:20px;margin:0 0 12px}
+#sv-recent-flow .hero .big{font-size:38px;font-weight:700;line-height:48px;letter-spacing:-1.25px;margin-top:4px}
+#sv-recent-flow .hero .flex{gap:6px}
+#sv-recent-flow .hero svg{width:19px;height:19px}
+#sv-recent-flow .hero .cents{font-size:22px;color:var(--soft);letter-spacing:-.5px}
+#sv-recent-flow .tile{width:40px;height:40px;display:grid;place-items:center;background:var(--bg);border-radius:12px}
+#sv-recent-flow .strong{font-weight:600}
+#sv-recent-flow .green{color:var(--green)}
+#sv-recent-flow .amount{margin-top:14px;font-weight:700;font-size:26px;line-height:32px;letter-spacing:-.65px}
+#sv-recent-flow .target{font-size:16px;line-height:22px;color:var(--soft);font-weight:500;letter-spacing:-.3px}
+#sv-recent-flow .track{margin:10px 0 9px;background:var(--track);height:12px;overflow:hidden;border-radius:10px}
+#sv-recent-flow .track i{display:block;background:#2ea66c;height:100%;border-radius:10px}
+#sv-recent-flow .foot{border-top:1px solid var(--divider);padding-top:12px;margin-top:13px}
+#sv-recent-flow .action{border-radius:30px;background:var(--ink);color:var(--inverse);display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:83px;height:44px;padding:0 15px;font-weight:600}
+#sv-recent-flow .action svg{width:17px;height:17px}
+#sv-recent-flow .badge{font-weight:600;font-size:14px;color:var(--green);background:var(--tint);padding:2px 9px;border-radius:8px}
+#sv-recent-flow .muted-action{font-weight:500;font-size:15px;padding:6px 16px;background:var(--pill);border-radius:24px}
+#sv-recent-flow .caption{padding:8px 4px 10px;font-weight:600}
+#sv-recent-flow .segment{position:absolute;bottom:24px;left:16px;width:358px;height:64px;border-radius:36px;display:flex;padding:4px;background:var(--bar);backdrop-filter:blur(20px);box-shadow:0 3px 20px #0002,0 0 0 1px #8883}
+#sv-recent-flow .segment>div{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--soft);font-size:11px;line-height:14px;font-weight:500}
+#sv-recent-flow .segment>div:nth-child(3){background:var(--selected);border-radius:32px;color:var(--ink);font-weight:600}
+#sv-recent-flow .segment svg{width:24px;height:24px}
+#sv-recent-flow .rows{padding:0 16px}
+#sv-recent-flow .line{height:52px}
+#sv-recent-flow .line+.line{border-top:1px solid var(--divider)}
+#sv-recent-flow .line svg{width:17px;height:17px;color:var(--soft)}
+#sv-recent-flow .empty{height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#sv-recent-flow .empty>svg{width:64px;height:64px;margin-bottom:10px}
+#sv-recent-flow .empty .action{margin-top:14px}
+#sv-recent-flow .shade{position:absolute;inset:44px 0 0;background:#0006}
+#sv-recent-flow .sheet{position:absolute;bottom:0;left:0;width:390px;background:var(--bg);border-radius:36px 36px 0 0;padding:0 16px 24px;box-shadow:0 -8px 28px #0001}
+#sv-recent-flow .dark .sheet{--bg:#2c2c2e;--paper:#3a3a3c;--rule:#505053}
+#sv-recent-flow .shhead{height:68px;position:relative;padding:0 6px}
+#sv-recent-flow .shhead b{position:absolute;left:50%;transform:translateX(-50%);font-weight:600}
+#sv-recent-flow .pad{display:grid;grid-template-columns:repeat(3,1fr);font-weight:500;font-size:28px;line-height:34px}
+#sv-recent-flow .pad>div{display:grid;place-items:center;height:54px}
+#sv-recent-flow .chooser{padding:10px;display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;gap:8px}
+#sv-recent-flow .chooser .tile{border-radius:50%;height:44px;width:44px}
+#sv-recent-flow .chooser .chosen{background:var(--ink);color:var(--inverse)}
+#sv-recent-flow .under{border-bottom:2px solid #2ea66c;font-weight:600;padding:2px 0}
+#sv-recent-flow .switch{border-radius:17px;background:var(--track);width:50px;height:30px;padding:2px}
+#sv-recent-flow .switch:after{display:block;content:"";width:26px;height:26px;border-radius:50%;background:white;box-shadow:0 1px 4px #0002}
+#sv-recent-flow .periods{display:flex;background:var(--track);border-radius:25px;padding:3px;font-size:15px;text-align:center}
+#sv-recent-flow .periods span{flex:1;padding:7px 0}
+#sv-recent-flow .periods .chosen{background:var(--paper);border-radius:22px;font-weight:600;box-shadow:0 1px 4px #0001}
+#sv-recent-flow .hint{text-align:center;padding:15px 0}
+#sv-recent-flow .entry{text-align:center;font-size:50px;line-height:64px;font-weight:700;letter-spacing:-1.5px;padding:12px 0}
+#sv-recent-flow .error{color:var(--red)}
+#sv-recent-flow .sheet .hint.small{padding:0 0 18px}
+@media(max-width:565px){#sv-recent-flow .stage{grid-template-columns:minmax(0,390px)}}
+
+#sv-recent-flow .phone{--amber:#845500;--sun:#fff1c2;--gold:#d59605}
+#sv-recent-flow .dark .phone{--amber:#ffd36e;--sun:#4b3d21;--gold:#ffcb59}
+#sv-recent-flow .phone button,#sv-recent-flow .phone input,#sv-recent-flow .phone select{appearance:none;border:none;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:0;margin:0;min-width:0}
+#sv-recent-flow .phone button,#sv-recent-flow .phone select{cursor:pointer}
+#sv-recent-flow .phone button:active{opacity:.55}
+#sv-recent-flow .phone .iconBtn{height:44px;width:44px;display:grid;place-items:center}
+#sv-recent-flow .phone .iconBtn .round{height:38px;width:38px}
+#sv-recent-flow .phone .toolbar{gap:4px}
+#sv-recent-flow .phone .calendar{padding:6px 10px 10px}
+#sv-recent-flow .between.month{display:grid;grid-template-columns:44px minmax(0,max-content) 44px;justify-content:center;column-gap:0;text-align:center;align-items:center;font-weight:600;font-size:19px;padding:0}
+#sv-recent-flow .month .flex{gap:0}
+#sv-recent-flow .month svg{width:18px;height:18px}
+#sv-recent-flow .grid{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;align-items:center}
+#sv-recent-flow .grid .dow{font-size:12px;font-weight:500;color:var(--soft);line-height:24px}
+#sv-recent-flow .grid button{position:relative;width:100%;height:44px;display:grid;place-items:center;font-size:16px}
+#sv-recent-flow .grid button span{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;padding-bottom:3px}
+#sv-recent-flow .grid .today span{box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600}
+#sv-recent-flow .grid .picked span{background:var(--ink);color:var(--inverse);font-weight:600}
+#sv-recent-flow .marks{position:absolute;bottom:8px;display:flex;gap:2px;left:50%;transform:translateX(-50%)}
+#sv-recent-flow .marks i{display:block;width:5px;height:5px;border-radius:4px;background:var(--gold)}
+#sv-recent-flow .marks .late{background:var(--red)}
+#sv-recent-flow .marks .paid{background:var(--green)}
+#sv-recent-flow .picked .marks i{background:var(--inverse)}
+#sv-recent-flow .phone .seg{background:var(--track);border-radius:24px;display:flex;padding:3px;gap:2px;margin-bottom:13px}
+#sv-recent-flow .phone .seg button{flex:1;font-size:15px;height:35px;font-weight:500;position:relative}
+#sv-recent-flow .phone .seg .chosen{background:var(--paper);border-radius:22px;box-shadow:0 1px 4px #0001;font-weight:600}
+#sv-recent-flow .phone .mini{font-size:14px;line-height:19px;color:var(--soft)}
+#sv-recent-flow .phone .link{font-size:15px;font-weight:500;color:var(--ink);height:40px}
+#sv-recent-flow .phone .head{min-height:42px;padding:0 4px;font-weight:600}
+#sv-recent-flow .phone .row{width:100%;display:flex;align-items:center;gap:11px;text-align:left;min-height:69px}
+#sv-recent-flow .phone .row+.row{border-top:1px solid var(--divider)}
+#sv-recent-flow .phone .row .tile{flex:none}
+#sv-recent-flow .desc{display:block;flex:1;min-width:0}
+#sv-recent-flow .desc>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sv-recent-flow .row .strong{font-size:16px}
+#sv-recent-flow .phone .warn{color:var(--amber)}
+#sv-recent-flow .phone .good{color:var(--green)}
+#sv-recent-flow .phone .bad{color:var(--red)}
+#sv-recent-flow .phone .cta{display:flex;justify-content:center;align-items:center;gap:6px;padding:0 20px;min-height:46px;font-weight:600;border-radius:28px;color:var(--inverse);background:var(--ink)}
+#sv-recent-flow .phone .cta svg{width:19px;height:19px}
+#sv-recent-flow .phone .wide{width:100%}
+#sv-recent-flow .center{text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px;padding:24px 15px}
+#sv-recent-flow .center .cta{margin-top:10px}
+#sv-recent-flow .center .title{font-size:22px;line-height:28px;letter-spacing:-.5px}
+#sv-recent-flow .phone .heroIcon{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:var(--sun);color:var(--amber);margin-bottom:4px}
+#sv-recent-flow .heroIcon svg{width:27px;height:27px}
+#sv-recent-flow .phone .top .detailTitle{font-size:20px;font-weight:600}
+#sv-recent-flow .phone .sheet{max-height:788px;overflow:auto;scrollbar-width:none;padding-bottom:34px}
+#sv-recent-flow .phone .sheet .shhead{height:65px}
+#sv-recent-flow .phone .sheet .shhead b{white-space:nowrap}
+#sv-recent-flow .phone .line{font-size:16px;min-height:54px}
+#sv-recent-flow .phone .line input,#sv-recent-flow .phone .line select{max-width:185px;text-align:right;font-size:16px;text-align-last:right}
+#sv-recent-flow .phone .line input::placeholder{color:var(--soft)}
+#sv-recent-flow .phone .line .check{color:var(--green)}
+#sv-recent-flow .phone .line .check svg{width:21px;height:21px;color:inherit}
+#sv-recent-flow .phone .amountInput{width:100%;font-weight:700;letter-spacing:-1.5px;font-size:44px;line-height:58px;margin:2px 0 20px;text-align:center}
+#sv-recent-flow .phone .note{padding:0 5px 16px;color:var(--soft);font-size:14px;line-height:20px}
+#sv-recent-flow .phone .on{background:var(--ink)}
+#sv-recent-flow .phone .on:after{background:var(--inverse);margin-left:20px}
+#sv-recent-flow .phone .figure{font-size:34px;font-weight:700;line-height:42px;letter-spacing:-1px}
+#sv-recent-flow .phone .remind{background:var(--sun);color:var(--amber);padding:12px;border-radius:15px;font-size:14px;line-height:20px;margin-bottom:14px}
+#sv-recent-flow .phone .track{margin:14px 0 9px}
+#sv-recent-flow .phone .tag{font-size:14px;line-height:20px;font-weight:600;background:var(--sun);color:var(--amber);border-radius:9px;padding:3px 10px}
+#sv-recent-flow .phone .done{background:var(--tint);color:var(--green)}
+#sv-recent-flow .phone .disabled{opacity:.45}
+#sv-recent-flow .phone .notify{box-shadow:0 8px 30px #0001}
+#sv-recent-flow .phone .notify .tile{border-radius:10px;width:30px;height:30px;background:var(--sun);color:var(--amber)}
+#sv-recent-flow .phone .notify .tile svg{width:19px;height:19px}
+#sv-recent-flow .phone .notify .strong{margin:12px 0 3px}
+#sv-recent-flow .phone .shade{inset:0;background:#0005}
+#sv-recent-flow .phone .foot{margin-top:16px}
+#sv-recent-flow .phone .shhead button{min-height:44px}
+#sv-recent-flow .phone .shhead .save{font-weight:600}
+#sv-recent-flow .phone .formError{font-size:14px;color:var(--red);text-align:center}
+#sv-recent-flow .phone .top{padding:0 16px 6px}
+#sv-recent-flow .phone .top>.title{padding-left:4px}
+#sv-recent-flow .phone .top .title{font-size:29px}
+#sv-recent-flow .phone .tile svg{width:22px;height:22px}
+#sv-recent-flow .phone .quiet{color:var(--soft)}
+#sv-recent-flow .phone .listTitle{font-size:17px;line-height:23px;text-align:left}
+#sv-recent-flow .phone .feed .line button{font-size:16px}
+#sv-recent-flow .phone button[data-go="override"]{white-space:nowrap;gap:4px;text-align:left}#sv-recent-flow .phone button[data-go="override"] .flex{gap:4px;font-size:15px;white-space:normal;line-height:19px;text-align:right;justify-content:flex-end;flex:1}
+#sv-recent-flow .wallet .segment>div:nth-child(3){background:none;color:var(--soft);font-weight:500}
+#sv-recent-flow .wallet .segment>div:first-child{background:var(--selected);color:var(--ink);font-weight:600;border-radius:32px}
+#sv-recent-flow .phone .exp{color:var(--red)}
+#sv-recent-flow .phone .sums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sv-recent-flow .sums .panel{background:#19774c;color:white;font-size:15px}
+#sv-recent-flow .sums .panel+.panel{background:#c32e26}
+#sv-recent-flow .dark .sums .panel{background:#19774c;color:white}
+#sv-recent-flow .dark .sums .panel+.panel{background:#c4483f}
+#sv-recent-flow .sums b{display:block;font-size:21px;margin-top:12px;line-height:26px}
+#sv-recent-flow .phone .balance{font-weight:700;letter-spacing:-1.6px;font-size:40px;line-height:55px}
+#sv-recent-flow .balance small{font-size:22px;letter-spacing:-.5px;color:var(--soft)}
+#sv-recent-flow .phone .pill{border-radius:24px;background:var(--ink);color:var(--inverse);padding:0 13px;min-height:40px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:3px}
+#sv-recent-flow .phone .pill svg{width:17px;height:17px}
+#sv-recent-flow .phone .actionline{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;gap:6px;min-height:54px;font-size:16px}
+#sv-recent-flow .phone .actionline+.line,#sv-recent-flow .phone .line+.actionline,#sv-recent-flow .phone .actionline+.actionline{border-top:1px solid var(--divider)}
+#sv-recent-flow .actionline .flex{gap:5px}
+#sv-recent-flow .actionline svg{width:16px;height:16px;color:var(--soft)}
+#sv-recent-flow .phone .muted{font-size:15px;color:var(--soft)}
+#sv-recent-flow .phone .alt{display:block;width:100%;min-height:46px;background:var(--pill);font-weight:600;text-align:center;border-radius:26px;margin-top:9px;font-size:16px}
+#sv-recent-flow .phone .danger{color:var(--red)}
+#sv-recent-flow .phone .boxTitle{font-weight:700;font-size:23px;line-height:28px;letter-spacing:-.5px;text-align:center;padding:12px 0 9px}
+#sv-recent-flow .phone .intro{font-size:15px;color:var(--soft);line-height:21px;text-align:center;padding:0 8px 20px}
+#sv-recent-flow .phone .mark{width:49px;height:49px;border-radius:16px;display:grid;place-items:center;background:var(--paper);margin:24px auto 0}
+#sv-recent-flow .phone .mark svg{width:25px;height:25px}
+#sv-recent-flow .phone .linked{background:var(--tint);color:var(--green)}
+#sv-recent-flow .phone .footnote{padding:10px 12px;display:flex;gap:9px;align-items:center;border-radius:14px;background:var(--tint);margin-bottom:12px;color:var(--green);font-size:14px;line-height:20px}
+#sv-recent-flow .phone .footnote svg{width:19px;height:19px}
+#sv-recent-flow .phone .chips{justify-content:space-around;padding:9px;margin:0 0 12px}
+#sv-recent-flow .phone .chips .tile{border-radius:24px;width:44px;height:44px}
+#sv-recent-flow .phone .chips .picked{background:var(--ink);color:var(--inverse)}
+#sv-recent-flow .phone .entryValue{font-size:44px;font-weight:700;text-align:center;line-height:56px;padding:5px 0 16px;letter-spacing:-1px}
+#sv-recent-flow .phone .pad>div{height:46px}
+#sv-recent-flow .phone .pad{font-size:26px}
+#sv-recent-flow .phone .entryhint{margin:0 3px 9px;font-size:14px;color:var(--soft);line-height:19px}
+#sv-recent-flow .phone .shhead{height:60px}
+#sv-recent-flow .phone .sheet{padding-bottom:24px}
+#sv-recent-flow .phone .subheading{font-size:15px;font-weight:600;padding:4px 4px 9px}
+#sv-recent-flow .phone .panel .row:last-child{border-bottom:0}
+#sv-recent-flow .phone .line strong{font-weight:600}
+#sv-recent-flow .phone .result{display:flex;flex-direction:column;align-items:center;gap:7px;padding:3px 0 18px}
+#sv-recent-flow .phone .result .mark{margin:0 auto 4px;background:var(--bg)}
+#sv-recent-flow .phone .result .figure{font-size:36px}
+#sv-recent-flow .phone .shade{background:#0005}
+#sv-recent-flow .phone .amountChange{font-weight:600;font-size:16px}
+#sv-recent-flow .phone .last{margin-top:6px}
+#sv-recent-flow .phone .compact{height:45px;min-height:45px}
+#sv-recent-flow .phone .save{font-size:16px}
+#sv-recent-flow .phone .sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+#sv-recent-flow .phone .link:hover{text-decoration:underline}
+#sv-recent-flow .phone .selection{padding:10px 2px;min-height:52px}
+#sv-recent-flow .phone .selection+.selection{border-top:1px solid var(--divider)}
+#sv-recent-flow .phone .infoicon{width:19px;height:19px}
+#sv-recent-flow .phone .hero .flex{font-size:15px}
+#sv-recent-flow .phone .hero .flex svg{width:18px;height:18px}
+#sv-recent-flow .phone .subline{font-size:15px;color:var(--soft);padding-top:4px}
+#sv-recent-flow .phone .backtxt{font-size:16px;min-height:44px}
+#sv-recent-flow .phone .outcome{margin:8px 0 14px}
+#sv-recent-flow .phone .fix{white-space:nowrap}
+#sv-recent-flow .phone .segment{z-index:1}
+#sv-recent-flow .phone .shade{z-index:2}
+#sv-recent-flow .phone .sheet{z-index:3}
+#sv-recent-flow .hintbox{padding:14px 15px;border-radius:17px;background:var(--sun);color:var(--amber);margin-bottom:12px;font-size:15px;line-height:21px}
+#sv-recent-flow .hintbox b{display:flex;align-items:center;gap:7px;margin-bottom:4px;font-size:16px}
+#sv-recent-flow .hintbox svg{width:19px;height:19px}
+#sv-recent-flow .phone .hintbox button{font-size:15px;font-weight:600;color:inherit;min-height:40px;text-decoration:none}
+#sv-recent-flow .phone .hintbox .between{margin-bottom:-7px}
+#sv-recent-flow .phone .sums .panel{color:white}
+#sv-recent-flow .phone .compact{padding:11px 0}
+#sv-recent-flow .phone .compact .figure{font-size:31px}
+#sv-recent-flow .phone .compact .mark{margin:0}
+#sv-recent-flow .phone .quiet{font-size:14px;line-height:20px;color:var(--soft);margin:0 4px 13px}
+#sv-recent-flow .phone .subtle{color:var(--soft);font-size:15px}
+#sv-recent-flow .phone .link.wide{height:46px;font-weight:600}
+#sv-recent-flow .phone .review{display:flex;gap:12px;align-items:center}
+#sv-recent-flow .phone .review .desc>span{white-space:normal}
+#sv-recent-flow .controls label{max-width:100%;min-width:0}
+#sv-recent-flow .controls select{max-width:100%}
+#sv-recent-flow .phone .timing{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:0 0 12px;border-radius:15px;background:var(--sun);color:var(--amber);font-size:14px;line-height:20px}
+#sv-recent-flow .phone .timing svg{width:20px;height:20px;margin-top:1px}
+#sv-recent-flow .phone .timing b{display:block;font-size:15px;font-weight:600}
+#sv-recent-flow .phone .timing span{display:block;margin-top:2px}
+#sv-recent-flow .phone .timing.late{background:color-mix(in srgb,var(--paper) 90%,var(--red));color:var(--red)}
+#sv-recent-flow .phone .result.compact{height:auto;min-height:0;flex:none;padding:20px 0 24px;gap:8px} #sv-recent-flow .phone .result.compact .mark{height:44px;min-height:44px;flex:none} #sv-recent-flow .phone .result.compact .figure{line-height:42px;margin:0} #sv-recent-flow .phone .result.compact .tag{flex:none} #sv-recent-flow .phone .line{height:auto;min-height:54px;padding:12px 0;align-items:center} #sv-recent-flow .phone .line>span:last-child{text-align:right}#sv-recent-flow .phone .monthlyToggle{cursor:inherit} #sv-recent-flow .phone .monthlyToggle input{appearance:none;position:relative;width:51px;height:31px;min-height:31px;border:0;border-radius:20px;background:var(--track);flex:none;margin:0} #sv-recent-flow .phone .monthlyToggle input:checked{background:var(--green)} #sv-recent-flow .phone .monthlyToggle input:before{content:"";position:absolute;width:27px;height:27px;top:2px;left:2px;border-radius:50%;background:var(--paper);box-shadow:0 1px 3px #0003} #sv-recent-flow .phone .monthlyToggle input:checked:before{left:22px} #sv-recent-flow .phone .monthlyToggle{min-height:54px} #sv-recent-flow .phone .sheet .line>span:last-child{max-width:65%}#sv-recent-flow .phone select[data-remaining-months]{font:inherit;color:var(--ink);background:var(--paper);border:0;padding:8px 5px;min-height:44px;max-width:160px;text-align:right;border-radius:8px}#sv-recent-flow .monthHelp{text-align:center;color:var(--soft);font-size:14px;line-height:20px;padding:0 12px 20px} #sv-recent-flow .monthStepper{display:flex;align-items:center;justify-content:space-between;padding:12px 24px 24px;gap:20px} #sv-recent-flow .monthStepper>div{display:flex;flex-direction:column;align-items:center;gap:4px} #sv-recent-flow .monthStepper input{font:600 48px/56px Inter,system-ui;color:var(--ink);background:transparent;border:0;text-align:center;width:120px;appearance:textfield} #sv-recent-flow .monthStepper input::-webkit-inner-spin-button{appearance:none} #sv-recent-flow .monthStepper span{color:var(--soft);font-size:16px} #sv-recent-flow .monthStep{width:48px;height:48px;border-radius:50%;background:var(--paper);font-size:28px;color:var(--ink)} #sv-recent-flow .monthPresets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 4px 24px} #sv-recent-flow .monthPreset{min-height:44px;border-radius:14px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:500} #sv-recent-flow .monthPreset.active{background:var(--ink);color:var(--inverse)}#sv-recent-flow .phone .monthStepper{background:var(--paper);border-radius:21px;padding:18px} #sv-recent-flow .phone .monthStepper .monthStep{background:var(--bg);border-radius:50%;font-size:27px} #sv-recent-flow .phone .monthPresets{padding:16px 0} #sv-recent-flow .phone .monthPreset{background:var(--paper);color:var(--ink);border-radius:14px;font-size:14px;min-height:46px} #sv-recent-flow .phone .monthPreset.active{background:var(--ink);color:var(--inverse)} #sv-recent-flow .monthEnd{padding:16px 2px;border-top:1px solid var(--divider);font-size:15px} #sv-recent-flow .phone .sheet .save{color:var(--green)} #sv-recent-flow .phone .sheet .shhead b{font-size:16px} #sv-recent-flow .phone .sheet .save:disabled{opacity:.4}#sv-recent-flow .phone button.alt[data-go$="date-clear"]{background:transparent;border:0;border-radius:0;font-weight:500;min-height:46px;width:100%;color:var(--ink)} #sv-recent-flow .phone button.alt[data-go$="date-clear"]:active{opacity:.6}#sv-recent-flow .phone:has(.undoBar) .feed{height:calc(740px - 68px);padding-bottom:108px}
+#sv-recent-flow .phone .undoBar button{min-width:64px;text-decoration:none}
+#sv-recent-flow .phone .undoBar{min-height:54px;gap:8px}
+#sv-recent-flow .phone .undoBar svg{width:20px;height:20px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sv-recent-flow-hide" viewBox="0 0 1024 1024"><path fill="currentColor" d="M942.2 486.2C847.4 286.5 704.1 186 512 186c-192.2 0-335.4 100.5-430.2 300.3a60.3 60.3 0 0 0 0 51.5C176.6 737.5 319.9 838 512 838c192.2 0 335.4-100.5 430.2-300.3 7.7-16.2 7.7-35 0-51.5zM512 766c-161.3 0-279.4-81.8-362.7-254C232.6 339.8 350.7 258 512 258c161.3 0 279.4 81.8 362.7 254C791.5 684.2 673.4 766 512 766z m-4-430c-97.2 0-176 78.8-176 176s78.8 176 176 176 176-78.8 176-176-78.8-176-176-176z m0 288c-61.9 0-112-50.1-112-112s50.1-112 112-112 112 50.1 112 112-50.1 112-112 112z"/></symbol><symbol id="sv-recent-flow-unhide" viewBox="0 0 1024 1024"><path fill="currentColor" d="M942.2 486.2Q889.47 375.11 816.7 305l-50.88 50.88C807.31 395.53 843.45 447.4 874.7 512 791.5 684.2 673.4 766 512 766q-72.67 0-133.87-22.38L323 798.75Q408 838 512 838q288.3 0 430.2-300.3a60.29 60.29 0 0 0 0-51.5z m-63.57-320.64L836 122.88a8 8 0 0 0-11.32 0L715.31 232.2Q624.86 186 512 186q-288.3 0-430.2 300.3a60.3 60.3 0 0 0 0 51.5q56.69 119.4 136.5 191.41L112.48 835a8 8 0 0 0 0 11.31L155.17 889a8 8 0 0 0 11.31 0l712.15-712.12a8 8 0 0 0 0-11.32zM149.3 512C232.6 339.8 350.7 258 512 258c54.54 0 104.13 9.36 149.12 28.39l-70.3 70.3a176 176 0 0 0-238.13 238.13l-83.42 83.42C223.1 637.49 183.3 582.28 149.3 512z m246.7 0a112.11 112.11 0 0 1 146.2-106.69L401.31 546.2A112 112 0 0 1 396 512zM508 624c-3.46 0-6.87-0.16-10.25-0.47l-52.82 52.82a176.09 176.09 0 0 0 227.42-227.42l-52.82 52.82c0.31 3.38 0.47 6.79 0.47 10.25a111.94 111.94 0 0 1-112 112z"/></symbol><symbol id="sv-recent-flow-prev" viewBox="0 0 1024 1024"><path d="M222.927 580.115l301.354 328.512c24.354 28.708 20.825 71.724-7.883 96.078s-71.724 20.825-96.078-7.883L19.576 559.963a67.846 67.846 0 01-13.784-20.022 68.03 68.03 0 01-5.977-29.488l.001-.063a68.343 68.343 0 017.265-29.134 68.28 68.28 0 011.384-2.6 67.59 67.59 0 0110.102-13.687L429.966 21.113c25.592-27.611 68.721-29.247 96.331-3.656s29.247 68.721 3.656 96.331L224.088 443.784h730.46c37.647 0 68.166 30.519 68.166 68.166s-30.519 68.166-68.166 68.166H222.927z"/></symbol><symbol id="sv-recent-flow-insights" viewBox="1.5 1.5 21 21"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4 3a1 1 0 0 0-2 0v17.2A1.8 1.8 0 0 0 3.8 22H21a1 1 0 1 0 0-2H4V3Zm17.707 4.707a1 1 0 0 0-1.414-1.414L14 12.586l-3.293-3.293a1 1 0 0 0-1.414 0l-4 4a1 1 0 1 0 1.414 1.414L10 11.414l3.293 3.293a1 1 0 0 0 1.414 0l7-7Z"/></symbol><symbol id="sv-recent-flow-goal" viewBox="0 0 1024 1024"><g id="SVGRepo_bgCarrier" stroke-width="0"/>
+
+<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+
+<g id="SVGRepo_iconCarrier">
+
+<path d="M522.688 512A10.688 10.688 0 0 0 512 501.184 10.688 10.688 0 0 0 501.376 512a10.624 10.624 0 0 0 21.312 0z m64 0a74.624 74.624 0 1 1-149.248-0.128A74.624 74.624 0 0 1 586.688 512z" fill="currentColor"/>
+
+<path d="M512 260.352a38.4 38.4 0 1 1 0 76.8 175.04 175.04 0 0 0-123.712 298.56 174.976 174.976 0 0 0 298.624-123.648 38.4 38.4 0 0 1 76.8 0 251.84 251.84 0 0 1-498.56 49.088A251.712 251.712 0 0 1 512 260.352z" fill="currentColor"/>
+
+<path d="M307.392 142.4a422.4 422.4 0 0 1 251.52-50.112 38.4 38.4 0 1 1-8.576 76.288A345.6 345.6 0 1 0 855.296 473.6a38.4 38.4 0 0 1 76.352-8.448A422.464 422.464 0 0 1 95.424 582.784a422.528 422.528 0 0 1 211.968-440.384z" fill="currentColor"/>
+
+<path d="M740.864 100.864A38.4 38.4 0 0 1 806.336 128v89.6H896a38.4 38.4 0 0 1 27.2 65.536l-128 128A38.336 38.336 0 0 1 768 422.4h-128a38.4 38.4 0 0 1-38.4-38.4V256c0-10.176 4.032-19.904 11.264-27.136l128-128z m-62.528 171.008v73.792h73.792l51.2-51.264H768a38.4 38.4 0 0 1-38.4-38.4v-35.328l-51.2 51.2z" fill="currentColor"/>
+
+<path d="M612.864 356.864a38.336 38.336 0 1 1 54.272 54.272l-128 128a38.336 38.336 0 1 1-54.272-54.272l128-128z" fill="currentColor"/>
+
+</g></symbol><symbol id="sv-recent-flow-edit" viewBox="0 0 24 24"><path d="M20,16v4a2,2,0,0,1-2,2H4a2,2,0,0,1-2-2V6A2,2,0,0,1,4,4H8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><polygon fill="none" points="12.5 15.8 22 6.2 17.8 2 8.3 11.5 8 16 12.5 15.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol><symbol id="sv-recent-flow-wallet" viewBox="0 0 1024 1024"><g id="SVGRepo_bgCarrier" stroke-width="0"/>
+
+<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+
+<g id="SVGRepo_iconCarrier">
+
+<path d="M874.752 398.6432h-36.4032a146.6368 146.6368 0 0 0-132.4544-140.9024L650.24 152.3712a116.0192 116.0192 0 0 0-156.9792-48.4352L197.2736 260.608l-1.7408 1.0752a146.7392 146.7392 0 0 0-109.8752 141.824v382.0544A146.5856 146.5856 0 0 0 232.0896 931.84h459.9296a146.5856 146.5856 0 0 0 146.432-146.432v-17.152h36.3008a73.8816 73.8816 0 0 0 73.8304-73.7792V472.4224a73.8816 73.8816 0 0 0-73.8304-73.7792zM522.24 158.2592a54.6304 54.6304 0 0 1 73.9328 22.784l40.1408 76.032H335.36z m255.0272 627.3024a85.0432 85.0432 0 0 1-84.992 84.992H232.0896a85.0944 85.0944 0 0 1-84.992-84.992V403.5072a85.0944 85.0944 0 0 1 84.992-84.992h459.9296a85.0944 85.0944 0 0 1 84.8896 80.128h-163.3792a184.8832 184.8832 0 0 0 0 369.7664h163.4816z m110.1312-90.9312a12.3904 12.3904 0 0 1-12.3904 12.3392h-267.4688a111.3088 111.3088 0 0 1-12.4416-1.28 122.3168 122.3168 0 0 1-17.8688-4.096 123.4432 123.4432 0 0 1 36.6592-241.3568h261.12a12.3904 12.3904 0 0 1 12.3904 12.3392z" fill="currentColor"/>
+
+<path d="M606.72 583.5264m-39.168 0a39.168 39.168 0 1 0 78.336 0 39.168 39.168 0 1 0-78.336 0Z" fill="currentColor"/>
+
+</g></symbol></svg>
+
+
+<div class="controls">
+<label class="form-label"><span id="all-chapter">Recent Expenses</span>
+<select class="form-select" id="sync-select"></select></label>
+<div class="viz-row"><button class="btn" id="backStep">Previous</button><button class="btn btn-primary" id="nextStep">Next</button><button id="pair-reset" type="button" class="btn">Reset</button><label class="form-check form-switch"><input type="checkbox" class="form-check-input"> Dark mode</label></div>
+</div>
+<div class="stage viz-dotted-background" aria-live="polite"></div>
+<script>
+(()=>{
+const host=document.getElementById('sv-recent-flow'),stage=host.querySelector('.stage'),picker=host.querySelector('select'),dark=host.querySelector('input');
+const paths={
+shield:'M12 2 3.8 5.3V11c0 5 3.6 8.4 8.2 11 4.6-2.6 8.2-6 8.2-11V5.3Z M8.5 11.9l2.3 2.3 4.7-5',
+plane:'M3 11l7-2 1-6q1-2 2 0l1 6 7 2v2l-7-.5-.5 6 3 1.5v1l-4.5-.5-4.5.5v-1l3-1.5-.5-6-7 .5Z',
+mobile:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2Z M10 18.5h4',
+home:'M2 11 12 3l10 8 M5 9v12h5v-7h4v7h5V9',
+study:'M2 9 12 4l10 5-10 5-10-5Z M6 12v5q6 5 12 0v-5M22 9v8',
+car:'M4 10l2-6h12l2 6 2 2v6H2v-6l2-2Zm0 0h16M5 14h2m10 0h2M4 18v2m16-2v2',
+bag:'M4 7h16l1 14H3ZM9 10V6a3 3 0 016 0v4',
+laptop:'M4 16V5h16v11M2 17h20l-2 3H4Z',
+heart:'M12 21 3 12C-2 4 7 0 12 7c5-7 14-3 9 5Z',
+gear:'M10 2h4l.6 2.5 2.2 1.2 2.4-.7 2 3.4-1.9 1.9v3.4l1.9 1.9-2 3.4-2.4-.7-2.2 1.2L14 22h-4l-.6-2.5-2.2-1.2-2.4.7-2-3.4 1.9-1.9v-3.4L2.8 8.4l2-3.4 2.4.7 2.2-1.2Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+plus:'M5 12h14M12 5v14',erase:'M9 5h13v14H9l-7-7ZM12 9l6 6m0-6-6 6',cal:'M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4'
+};
+const matched={"bill":"<svg aria-hidden='true' data-asset='bills' xmlns='http://www.w3.org/2000/svg' version='1.1' viewBox='0 0 1024 1024'><path stroke='currentColor' stroke-width='8.5' stroke-linejoin='round' d='M649.152 601.664a38.4 38.4 0 0 1 0 76.8H557.696a38.464 38.464 0 0 1 0-76.8h91.456z m0-170.688a38.4 38.4 0 0 1 0 76.8H374.848a38.4 38.4 0 0 1 0-76.8h274.304z m0-170.624a38.4 38.4 0 0 1 0 76.8H374.848a38.4 38.4 0 1 1 0-76.8h274.304z' fill='currentColor' /><path stroke='currentColor' stroke-width='8.5' stroke-linejoin='round' d='M793.6 192a25.6 25.6 0 0 0-25.6-25.6H256a25.6 25.6 0 0 0-25.6 25.6v634.88l78.464-48.832 5.696-2.944a38.464 38.464 0 0 1 40.832 7.488l65.152 60.8 65.28-60.8 5.888-4.544a38.4 38.4 0 0 1 46.464 4.544l65.216 60.8 65.28-60.8 4.992-3.968a38.4 38.4 0 0 1 41.472-0.576l78.464 48.832V192z m76.8 704a38.4 38.4 0 0 1-58.688 32.64l-112.192-69.824-69.888 65.28a38.4 38.4 0 0 1-52.352 0L512 863.04l-65.28 60.928a38.4 38.4 0 0 1-52.352 0l-69.952-65.28-112.128 69.824A38.4 38.4 0 0 1 153.6 896V192A102.4 102.4 0 0 1 256 89.6h512A102.4 102.4 0 0 1 870.4 192v704z' fill='currentColor' /></svg>","food":"<svg aria-hidden='true' data-asset='food' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='7' cy='7.5' rx='3' ry='4.5'/><path d='M7 12v9M13.5 3v5a3 3 0 0 0 6 0V3M16.5 3v18'/></svg>","car2":"<svg aria-hidden='true' data-asset='transportation' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M8 17H16M8 17C8 18.1046 7.10457 19 6 19C4.89543 19 4 18.1046 4 17M8 17C8 15.8954 7.10457 15 6 15C4.89543 15 4 15.8954 4 17M16 17C16 18.1046 16.8954 19 18 19C19.1046 19 20 18.1046 20 17M16 17C16 15.8954 16.8954 15 18 15C19.1046 15 20 15.8954 20 17M10 5V11M4 11L4.33152 9.01088C4.56901 7.58593 4.68776 6.87345 5.0433 6.3388C5.35671 5.8675 5.79705 5.49447 6.31346 5.26281C6.8993 5 7.6216 5 9.06621 5H12.4311C13.3703 5 13.8399 5 14.2662 5.12945C14.6436 5.24406 14.9946 5.43194 15.2993 5.68236C15.6435 5.96523 15.904 6.35597 16.425 7.13744L19 11M4 17H3.6C3.03995 17 2.75992 17 2.54601 16.891C2.35785 16.7951 2.20487 16.6422 2.10899 16.454C2 16.2401 2 15.9601 2 15.4V14.2C2 13.0799 2 12.5198 2.21799 12.092C2.40973 11.7157 2.71569 11.4097 3.09202 11.218C3.51984 11 4.0799 11 5.2 11H17.2C17.9432 11 18.3148 11 18.6257 11.0492C20.3373 11.3203 21.6797 12.6627 21.9508 14.3743C22 14.6852 22 15.0568 22 15.8C22 15.9858 22 16.0787 21.9877 16.1564C21.9199 16.5843 21.5843 16.9199 21.1564 16.9877C21.0787 17 20.9858 17 20.8 17H20' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>","electricity":"<svg aria-hidden='true' data-asset='electricity' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><g><path d='M9 21H15M12 3C8.68629 3 6 5.68629 6 9C6 10.2145 6.36084 11.3447 6.98117 12.2893C7.93507 13.7418 8.41161 14.4676 8.47352 14.5761C9.02428 15.541 8.92287 15.2007 8.99219 16.3096C8.99998 16.4342 9 16.6229 9 17C9 17.5523 9.44772 18 10 18L14 18C14.5523 18 15 17.5523 15 17C15 16.6229 15 16.4342 15.0078 16.3096C15.0771 15.2007 14.9751 15.541 15.5259 14.5761C15.5878 14.4676 16.0651 13.7418 17.019 12.2893C17.6394 11.3447 18.0002 10.2145 18.0002 9C18.0002 5.68629 15.3137 3 12 3Z' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g></svg>","cal":"<svg aria-hidden='true' data-asset='dues' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M6 4h12q3 0 3 3v11q0 3-3 3H6q-3 0-3-3V7q0-3 3-3ZM7 2v4m10-4v4M3 9h18M9 15l2 2 4-4'/></svg>","internet":"<svg aria-hidden='true' data-asset='internet' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M1.93 8.85A15 15 0 0 1 22.07 8.85M5.29 12.57A10 10 0 0 1 18.71 12.57M8.65 16.28A5 5 0 0 1 15.35 16.28M12 20h.01'/></svg>"};
+matched.med="<svg fill=\"currentColor\" aria-hidden=\"true\" viewBox=\"0 0 32 32\" style=\"fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;\" version=\"1.1\" xml:space=\"preserve\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:serif=\"http://www.serif.com/\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><path d=\"M9.966,9.784l0.006,1.192c0.002,0.262 -0.102,0.514 -0.287,0.7c-0.185,0.186 -0.436,0.291 -0.699,0.291l-0.002,-0l0,-0c-0.796,-0 -1.559,0.316 -2.122,0.878c-0.564,0.563 -0.88,1.326 -0.88,2.122c-0,3.076 -0,8.936 -0,12.013c-0,0.796 0.316,1.559 0.88,2.122c0.563,0.562 1.326,0.878 2.122,0.878c3.464,-0 10.532,-0 13.995,-0c0.796,-0 1.56,-0.316 2.123,-0.878c0.563,-0.563 0.88,-1.326 0.88,-2.122c-0,-3.077 -0,-8.937 -0,-12.013c-0,-0.796 -0.317,-1.559 -0.88,-2.122c-0.563,-0.562 -1.327,-0.878 -2.123,-0.878l-0.001,-0c-0.55,-0 -0.997,-0.446 -0.998,-0.996l-0.002,-1.193c0.412,-0.148 0.792,-0.386 1.108,-0.702c0.562,-0.563 0.878,-1.326 0.878,-2.121l0,-1.974c0,-0.796 -0.316,-1.559 -0.878,-2.122c-0.563,-0.562 -1.326,-0.878 -2.122,-0.878l-10,-0c-0.795,-0 -1.558,0.316 -2.121,0.878c-0.563,0.563 -0.879,1.326 -0.879,2.122c0,0.635 0,1.338 0,1.974c0,0.795 0.316,1.558 0.879,2.121c0.32,0.32 0.704,0.56 1.123,0.708Zm13.012,4.183l0.001,-0c0.266,-0 0.521,0.105 0.709,0.293c0.188,0.188 0.294,0.442 0.294,0.707l-0,12.013c-0,0.265 -0.106,0.519 -0.294,0.706c-0.188,0.188 -0.443,0.294 -0.709,0.294l-13.995,-0c-0.266,-0 -0.521,-0.106 -0.709,-0.294c-0.188,-0.187 -0.293,-0.441 -0.293,-0.706l-0,-12.013c-0,-0.265 0.105,-0.519 0.293,-0.707c0.188,-0.188 0.443,-0.293 0.709,-0.293l0.002,-0c0.795,-0 1.557,-0.317 2.117,-0.88c0.56,-0.564 0.873,-1.327 0.869,-2.122l-0.005,-0.985c0,-0 8.011,-0 8.011,-0c-0,-0 0.002,0.995 0.002,0.995c0.003,1.653 1.345,2.992 2.998,2.992Zm-1.014,-8.986l0,1.974c0,0.265 -0.105,0.519 -0.293,0.707c-0.187,0.187 -0.441,0.293 -0.707,0.293c0,-0 -10,-0 -10,-0c-0.265,-0 -0.519,-0.106 -0.707,-0.293c-0.187,-0.188 -0.293,-0.442 -0.293,-0.707l0,-1.974c0,-0.266 0.106,-0.52 0.293,-0.707c0.188,-0.188 0.442,-0.293 0.707,-0.293c0,-0 10,-0 10,-0c0.266,-0 0.52,0.105 0.707,0.293c0.188,0.187 0.293,0.441 0.293,0.707Z\"/><path d=\"M14.982,17.98l-2.012,-0c-0.552,-0 -1,0.448 -1,1c0,0.552 0.448,1 1,1l2.012,-0l-0,2.011c-0,0.552 0.448,1 1,1c0.552,0 1,-0.448 1,-1l-0,-2.011l2.011,-0c0.552,-0 1,-0.448 1,-1c0,-0.552 -0.448,-1 -1,-1l-2.011,-0l-0,-2.012c-0,-0.552 -0.448,-1 -1,-1c-0.552,0 -1,0.448 -1,1l-0,2.012Z\"/></svg>";
+matched.inst='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 8.50488H22" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M6 16.5049H8" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M10.5 16.5049H14.5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M6.44 3.50488H17.55C21.11 3.50488 22 4.38488 22 7.89488V16.1049C22 19.6149 21.11 20.4949 17.56 20.4949H6.44C2.89 20.5049 2 19.6249 2 16.1149V7.89488C2 4.38488 2.89 3.50488 6.44 3.50488Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>';
+const ic=k=>matched[k]||'<svg aria-hidden="true" viewBox="0 0 24 24">'+(paths[k]?'<path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="'+paths[k]+'"/>':'<use href="#sv-recent-flow-'+k+'"/>')+'</svg>';
+const status='<div class="between status">10:30<svg viewBox="0 0 66 16"><path d="M1 14V10h3v4zm5 0V7h3v7zm5 0V4h3v10zm5 0V1h3v13zM23 5q10-9 20 0l-2 2q-8-7-16 0zm4 4q6-6 12 0l-2 2q-4-4-8 0zm4 4q2-2 4 0l-2 2Z"/><rect x="47" y="3" width="16" height="11" rx="3"/><path d="M64 6h2v5h-2z"/></svg></div>';
+
+Object.assign(paths,{
+cal:'M6 4h12q3 0 3 3v11q0 3-3 3H6q-3 0-3-3V7q0-3 3-3ZM7 2v4m10-4v4M3 9h18M9 15l2 2 4-4',
+bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4Zm6 3q2 3 4 0M12 2v1',
+right:'M9 6l6 6-6 6',left:'M15 6l-6 6 6 6',tick:'M4 12l5 5L20 6',
+wifi:'M2 8Q12 0 22 8M5 12q7-6 14 0M8.5 16q3.5-3 7 0M11.8 20h.4',
+bolt:'M14 2 4 14h7l-1 8 10-12h-7Z',
+water:'M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13ZM9 15q0 2 2 3',
+
+
+screen:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Zm6 4 5 3-5 3Z',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2'
+});
+const nav='<div class="segment">'+['Wallet','Goal','Dues','Insights','Settings'].map((x,i)=>'<div>'+ic(['wallet','goal','cal','insights','gear'][i])+x+'</div>').join('')+'</div>';
+const money=v=>'₱'+Number(v).toLocaleString('en-PH',{maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(v)?0:2});
+const btn=(a,t,c='',label='')=>'<button type="button" data-go="'+a+'" class="'+c+'" '+(label?'aria-label="'+label+'"':'')+'>'+t+'</button>';
+const icon=(a,k,label)=>btn(a,ic(k),'iconBtn',label);
+const between=(a,b,c='')=>'<div class="between '+c+'">'+a+b+'</div>';
+const panel=(s,c='')=>'<div class="panel '+c+'">'+s+'</div>';
+const rows=s=>panel(s,'rows');
+const line=(a,b)=>between('<span>'+a+'</span>','<span>'+b+'</span>','line');
+const note=s=>'<div class="note">'+s+'</div>';
+const desc=(a,b,c='')=>'<span class="desc"><span class="strong">'+a+'</span><span class="mini '+c+'">'+b+'</span></span>';
+const tile=k=>'<span class="tile">'+ic(k)+'</span>';
+const head=(name,back='home',last='')=>between(icon(back,'prev','Back'),'<span class="detailTitle">'+name+'</span>'+(last||'<span style="width:44px"></span>'),'top');
+const feed=s=>'<div class="feed">'+s+'</div>'+nav;
+
+Object.assign(paths,{chain:'M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l1.5-1.5',food:'M4 3v6q3 4 6 0V3M7 3v18M19 21V3q-6 4-5 11h5',car2:'M4 11l2-6h12l2 6M3 11h18v7H3ZM6 15h1m10 0h1M5 18v2m14-2v2',med:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z'});
+const cash=n=>money(n)+'.00';
+const lead=s=>'<div class="subheading">'+s+'</div>';
+const go=(a,t)=>btn(a,t,'cta wide');
+const alt=(a,t,red=false)=>btn(a,t,'alt'+(red?' danger':''));
+const link=(a,t)=>btn(a,t,'link');
+const action=(a,t,v='')=>btn(a,'<span>'+t+'</span><span class="flex">'+v+ic('right')+'</span>','actionline');
+const tick=t=>'<div class="footnote">'+ic('tick')+'<span>'+t+'</span></div>';
+const group=(k,t,x,a,v='')=>btn(a,tile(k)+desc(t,x)+'<span class="strong">'+v+'</span>'+ic('right'),'row');
+const stub=(t,back='before')=>head(t,back);
+const flowNav=s=>'<div class="wallet">'+s+'</div>';
+const summary=(v,label='Payment')=>rows(line(label,money(v))+line('Paid on','Dec 22, 2026'));
+function over(base,body){return '<div inert>'+base+'</div><div class="shade"></div><div class="sheet">'+body+'</div>'}
+function form(base,title,back,body,next,end='Save'){
+ return over(base,between(btn(back,'Cancel','backtxt'),'<b>'+title+'</b>'+(next?btn(next,end,'save'):'<span></span>'),'shhead')+body);
+}
+function dialog(base,k,title,text,body,yes,cta,no='before',cancel='Cancel',extra=''){
+ return over(base,'<div class="mark">'+ic(k)+'</div><div class="boxTitle">'+title+'</div><div class="intro">'+text+'</div>'+body+go(yes,cta)+extra+alt(no,cancel));
+}
+const peso=n=>(n<0?'−':'')+'₱'+Math.abs(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const per=n=>peso(Math.floor(Math.max(n,0)*100/7)/100);
+const dateBar='<div class="flex" style="height:60px;justify-content:center;gap:12px;font-size:20px;font-weight:600">'+ic('left')+'December 2026'+ic('right')+'</div>';
+const sub=t=>'<div class="minor">'+t+'</div>';
+const big=(t,x,small='')=>panel('<div class="small">'+t+'</div><div class="jumbo">'+x+'</div><div class="small">'+small+'</div>');
+const screen=(title,s,back='home')=>flowNav(head(title,back)+feed(s));
+const warning=(t,s)=>'<div class="hintbox"><b>'+t+'</b>'+s+'</div>';
+const noteRow=(label,when,n,k='food',to='expense')=>btn(to,tile(k)+desc(label,when)+'<b class="exp">−'+peso(n)+'</b>','row');
+let price=0;const views={};function view(k,t,f){views[k]=[t,f]}
+const items=[['Phone installment',1060,15,'inst'],['Internet bill',500,20,'bill']];
+const notice=t=>'<div class="confirmation" role="status">'+t+'</div>';
+const jan=dateBar.replace('December 2026','January 2027');
+const duesPage=(t,body,back='scheduled')=>head(t,back)+feed(body);
+const baseRows=noteRow('Lunch','Dec 28',100,'food','history')+noteRow('Transport','Dec 26',300,'car2','history')+noteRow('Electricity','Dec 10',800,'electricity','history');
+function overview(month,spend,available,list,due=0){
+ const sums='<div class="sums">'+['Savings','Expenses'].map((s,i)=>'<div class="statTap">'+between(s,ic('right'))+'<span class="period">This month</span><b>'+peso(i?spend:month===dateBar?1000:0)+'</b></div>').join('')+'</div>';
+ const balance=panel('<div class="small">Available Balance</div>'+between('<span class="balance">'+money(available)+'<small>.00</small></span>',btn('intent',ic('plus')+'Add','pill'))+'<div class="green small">Carried over　+'+peso(month===dateBar?7400:14800)+'</div>','hero');
+ const forecast=panel(between('<b>Until month-end</b>','<span class="small">'+(month===jan?'January':'December')+'</span>')+'<div class="estimates"><span><b>'+peso(spend)+'</b>Monthly spending</span><span><b>'+peso(available-due)+'</b>After dues</span></div>','forecast');
+ return flowNav(month+feed(balance+sums+forecast+between('Recent Expenses',list?btn(month===dateBar?(spend===1200?'history':'earlyHistory'):'paidList','See all','subtle'):'','head')+(list?panel(list,'rows recentList'):panel('<b>No expenses yet</b><div class="small">Scheduled payments appear here once paid.</div>','blankList'))))
+}
+const paidRows=(early=false)=>items.map(([n,v,d,k],i)=>noteRow(n,early?'Paid Dec 29 · Due Jan '+d:'Paid Jan '+d,v,k,early?'early'+i:'paid'+i)).reverse().join('');
+function dueList(paid=false,dec=false){
+ return jan+feed(panel(between('<b>'+ (paid?'Paid in January':'Upcoming')+'</b>','2 payments')+'<div class="metric">₱1,560.00</div><div class="small">'+(paid?'Recorded in Wallet':'Due this month').replace('this month','in January')+'</div>')+rows(items.map(([n,v,d,k],i)=>group(k,n,(paid?'Paid ':'Due ')+'Jan '+d,paid?'paid'+i:'review'+i,money(v))).join(''))+(dec?notice('Scheduled for January. Your balance stays the same.'):paid?'':note('These payments are included in After dues. Your balance changes when you pay.'))+go(paid?'janPaid':dec?'home':'janOpen',dec?'View December Wallet':'View January Wallet'))
+}
+view('scheduleDec','Dec 29 · Scheduled in Dues',()=>dueList(false,true));
+view('home','December Wallet · Unchanged',()=>overview(dateBar,1200,14800,baseRows));
+view('scheduled','January · Upcoming in Dues',()=>dueList());
+view('janOpen','January Wallet · Before payment',()=>overview(jan,0,14800,'',1560));
+view('janPaid','January Wallet · Both paid',()=>overview(jan,1560,13240,paidRows()));
+view('done','January Dues · Both paid',()=>dueList(true));
+view('decPaid','December Wallet · Both paid early',()=>overview(dateBar,2760,13240,paidRows(true)+noteRow('Lunch','Dec 28',100,'food','earlyHistory')));
+view('history','December · Recorded expenses',()=>screen('All expenses',big('December 2026',peso(1200))+panel(baseRows,'rows recentList')));
+view('earlyHistory','December · Includes early payments',()=>screen('All expenses',big('December 2026',peso(2760))+panel(paidRows(true)+baseRows,'rows recentList'),'decPaid'));
+view('paidList','January · Recorded expenses',()=>screen('All expenses',big('January 2027',peso(1560))+panel(paidRows(),'rows recentList'),'janPaid'));
+view('intent','Wallet · Add a bill or installment',()=>screen('New entry',big('Internet bill','₱500.00','Due Jan 20, 2027')+rows(group('cal','Schedule in Dues','Keep my balance unchanged','add1')+group('bill','Record a payment','I already paid this bill','confirm1'))));
+for(const [i,[name,v,d,k]] of items.entries()){
+ const date='Jan '+d+', 2027'; view('saved'+i,'Scheduled · '+name,()=>jan+feed(big(name,peso(v),'Upcoming · '+date)+notice('Scheduled for January '+d+'. Your balance stays the same.')+go('home','View December Wallet')));
+ view('add'+i,'Schedule · '+name,()=>duesPage(i?'New bill':'New installment',big(name,peso(v))+rows(line('Due date',date)+line(i?'Every month':'Monthly installment','Off')+line('Remind me','3 days and 1 day before'))+note('This adds a reminder to Dues. Your Wallet balance stays the same.')+go('saved'+i,'Schedule payment'),'home'));
+ for(const early of [true,false]){
+ const day=early?'Dec 29, 2026':date,month=early?'December':'January',key=early?'confirm':'review';
+ const one=early?'oneEarly':'onePaid';
+ view(key+i,month+' · Confirm '+name,()=>duesPage('Mark as paid',big(name,peso(v))+rows(line('Due date',date)+line('Paid on',day))+notice('This payment will appear in your '+month+' Wallet.')+rows(line('Available now',peso(14800))+line('After payment',peso(14800-v)))+go(one+i,'Mark as paid')+btn(early?'scheduleDec':'scheduled','Cancel','alt'),early?'scheduleDec':'scheduled'));
+ view(one+i,month+' · One payment recorded',()=>overview(early?dateBar:jan,early?1200+v:v,14800-v,noteRow(name,early?'Paid Dec 29 · Due Jan '+d:'Paid Jan '+d,v,k,(early?'singleEarly':'single')+i)+(early?baseRows.split('</button>').slice(0,2).join('</button>')+'</button>':''),early?0:1560-v).replace('data-go="'+(early?'earlyHistory':'paidList')+'"','data-go="'+one+'List'+i+'"'));
+ view(one+'List'+i,month+' · Payment history',()=>screen('All expenses',big(month,peso(early?1200+v:v))+panel(noteRow(name,early?'Paid Dec 29 · Due Jan '+d:'Paid Jan '+d,v,k,(early?'singleEarly':'single')+i)+(early?baseRows:''),'rows recentList'),one+i));
+ for(const single of [false,true]){
+ const dest=single?one+i:early?'decPaid':'janPaid';
+ view((single?(early?'singleEarly':'single'):(early?'early':'paid'))+i,'Payment details · '+name,()=>screen('Payment details',big(name,peso(v),early?'Paid early':'Paid')+rows(line('Paid on',day)+line('Due date',date)+line('Wallet month',month+(early?' 2026':' 2027')))+note('This payment counts toward '+month+' spending because you paid it on '+day+'.')+go(dest,'View '+month+' Wallet'),dest))
+ }
+ }
+}
+const pairs=[
+ ['Scheduled in December','scheduleDec','home'],
+ ['Schedule a bill or installment','add1','add0'],
+ ['January before payment','scheduled','janOpen'],
+ ['Pay in January','review0','onePaid0'],
+ ['January after both payments','done','janPaid'],
+ ['Pay early in December','confirm1','oneEarly1'],
+ ['Recent Expenses · Early vs on time','decPaid','janPaid'],
+ ['Early payment details','early0','early1'],
+ ['Wallet · Schedule or record','intent','add1']
+];
+function clickCard(e){
+ const b=e.target.closest('button[data-go]');if(!b||!views[b.dataset.go])return;
+ current[Number(b.closest('.phone').dataset.side)]=b.dataset.go;draw();save()
+}
+picker.innerHTML=pairs.map(([label])=>'<option>'+label+'</option>').join('');
+const back=host.querySelector('#backStep'),next=host.querySelector('#nextStep');
+let current=[];
+function scale(){stage.querySelectorAll('.window').forEach(w=>w.style.setProperty('--scale',w.clientWidth/390))}
+function draw(){
+ stage.classList.toggle('dark',dark.checked);back.disabled=picker.selectedIndex===0;next.disabled=picker.selectedIndex===pairs.length-1;
+ stage.innerHTML=current.map((key,i)=>'<figure><figcaption>'+views[key][0]+'</figcaption><div class="window"><div class="phone" data-side="'+i+'">'+status+views[key][1]()+'</div></div></figure>').join('');scale()
+}
+function save(){}
+function reset(){price=3500;current=pairs[picker.selectedIndex].slice(1);draw()}
+function restore(s){const p=s?.privateContent;picker.selectedIndex=Number.isInteger(p?.pair)&&pairs[p.pair]?p.pair:0;dark.checked=s?.modelContent?.dark??true;reset();if(p?.current?.length===2&&p.current.every(k=>Object.hasOwn(views,k))){current=p.current;price=Number.isFinite(p.price)?p.price:3500;draw()}}
+picker.onchange=()=>{reset();save()};dark.onchange=()=>{draw();save()};
+back.onclick=()=>{picker.selectedIndex--;picker.onchange()};next.onclick=()=>{picker.selectedIndex++;picker.onchange()};
+host.querySelector('#pair-reset').onclick=picker.onchange;
+stage.onclick=clickCard;
+new ResizeObserver(scale).observe(stage);restore(null);
+})();
+</script>
+<style>
+#sv-recent-flow .introPay{font-size:21px;font-weight:600;letter-spacing:-.4px;line-height:28px;margin:8px 4px}
+#sv-recent-flow .phone .previewCopy{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--soft);padding:2px 6px 16px} #sv-recent-flow .phone .settingsLink{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--soft);font-size:11px;line-height:14px}
+#sv-recent-flow .phone .previewCopy svg{width:18px;height:18px}
+#sv-recent-flow .phone .settingsTab>div:nth-child(3){background:transparent;color:var(--soft);font-weight:500}
+#sv-recent-flow .phone .settingsTab>div:last-child{background:var(--selected);border-radius:32px;color:var(--ink);font-weight:600}
+#sv-recent-flow .phone .sheet .shhead b{font-size:16px}
+#sv-recent-flow .phone .jumbo{font-size:33px;font-weight:700;line-height:44px;letter-spacing:-1px;margin:5px 0}
+#sv-recent-flow .phone .hero .iconBtn{height:26px;width:26px}
+#sv-recent-flow .phone .minor{font-size:14px;line-height:20px;color:var(--soft);margin-top:4px}
+#sv-recent-flow .phone .forecast{padding:12px 16px}
+#sv-recent-flow .phone .openPlan{text-align:left;width:100%}
+#sv-recent-flow .phone .openPlan svg{width:16px;height:16px;color:var(--soft)}
+#sv-recent-flow .phone .allowance{font-size:25px;line-height:32px;font-weight:650;letter-spacing:-.7px;margin-top:3px}
+#sv-recent-flow .phone .allowance span{font-size:15px;font-weight:400;letter-spacing:0;color:var(--soft)}
+#sv-recent-flow .week{display:flex;justify-content:space-between;gap:3px;margin-bottom:10px}
+#sv-recent-flow .week div{padding:5px 0;text-align:center;border-radius:18px;flex:1;font-weight:600}
+#sv-recent-flow .week small{display:block;font-weight:400;font-size:12px}
+#sv-recent-flow .todayCell{background:var(--ink);color:var(--inverse)}
+#sv-recent-flow .phone .amountField{display:flex;align-items:center;font-size:34px;line-height:52px;font-weight:600;color:var(--ink)}
+#sv-recent-flow .phone input.cost{min-width:0;flex:1;font:inherit;color:inherit;border:0;background:transparent;padding:0 3px}
+#sv-recent-flow .phone .amountField{margin:6px 0 14px;line-height:48px;font-size:31px}
+#sv-recent-flow .phone .payHead{font-weight:600;font-size:16px}
+#sv-recent-flow .phone .countdown{display:flex;align-items:center;gap:4px;color:var(--soft);font-size:14px}
+#sv-recent-flow .phone .estimates{display:grid;grid-template-columns:58% 42%;margin-top:9px}
+#sv-recent-flow .phone .estimates span{font-size:14px;color:var(--soft);line-height:19px}
+#sv-recent-flow .phone .estimates span+span{border-left:1px solid var(--divider);padding-left:16px}
+#sv-recent-flow .phone .estimates b{display:block;font-size:21px;line-height:27px;letter-spacing:-.65px;font-weight:650;color:var(--ink)}
+#sv-recent-flow .phone .hero .iconBtn{position:relative}
+#sv-recent-flow .phone .hero .iconBtn:after{content:'';position:absolute;inset:-9px}
+#sv-recent-flow .quick{display:flex;gap:7px}
+#sv-recent-flow .phone .quick button{background:var(--bg);border-radius:14px;flex:1;min-height:44px;font-size:15px;font-weight:500}
+#sv-recent-flow .phone .undoBar{display:flex;position:absolute;bottom:100px;left:16px;right:16px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--inverse);padding:4px 16px;border-radius:16px;z-index:3;box-shadow:0 4px 14px #0002;font-size:16px}
+#sv-recent-flow .phone .undoBar button{color:inherit;font-weight:700;min-height:44px;padding:0 5px}
+#sv-recent-flow .phone .subheading{padding:12px 3px 9px}
+#sv-recent-flow .phone .shhead b{font-size:16px}
+#sv-recent-flow .phone:has(.undoBar) .feed{height:calc(740px - 68px);padding-bottom:108px}
+#sv-recent-flow .phone .undoBar button{min-width:64px;text-decoration:none}
+#sv-recent-flow .phone .undoBar{min-height:54px;gap:8px}
+#sv-recent-flow .phone .undoBar svg{width:20px;height:20px}
+</style>
+</div>
+
+
+
+<style>
+#sv-recent-flow .phone .statTap{display:block;background:#19774c;color:white;text-align:left;padding:14px 16px 16px;border-radius:20px;margin-bottom:12px;font-size:16px}
+#sv-recent-flow .phone .statTap+.statTap{background:#be332b}
+#sv-recent-flow .phone .statTap svg{width:17px;height:17px}
+#sv-recent-flow .statTap .period{font-size:14px;opacity:.91}
+#sv-recent-flow .statTap:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#sv-recent-flow .stats{--hue:var(--green)}
+#sv-recent-flow .stats.e{--hue:var(--red)}
+#sv-recent-flow .phone .totalBox{padding:7px 18px 16px}
+#sv-recent-flow .metric{font-size:35px;font-weight:700;line-height:43px;letter-spacing:-1px;margin:2px 0}
+#sv-recent-flow .compare{margin-top:12px;color:var(--green);font-size:15px;font-weight:500}
+#sv-recent-flow .blkTitle{font-size:18px;font-weight:600;margin:0 0 7px}
+#sv-recent-flow .phone .barRow{display:block;width:100%;text-align:left;font-size:16px;padding:10px 0}
+#sv-recent-flow .barRow strong{font-weight:500}
+#sv-recent-flow .barRow .flex{gap:4px}
+#sv-recent-flow .phone .barRow svg{width:15px;height:15px;color:var(--soft)}
+#sv-recent-flow .meter,#sv-recent-flow .meter span{display:block;height:8px;border-radius:6px;background:var(--track)}
+#sv-recent-flow .meter{margin-top:9px}
+#sv-recent-flow .meter span{background:var(--hue)}
+#sv-recent-flow .takeaway{border-radius:16px;color:var(--amber);background:var(--sun);padding:13px 16px;font-size:15px;line-height:21px;margin-bottom:12px}
+#sv-recent-flow .entryLine{min-height:68px}
+#sv-recent-flow .entryLine+.entryLine{border-top:1px solid var(--divider)}
+#sv-recent-flow .quiet{padding:32px 6px;display:grid;justify-items:center;text-align:center;gap:10px}
+#sv-recent-flow .phone .quiet svg{width:32px;height:32px}
+#sv-recent-flow .phone .textAct{min-height:44px;font-weight:600;color:var(--green)}
+</style>
+
+
+<style>#sv-recent-flow .phone svg[data-asset][fill="none"]{fill:none}#sv-recent-flow .phone .barRow svg[data-asset]{width:21px;height:21px;color:var(--ink)}#sv-recent-flow .barRow .flex:first-child{gap:9px}#sv-recent-flow .entryLine .tile{flex:none}#sv-recent-flow .entryLine .desc{flex:1}</style>
+
+
+
+<style>#sv-recent-flow .phone .recentList{display:grid;gap:6px;background:transparent;padding:0;border-radius:0;overflow:visible}#sv-recent-flow .phone .recentList .row{box-sizing:border-box;min-height:68px;padding:10px 20px;border:0;border-radius:999px;background:var(--paper)}</style>
+
+
+
+
+
+
+<style>
+#sv-recent-flow .phone .estimates:not(.originalSplit){grid-template-columns:repeat(2,minmax(0,1fr));position:relative;text-align:center}
+#sv-recent-flow .phone .estimates:not(.originalSplit)::after{content:"";position:absolute;left:50%;top:1px;bottom:1px;transform:translateX(-50%);width:1px;background:var(--divider)}
+#sv-recent-flow .phone .estimates:not(.originalSplit) span{font-size:13px;letter-spacing:-.28px;padding:0 4px;border:0}
+</style>
+
+
+<style>
+#sv-recent-flow .phone .activity{--color:#ce4035;--start:#fa8977}
+#sv-recent-flow .phone .activity.s{--color:#167a50;--start:#53c493}
+#sv-recent-flow .dark .phone .activity{--color:#e96352;--start:#ff998b}
+#sv-recent-flow .dark .phone .activity.s{--color:#26a873;--start:#70dbad}
+#sv-recent-flow .periodSwitch{display:flex;padding:3px;border-radius:22px;background:var(--paper)}
+#sv-recent-flow .phone .periodSwitch button{flex:1;border-radius:20px;min-height:38px;font-size:14px;font-weight:500}
+#sv-recent-flow .phone .periodSwitch button.on{background:var(--ink);color:var(--inverse);font-weight:600}
+#sv-recent-flow .actHero{text-align:center;padding:15px 0}
+#sv-recent-flow .num{font-size:40px;line-height:49px;letter-spacing:-1.4px;font-weight:750}
+#sv-recent-flow .num span{color:var(--soft);font-size:23px;letter-spacing:-.6px}
+#sv-recent-flow .delta{font-size:14px;color:var(--green);font-weight:500;line-height:19px}
+#sv-recent-flow .activity .panel{margin-bottom:10px;padding:14px 16px 12px}
+#sv-recent-flow .activity b{font-weight:600}
+#sv-recent-flow .columns{display:flex;gap:7px;height:148px;margin-top:6px}
+#sv-recent-flow .phone .colBtn{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+#sv-recent-flow .columnFill{width:88%;border-radius:11px 11px 4px 4px;background:var(--color);overflow:hidden;position:relative}
+
+#sv-recent-flow .barAmount{font-size:13px;font-weight:600}
+#sv-recent-flow .axis{font-size:13px;color:var(--soft);line-height:20px}
+#sv-recent-flow .fade .columnFill{opacity:.3}
+#sv-recent-flow .chosen .axis{font-weight:700;text-decoration:none;color:var(--ink)}
+#sv-recent-flow .phone .breakBox{padding:8px 16px 4px}
+#sv-recent-flow .breakBox>.between:first-child{min-height:36px}
+#sv-recent-flow .phone .groupLine{min-height:44px;width:100%;font-size:15px}
+#sv-recent-flow .groupLine+.groupLine{border-top:1px solid var(--divider)}
+#sv-recent-flow .groupLine .flex{gap:6px}
+#sv-recent-flow .groupLine strong{font-weight:600;min-width:47px;text-align:right}
+#sv-recent-flow .groupLine svg:not([data-asset]){width:15px;height:15px;color:var(--soft)}
+#sv-recent-flow .share{font-size:13px;color:var(--soft)}
+#sv-recent-flow .phone .showAll{font-size:14px;color:var(--soft);min-height:36px}
+#sv-recent-flow .activity .takeaway{padding:10px 14px;font-size:14px}
+</style>
+
+
+
+
+<style>
+#sv-recent-flow .privatePlot{position:relative}
+#sv-recent-flow .phone .privatePlot .colBtn{height:44px;align-self:flex-end}
+#sv-recent-flow .privacyNote{position:absolute;inset:0 0 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:9px;font-size:15px;color:var(--soft)}
+#sv-recent-flow .phone .revealPlot{min-height:44px;padding:0 14px;color:var(--green);font-weight:600;font-size:15px}
+</style>
+
+
+<style>
+#sv-recent-flow .confirmation{font-size:15px;line-height:21px;padding:14px 16px;border-radius:16px;background:var(--tint);color:var(--green);margin-bottom:14px}
+#sv-recent-flow .blankList{text-align:center;padding:30px 20px}
+#sv-recent-flow .blankList .small{margin:7px auto 0;max-width:245px}
+#sv-recent-flow .phone .recentList .mini{font-size:13px;line-height:18px;white-space:normal}
+#sv-recent-flow .phone .recentList .row{padding:10px 15px;gap:9px}
+#sv-recent-flow .recentList .exp{font-size:16px;white-space:nowrap}
+#sv-recent-flow .phone .row .desc{white-space:normal}
+#sv-recent-flow .phone .row .mini{display:block;white-space:normal}
+#sv-recent-flow .phone .alt{margin-top:8px}
+</style>
+</body></html>

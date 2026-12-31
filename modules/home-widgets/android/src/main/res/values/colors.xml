@@ -7,5 +7,5 @@
   <color name="savely_widget_line">#e5e5ea</color>
   <color name="savely_widget_red">#c0362c</color>
   <color name="savely_widget_savings">#2ea66c</color>
-  <color name="savely_widget_expenses">#f2b705</color>
+  <color name="savely_widget_expenses">#c0362c</color>
 </resources>

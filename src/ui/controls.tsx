@@ -79,7 +79,7 @@ export function Switch({ on }: { on: boolean }) {
 
 type SegmentedProps<T extends string> = {
   label: string;
-  options: readonly { value: T; title: string }[];
+  options: readonly { value: T; title: string; flex?: number }[];
   value: T;
   onChange: (value: T) => void;
   /** Fits in a row of a card. */
@@ -104,11 +104,12 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
             hitSlop={small ? { top: 9, bottom: 9 } : { top: 3, bottom: 3 }}
             style={[
               styles.segment,
+              option.flex ? {flex:option.flex} : undefined,
               small && styles.small,
               picked && { ...styles.picked, backgroundColor: colors.picked },
             ]}
           >
-            <Txt size={15} line={20} weight={picked ? 600 : 500} numberOfLines={1}>
+            <Txt size={15} line={20} weight={picked ? 600 : 500} numberOfLines={1} adjustsFontSizeToFit>
               {option.title}
             </Txt>
           </Touch>

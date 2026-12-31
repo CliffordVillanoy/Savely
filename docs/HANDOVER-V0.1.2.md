@@ -2,12 +2,14 @@
 
 Date: 2026-12-24. From: UI/UX chat. To: the coding chat.
 
-Five new features on top of version 0.1.1. The architect approved all 33 screens on 2026-12-24. Built on the same day. The goal card in section 3 was approved on 2026-12-26 and is not built yet. Section 10 lists what differs from this plan.
+Five new features on top of version 0.1.1. The architect approved all 33 screens on 2026-12-24. Built on the same day. The goal card, the locked screen with PIN and the grouped Settings were approved and built on 2026-12-26. Section 10 lists what differs from this plan.
+
+**Still to build:** the sections “Wallet” and “Expense icons and Insights icon” (pictures 9.1 to 10.5). Start only when the architect says so.
 
 ## Start here
 
 1. Read [HANDOVER-UIUX.md](HANDOVER-UIUX.md) and [HANDOVER-V0.1.1.md](HANDOVER-V0.1.1.md) first. All their rules still apply. This file lists only what is new or different.
-2. Look through [design/v0.1.2/screens.html](design/v0.1.2/screens.html): all 43 screens, light and dark.
+2. Look through [design/v0.1.2/screens.html](design/v0.1.2/screens.html): all 53 screens, light and dark.
 3. Tap through [design/v0.1.2/mockup.html](design/v0.1.2/mockup.html) with internet on. The menus below the left phone show the home screen, the reminders, an unreadable receipt and a refused permission.
 4. Read section 6 before choosing any library. Receipt scan and widgets both have an open technical question.
 
@@ -131,7 +133,7 @@ Pictures 6.1 to 6.3. They replace the goal cards in all older pictures.
 - On the goal’s own screen “Saved” stands in place of the name, and there is no View or Add button.
 - When savings are removed and the goal is no longer reached, the normal card comes back.
 - **(detail)** Screen readers hear “₱10,000 saved of ₱10,000”.
-- The wording is “more than your goal”, not “extra”, because Extra already means unspent budget in Wallet.
+- The wording is “more than your goal”, not “extra”, because “Extra” was the word for unspent budget in Wallet.
 
 ## Locked screen with PIN (approved and built on 2026-12-26)
 
@@ -177,6 +179,57 @@ Pictures 8.1 to 8.5. They replace every earlier picture of Settings.
 - Rows in this order: Back up, Restore backup, “Import and export” (`swap_vert` icon and an arrow), “Backup reminder” (the switch that was called “Monthly reminder”). The backup note stays below the card.
 - “Import and export” opens its own page with a back button: Export CSV, Import CSV, and “CSV files open in Excel. They hold your Wallet entries, not your goals.” Both rows work as before.
 - **(detail)** The two new pages open and close like the other pushed pages, and Back goes to Settings.
+
+## Wallet (approved on 2026-12-26, not built yet)
+
+Pictures 9.1 to 9.5. They replace every earlier picture of the Wallet tab. The month bar and the backup card stay.
+
+**Top card**
+
+- The label is “Available balance” (was “Total amount”; approved on 2026-12-27). The eye and the flip icon stay.
+- The big number is what is left: Monthly budget plus last month’s savings, minus Savings, minus Expenses. It updates as soon as an entry is saved, edited or deleted. Two decimals; the decimals are 24, `soft`. Below zero it is `red` and starts with a minus.
+- “+ Add” is a thinner gray pill, the same as “View” on the goal card: 34 high, 15, weight 500, `ink` on `btn`, a plus icon 18. The touch area is 44 high.
+- The pill below the amount shows last month’s savings only: green, an up arrow and “+₱7,400.00”, with no words (screen readers say “Last month’s savings”). Below zero: red, a down arrow and the amount with a minus. Zero: “+₱0.00”. Amounts hidden: gray “₱••••”. It is not a button.
+- The pill shows from the second month, when an entry exists before the month shown. It replaces the split bar, the two numbers under it and the Extra and Overspent cards.
+- **Open question:** nothing on the Wallet tab opens “Move Extra” now. The architect has not chosen a new place for it, so do not remove the feature without asking. The Move Extra sheet and the home screen widgets still say “Extra”; their wording stays until the architect decides.
+- The entry sheet keeps the label “Monthly budget” (not “Budget”).
+
+**Flipped card**
+
+- Title “Breakdown” (was “How Extra adds up”), 17, weight 600, `soft`. The flip icon is 20 on both sides. Monthly budget, “Last month’s savings” (was “Carried over”; “₱7,400.00” with no plus, changed on 2026-12-27), Savings without a minus, Expenses with a minus, then “Available balance” (was “Extra”) or “Overspent”.
+- “Last month’s savings” is hidden when no entry exists before the month shown. The number is what it was before: everything left from all earlier months, which can be negative.
+
+**Below**
+
+- Two cards side by side, “Savings” and “Expenses”, each with “This month” and the amount. The card is filled; only the amount is bold, the labels “Savings”, “Expenses” and “This month” are regular (400) and muted (75% opacity, the amount stays 100%); the text is black (`#000`) in light mode and white in dark mode: Savings `#1e8656` (dark `#218559`), Expenses `#d33a2f` (dark `#c4483f`). The Monthly budget and Carried over cards and the “Expenses, See all” card are gone.
+- “Recent expenses” with “See all”: the three latest expenses of the month. Each row has an icon, the label, the date (“Today” or “Dec 16”) and the amount with a minus, “−₱300.00”, in `#d33a2f` (dark `#ff6b60`). A tap edits the entry. None: “No expenses yet” (past month: “No expenses”).
+- Two decimals on the Wallet screen and on the Expenses list. Entry sheets and other tabs stay as before.
+
+**Color**
+
+- Expenses are `red` (light `#c0362c`, dark `#ff8a80`) everywhere they were yellow: Wallet, Insights bars, lists. The Wallet cards and “Recent expenses” use the colors above instead. The logo and the receipt marker stay yellow.
+- **(detail)** The home screen widgets follow the same red. This was not shown to the architect.
+
+## Expense icons and Insights icon (approved on 2026-12-27, not built yet)
+
+Pictures 10.1 to 10.5.
+
+**In the entry sheet, Expense only** (new and edit)
+
+- A card with four round buttons above “Label”, spread evenly, in this order: Bills, Food, Transportation, Medicine. Bills also covers electricity, internet, water and loans, such as for a device (decided on 2026-12-27). No title. Each button is 44 by 44; the chosen one is filled with `ink`. Screen readers hear the name.
+- Use `food.svg`, `transportation.svg`, `medicine.svg` and `bills.svg` from `assets/icon/expenses icons/matched/`. All have the same line weight. The files one folder up are the originals.
+- A new expense opens with Bills chosen. A tap on another icon changes it; a tap on the chosen icon clears it. Editing an entry shows its own icon, or none.
+- The chosen name shows as the “Label” placeholder. When nothing is typed, it is saved as the label.
+- To fit, this sheet has a smaller amount (48) and number pad keys 50 high.
+- The note “Savely adds it every month, dated the …” under “Every month” is removed. The switch works as before.
+
+**Where the icon shows:** on the rows of “Recent expenses”. An entry without one keeps the receipt icon, or `event_repeat` for a bill.
+
+**(detail)**
+
+- The icon is stored with the entry and is part of the backup. Every month of a bill gets it. CSV files stay as they are, so imported entries have no icon.
+
+**Bottom bar:** Insights uses `assets/icon/insights icon.svg`. Earlier pictures still show the old icon.
 
 ## 4. Month comparison
 
@@ -304,6 +357,16 @@ The design was tested in a browser only. The camera, the permission windows, the
 | 8.3 | App lock | Off: two switches | [light](design/v0.1.2/screens/8-03-light.webp), [dark](design/v0.1.2/screens/8-03-dark.webp) |
 | 8.4 | PIN on | “Change PIN” appears | [light](design/v0.1.2/screens/8-04-light.webp), [dark](design/v0.1.2/screens/8-04-dark.webp) |
 | 8.5 | Import and export | The CSV rows on their own page | [light](design/v0.1.2/screens/8-05-light.webp), [dark](design/v0.1.2/screens/8-05-dark.webp) |
+| 9.1 | Wallet | The available balance, last month’s savings, two cards and recent expenses | [light](design/v0.1.2/screens/9-01-light.webp), [dark](design/v0.1.2/screens/9-01-dark.webp) |
+| 9.2 | Breakdown | The flipped card | [light](design/v0.1.2/screens/9-02-light.webp), [dark](design/v0.1.2/screens/9-02-dark.webp) |
+| 9.3 | First month | No “Last month’s savings” row | [light](design/v0.1.2/screens/9-03-light.webp), [dark](design/v0.1.2/screens/9-03-dark.webp) |
+| 9.4 | Overspent | The balance turns red | [light](design/v0.1.2/screens/9-04-light.webp), [dark](design/v0.1.2/screens/9-04-dark.webp) |
+| 9.5 | Insights | Expenses are red everywhere | [light](design/v0.1.2/screens/9-05-light.webp), [dark](design/v0.1.2/screens/9-05-dark.webp) |
+| 10.1 | New expense | A row of four icons | [light](design/v0.1.2/screens/10-01-light.webp), [dark](design/v0.1.2/screens/10-01-dark.webp) |
+| 10.2 | Icon chosen | Its name shows in “Label” | [light](design/v0.1.2/screens/10-02-light.webp), [dark](design/v0.1.2/screens/10-02-dark.webp) |
+| 10.3 | Recent expenses | The icon shows on the row | [light](design/v0.1.2/screens/10-03-light.webp), [dark](design/v0.1.2/screens/10-03-dark.webp) |
+| 10.4 | Edit a bill | No note under “Every month” | [light](design/v0.1.2/screens/10-04-light.webp), [dark](design/v0.1.2/screens/10-04-dark.webp) |
+| 10.5 | Bottom bar | The new Insights icon | [light](design/v0.1.2/screens/10-05-light.webp), [dark](design/v0.1.2/screens/10-05-dark.webp) |
 
 ## 10. As built
 

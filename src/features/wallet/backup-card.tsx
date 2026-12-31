@@ -3,7 +3,8 @@ import { monthOf, shortDate, today } from '../../domain/date';
 import { backupDue } from '../../domain/reminder';
 import { useSettings } from '../../state/settings';
 import { useWallet } from '../../state/wallet';
-import { Card, IconButton, Pill } from '../../ui/controls';
+import { Card, IconButton } from '../../ui/controls';
+import { Touch } from '../../ui/touch';
 import { Txt } from '../../ui/text';
 import { BACKUP_FAILED, useTask } from '../../ui/use-task';
 
@@ -22,7 +23,9 @@ export function BackupCard() {
           {settings.lastBackup ? `Last: ${shortDate(settings.lastBackup)}` : 'No backup yet'}
         </Txt>
       </View>
-      <Pill title="Back up" padding={18} onPress={() => run(backUp, BACKUP_FAILED)} />
+      <Touch role="button" onPress={() => run(backUp, BACKUP_FAILED)} style={{ padding: 12 }}>
+        <Txt size={16} weight={500}>Back up</Txt>
+      </Touch>
       <IconButton
         icon="close"
         size={20}

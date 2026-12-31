@@ -1,25 +1,46 @@
 import { billDate, dayOfBill, monthsToFill, type Bill, type NewBill } from '../domain/bill.ts';
-import { monthOf } from '../domain/date.ts';
+import { addMonths, LAST_MONTH, monthOf } from '../domain/date.ts';
+import { duesIn } from '../domain/dues.ts';
+import { readPlans, storePlan } from './dues.ts';
 import type { Entry, NewEntry } from '../domain/entry.ts';
 import { together, type Database } from './database.ts';
 import { deleteEntry, insertEntry, updateEntry } from './entries.ts';
 
-export const readBills = (db: Database) => db.getAllSync<Bill>('SELECT id, label, cents, day, filled FROM bills ORDER BY id');
+export const readBills = (db: Database) => db.getAllSync<Bill>('SELECT id, icon, label, cents, day, filled FROM bills ORDER BY id');
 
-export const insertBill = (db: Database, { label, cents, day, filled }: NewBill) =>
-  db.runSync('INSERT INTO bills (label, cents, day, filled) VALUES (?, ?, ?, ?)', label, cents, day, filled)
+export const insertBill = (db: Database, { label, cents, day, filled, icon = null }: NewBill) =>
+  db.runSync('INSERT INTO bills (label, cents, day, filled, icon) VALUES (?, ?, ?, ?, ?)', label, cents, day, filled, icon)
     .lastInsertRowId;
 
 const stopBill = (db: Database, id: number) => db.runSync('DELETE FROM bills WHERE id = ?', id);
+
+// Keep posted entries intact. Replace each auto-post rule with unpaid Dues
+// starting at its next unfilled month, including when restoring an old backup.
+export function scheduleLegacyBills(db:Database) {
+  if (!readBills(db).length) return;
+  together(db,() => {
+    const plans = readPlans(db);
+    for (const bill of readBills(db)) {
+      if (bill.filled === LAST_MONTH) continue;
+      const month = addMonths(bill.filled,1);
+      const first = billDate(month,bill.day);
+      const match = plans.some(p => !p.standalone && p.cents === bill.cents &&
+        p.name.trim().toLowerCase() === bill.label.trim().toLowerCase() && duesIn([p],month)[0]?.date === first);
+      if (!match) storePlan(db,{id:0,kind:'Bill',name:bill.label,cents:bill.cents,first,
+        preferredDay:bill.day,count:0,paid:{},legacyReminder:true});
+      stopBill(db,bill.id);
+    }
+  });
+}
 
 /** Adds each bill to every month it missed, up to `now`. A month is never filled twice, also not after a delete. */
 export const fillBills = (db: Database, now: string) => together(db, () => fill(db, now));
 
 function fill(db: Database, now: string) {
-  for (const { id, label, cents, day, filled } of readBills(db)) {
+  for (const { id, label, cents, day, filled, icon } of readBills(db)) {
     const months = monthsToFill(filled, now);
     if (!months.length) continue;
-    months.forEach((month) => insertEntry(db, { type: 'expense', cents, label, date: billDate(month, day) }, id));
+    months.forEach((month) => insertEntry(db, { type: 'expense', icon, cents, label, date: billDate(month, day) }, id));
     db.runSync('UPDATE bills SET filled = ? WHERE id = ?', months.at(-1)!, id);
   }
 }
@@ -34,22 +55,23 @@ export type SaveEntry = {
 };
 
 export function saveEntry(db: Database, entry: NewEntry, { was, monthly, later }: SaveEntry, now: string) {
-  together(db, () => {
+  return together(db, () => {
     if (was) updateEntry(db, { ...entry, id: was.id });
     const id = was?.id ?? insertEntry(db, entry);
-    const { cents, label, date } = entry;
+    const { cents, label, date, icon = null } = entry;
     const day = dayOfBill(date, was);
     if (was?.billId && !monthly) stopBill(db, was.billId);
     else if (was?.billId && later) {
-      db.runSync('UPDATE bills SET label = ?, cents = ?, day = ? WHERE id = ?', label, cents, day, was.billId);
+      db.runSync('UPDATE bills SET label = ?, cents = ?, day = ?, icon = ? WHERE id = ?', label, cents, day, icon, was.billId);
       entriesAfter(db, was).forEach((next) =>
-        updateEntry(db, { ...next, cents, label, date: billDate(monthOf(next.date), day) }),
+        updateEntry(db, { ...next, icon, cents, label, date: billDate(monthOf(next.date), day) }),
       );
     } else if (!was?.billId && monthly) {
-      const billId = insertBill(db, { label, cents, day, filled: monthOf(date) });
+      const billId = insertBill(db, { icon, label, cents, day, filled: monthOf(date) });
       db.runSync('UPDATE entries SET bill_id = ? WHERE id = ?', billId, id);
       fill(db, now);
     }
+    return id;
   });
 }
 

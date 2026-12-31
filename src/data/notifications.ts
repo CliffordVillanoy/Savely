@@ -39,9 +39,9 @@ export function planNotifications(reminders: readonly BillReminder[]): Promise<v
     await cancelAllScheduledNotificationsAsync();
     if (!reminders.length) return;
     await makeChannel();
-    for (const { at, title, body } of reminders)
+    for (const { at, title, body, data } of reminders)
       await scheduleNotificationAsync({
-        content: { title, body },
+        content: { title, body, data },
         trigger: { type: SchedulableTriggerInputTypes.DATE, date: at, channelId: CHANNEL },
       });
   };
@@ -50,12 +50,14 @@ export function planNotifications(reminders: readonly BillReminder[]): Promise<v
 }
 
 /** Calls `onTap` when a reminder is tapped, also when that tap has started Savely. */
-export function onNotificationTap(onTap: () => void): () => void {
-  const tapped = () => {
+export function onNotificationTap(onTap: (due?: string, plan?: number) => void): () => void {
+  const tapped = (response: ReturnType<typeof getLastNotificationResponse>) => {
+    const data = response?.notification.request.content.data;
     clearLastNotificationResponse();
-    onTap();
+    onTap(typeof data?.due === 'string' ? data.due : undefined, Number(data?.plan));
   };
-  if (getLastNotificationResponse()) tapped();
+  const last = getLastNotificationResponse();
+  if (last) tapped(last);
   const listener = addNotificationResponseReceivedListener(tapped);
   return () => listener.remove();
 }

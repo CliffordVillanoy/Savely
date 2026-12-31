@@ -6,4 +6,5 @@
   <color name="savely_widget_track">#48484a</color>
   <color name="savely_widget_line">#48484a</color>
   <color name="savely_widget_red">#ff8a80</color>
+  <color name="savely_widget_expenses">#ff8a80</color>
 </resources>

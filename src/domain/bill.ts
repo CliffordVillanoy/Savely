@@ -1,8 +1,8 @@
 import { addMonths, lastDay } from './date.ts';
-import type { Entry } from './entry.ts';
+import type { Entry, ExpenseIcon } from './entry.ts';
 
 /** An expense that comes back every month. `filled` is the last month it was added to, "2026-12". */
-export type NewBill = { label: string; cents: number; day: number; filled: string };
+export type NewBill = { icon?: ExpenseIcon | null; label: string; cents: number; day: number; filled: string };
 export type Bill = NewBill & { id: number };
 
 /** Day 31 becomes the last day of a shorter month. */
@@ -20,9 +20,4 @@ export function monthsToFill(filled: string, now: string): string[] {
 /** The bill's own day, also when a short month moved this entry to an earlier one. */
 export const dayOfBill = (date: string, was?: Entry) =>
   was?.billDay && date === was.date ? was.billDay : Number(date.slice(8));
-
-export function billNote(day: number): string {
-  const ending = day > 3 && day < 21 ? 'th' : (['th', 'st', 'nd', 'rd'][day % 10] ?? 'th');
-  return `Savely adds it every month, dated the ${day}${ending}. You can change any month.`;
-}
 
